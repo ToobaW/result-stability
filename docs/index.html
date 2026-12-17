@@ -24,6 +24,7 @@ p{margin:0;max-width:62ch;text-wrap:pretty}a{color:inherit;text-decoration:under
 <main>
 <style>
 .hero{padding-block:clamp(36px,4.6vw,64px) clamp(56px,7vw,104px)}.lead{font-size:clamp(18px,1.7vw,21px);line-height:1.5;margin-top:18px}
+.by{margin-top:12px;font-size:16px;color:var(--soft)}
 .frame{margin-top:clamp(26px,3.2vw,44px);background:#fff;border:clamp(6px,.9vw,11px) solid var(--navy);border-radius:clamp(24px,3vw,38px);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr)}
 .step{padding:22px clamp(16px,2.4vw,32px) 0}.step:last-child{padding-bottom:26px}
 .do{font-weight:650;font-size:17px;line-height:1.35;display:flex;gap:11px;align-items:center;margin-bottom:12px}.do b{flex:none;width:28px;height:28px;border:1px solid var(--navy);border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:600}
@@ -53,6 +54,7 @@ p{margin:0;max-width:62ch;text-wrap:pretty}a{color:inherit;text-decoration:under
 <section class="hero band ivory"><div class="in">
 <h1>Run it again and the answer changes</h1>
 <p class="lead">Computer programs that sort data into groups often start from a random number, the seed. Change only the seed, and part of the data lands in another group. The program gives no warning. Try it here.</p>
+<p class="by">Result Stability is made by <a href="#author">Tooba Waqar</a>, doctoral researcher at Tampere University.</p>
 <div class="frame">
 <div class="step"><p class="do"><b>1</b><span id="first">Click an example to see it</span></p><div class="pick" id="pick"></div></div>
 <div class="stage" id="stage"><div class="view"><canvas id="solid" aria-hidden="true"></canvas><canvas id="view" role="img" aria-label="The selected example"></canvas><div class="hint" id="hint"></div><div class="tip" id="tip"></div></div>
@@ -104,6 +106,21 @@ p{margin:0;max-width:62ch;text-wrap:pretty}a{color:inherit;text-decoration:under
 </div></section>
 
 <style>
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(28px,4vw,56px);margin-top:clamp(28px,3.4vw,48px)}.ways img{display:block;width:100%;height:auto}.ways img,.table{border:clamp(4px,.6vw,7px) solid var(--navy);border-radius:clamp(14px,1.8vw,22px)}.ways h3{margin-bottom:6px;font-size:20px}.ways p{margin-bottom:22px}
+.table{overflow-x:auto;background:#fff;padding:8px clamp(14px,2vw,24px) 14px}.table table{border-collapse:collapse;width:100%}.table th,.table td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.45;vertical-align:top;width:50%}.table tbody tr:last-child td{border:0}.table th{font-weight:650}
+</style>
+<section class="band ivory"><div class="in">
+<h2 style="max-width:26ch">For people who do not write code, and for labels made by AI</h2>
+<div class="ways">
+<div><h3>An app with buttons</h3><p>Choose your data and your analysis, answer a few questions in plain words, and read the report. The app runs on your own computer and itself sends nothing away.</p><img src="img/app.png" width="1000" height="760" alt="The app. A form asks what is checked, which data and which analysis to use, and what the analysis finds." loading="lazy"></div>
+<div><h3>Labels given by a language model</h3><p>Researchers now let AI models sort interviews, comments and documents. The check shows how far such labels can be trusted, also with a model that runs on your own computer.</p><div class="table" tabindex="0" role="region" aria-label="Questions about labels"><table><thead><tr><th scope="col">Question</th><th scope="col">How it is answered</th></tr></thead><tbody>
+<tr><td>Does the model say the same again?</td><td>The same texts are labelled again with other random seeds.</td></tr>
+<tr><td>Does the wording of the question matter?</td><td>The question is asked in other words that mean the same.</td></tr>
+<tr><td>Does the model agree with people?</td><td>Cohen's kappa with its uncertainty, next to how well people agree with each other.</td></tr>
+<tr><td>Which label goes wrong?</td><td>Agreement for every label, so a rare one cannot hide.</td></tr></tbody></table></div></div>
+</div></div></section>
+
+<style>
 .use{background:var(--navy);color:#fff}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px 44px;margin-top:26px}
 pre{margin:0;background:#1a2d44;padding:18px 20px;font:14px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}.use h3{margin-bottom:8px}.use .cols div>p+h3{margin-top:26px}
 </style>
@@ -121,7 +138,7 @@ item  = "cell"
 group = "group"</pre><pre>result-stability run check.toml</pre></div>
 <div><h3>You get a report</h3><p>It says in plain words what holds and what does not, lists the uncertain items, and gives a paragraph for the methods section of a paper.<!--repo--> <a href="example-report.html">See the report for the blood cells.</a><!--/repo--></p>
 <h3>It fits a computing cluster</h3><p>Every run is independent and saved. One command prints the job script that spreads them over a Slurm cluster, and an interrupted check continues where it stopped. Both are tested automatically.</p>
-<h3>It gives AI assistants something to check against</h3><p>When AI agents wrote biomedical analysis code in a 2026 test, 476 of the 1,849 runs that finished without an error still gave a wrong result. This tool returns a pass or fail and a machine-readable report that an assistant can use before it says "done".</p></div>
+<h3>AI assistants can run it themselves</h3><p>An assistant can connect to the tool, start a check and read the findings. When AI agents wrote biomedical analysis code in a 2026 test, 476 of the 1,849 runs that finished without an error still gave a wrong result. This gives an assistant an independent check before it says "done".</p></div>
 </div></div></section>
 
 <style>
@@ -134,7 +151,15 @@ group = "group"</pre><pre>result-stability run check.toml</pre></div>
 <ul class="src"><li>Cells: 2,638 blood cells from 10x Genomics, with the steps of the Scanpy tutorial. Network: EuroSiS, links between the websites of 1,285 European organisations in science and society, from the Gephi project. Bottle: a 3D scan by the author, 20,000 of its splats. Tree trunk: 20,000 splats from the "racoonfamily" sample in Niantic's spz project, drawn larger here than in the original. All four are grouped with the Leiden method at its usual settings. Mistake test: tables from the Rdatasets collection.</li>
 <li>Seeds and cell groups across 28 data sets: <a href="https://doi.org/10.64898/2026.06.16.732539">SABER preprint, 2026</a>. Communities in business networks: <a href="https://doi.org/10.1007/s42001-021-00145-5">van Kuppevelt et al., 2021</a>. Seeds in 3D Gaussian splatting: <a href="https://arxiv.org/abs/2609.38525">study of 3D quality in VR, 2026</a>.</li>
 <li>AI agents and silent errors: <a href="https://arxiv.org/abs/2612.02482">RBioBench, 2026</a>. Leakage in 294 papers: <a href="https://doi.org/10.1016/j.patter.2023.100804">Kapoor and Narayanan, 2023</a>. Testing without a known answer: <a href="https://par.nsf.gov/biblio/10136661">Kanewala and Chen, 2019</a>.</li></ul>
-<!--repo--><p style="margin-top:34px">By Tooba Waqar, doctoral researcher at Tampere University. Code, method and examples: <a href="https://github.com/ToobaW/result-stability">github.com/ToobaW/result-stability</a></p><!--/repo-->
+</div></section>
+
+<style>.author .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px clamp(28px,5vw,72px)}.author p+p{margin-top:14px}</style>
+<section class="band author" id="author"><div class="in">
+<h2>Made by Tooba Waqar</h2>
+<div><p>I am a doctoral researcher at Tampere University. I study how captured 3D scenes can carry temperature and touch, so that people can feel them as well as see them.</p>
+<p>My first paper compares ways of splitting a 3D scan into parts. When only the random seed changes, many points land in another part. Before I can say that one way is better, I have to know how much of the difference is luck. That question became this tool. The bottle on this page is my own scan.</p>
+<p>My master's degree specialised in Human-Technology Interaction, so I care that researchers who do not program can use it too.</p>
+<p>Code, method and examples: <a href="https://github.com/ToobaW/result-stability">github.com/ToobaW/result-stability</a>. If you try it on your own data, <a href="https://www.linkedin.com/in/toobawaqar">tell me what confused you</a>.</p></div>
 </div></section>
 </main>
 

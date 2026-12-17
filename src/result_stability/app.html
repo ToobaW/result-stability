@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Result Stability</title>
+<style>
+:root{--navy:#233a56;--ivory:#f4f3ee;--soft:#4d6078;--line:#c9d0d6;--blue:#8fa9bd;--bad:#a32020}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--ivory);color:var(--navy);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:36px 18px 80px}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.2;margin:0}h1{font-size:clamp(30px,5vw,42px)}b,.soft{overflow-wrap:anywhere}h2{font-size:26px}
+p{margin:8px 0 0;max-width:66ch}.soft{color:var(--soft);font-size:15px}section{background:#fff;border:1px solid var(--line);padding:26px clamp(16px,4vw,32px);margin-top:22px}
+label,legend{display:block;font-weight:600;margin:20px 0 5px;padding:0}label .soft,legend .soft{font-weight:400;display:block}
+input[type=text],input[type=number],select{font:inherit;color:inherit;width:100%;max-width:520px;padding:9px 11px;border:1px solid var(--blue);background:#fff;min-height:44px;text-overflow:ellipsis}
+select[multiple]{min-height:120px}fieldset{border:0;margin:22px 0 0;padding:0;min-width:0}fieldset legend{margin-top:0}.pick{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:8px 0}.pick input{margin-top:6px;width:18px;height:18px;accent-color:var(--navy);flex:none}
+button{font:inherit;font-weight:600;font-size:16px;line-height:1.2;min-height:46px;padding:0 24px;border-radius:99px;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer}button.quiet{background:#fff;color:var(--navy)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid #46608c;outline-offset:3px}ul{list-style:none;margin:14px 0 0;padding:0}li{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:13px 0;border-top:1px solid var(--line)}li b{display:block}li div{flex:1 1 240px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}progress{width:100%;height:14px;accent-color:var(--navy);margin-top:14px}.wrong{color:var(--bad);font-weight:600;min-height:1.5em}pre{background:var(--ivory);padding:14px 16px;overflow-x:auto;font-size:14px}
+iframe{width:100%;height:80vh;border:1px solid var(--line);margin-top:16px;background:#fff}[hidden]{display:none!important}
+</style></head><body><main>
+<h1>Does your result hold?</h1>
+<p>Choose an analysis that you already have. The program runs it many times with changes that should not matter, and tells you what holds. Everything stays on this computer.</p>
+<section id="have" aria-labelledby="h-have"><h2 id="h-have">Checks in this folder</h2><ul id="checks"></ul></section>
+<section aria-labelledby="h-new"><h2 id="h-new">Make a new check</h2>
+<form id="form">
+<label for="title">What are you checking?<span class="soft">For example: Does the treatment lower blood pressure?</span></label><input type="text" id="title" required maxlength="90">
+<label for="input">Your data<span class="soft">CSV and TSV files in this folder</span></label><select id="input" required></select>
+<label for="script">Your analysis<span class="soft">A Python, R, Julia or shell script in this folder. It must write its result to a file.</span></label><select id="script" required></select>
+<fieldset><legend>How does the script get its files?</legend>
+<label class="pick"><input type="radio" name="way" value="seed option" checked>script data result --seed 1</label>
+<label class="pick"><input type="radio" name="way" value="seed last">script data result 1</label>
+<label class="pick"><input type="radio" name="way" value="no seed">script data result (it uses no random numbers)</label></fieldset>
+<fieldset><legend>What does it find?</legend>
+<label class="pick"><input type="radio" name="kind" value="number" checked>A number, such as a p-value or an accuracy</label>
+<label class="pick"><input type="radio" name="kind" value="groups">Groups, such as clusters. Their names have no meaning.</label>
+<label class="pick"><input type="radio" name="kind" value="labels">Labels, such as topics given to texts by an AI model</label>
+<label class="pick"><input type="radio" name="kind" value="ranking">A ranking, such as a comparison of methods</label></fieldset>
+<div data-for="number"><label for="value">Name of the number in the result file</label><input type="text" id="value" value="p">
+<label for="conclusion">Your conclusion holds when the number is<span class="soft">Write it like &lt; 0.05 or &gt; 0.7</span></label><input type="text" id="conclusion" value="&lt; 0.05"></div>
+<div data-for="groups labels ranking" hidden><label for="item">Column with the name of each item, in the result file</label><input type="text" id="item" value="item">
+<label for="second"><span id="secondname">Column with the group</span></label><input type="text" id="second" value="group"></div>
+<div data-for="number"><label for="outcome">Which column is the outcome?<span class="soft">It is shuffled, to see whether your analysis finds something when there is nothing to find.</span></label><select id="outcome"></select>
+<label for="measure">Which column is the main measure?<span class="soft">A clear difference is added to it, to see whether your analysis finds it.</span></label><select id="measure"></select>
+<label for="unit">Do several rows belong to one person, school or site?<span class="soft">Then choose the column that names it.</span></label><select id="unit"></select></div>
+<label for="runs">Runs for each kind of change<span class="soft">50 is enough for a first look. Use 100 or more for a paper.</span></label><input type="number" id="runs" value="50" min="10" max="1000">
+<div class="row"><button>Make the check and run it</button></div><p class="wrong" id="formwrong" role="alert"></p></form></section>
+<section id="work" hidden aria-labelledby="h-work"><h2 id="h-work" tabindex="-1">Running</h2><p id="said" aria-live="polite"></p><progress id="bar" value="0" max="1"></progress>
+<div class="row"><button class="quiet" id="stop" type="button">Stop</button></div><p class="wrong" id="workwrong" role="alert"></p></section>
+<section id="result" hidden aria-labelledby="h-result"><h2 id="h-result" tabindex="-1"></h2><iframe id="report" title="Report" sandbox="allow-scripts"></iframe></section>
+</main><script>
+const $=id=>document.getElementById(id),key=new URLSearchParams(location.search).get('key'),of=n=>document.querySelector(`input[name=${n}]:checked`).value;
+let files={data:[],scripts:[],checks:[]},waiting=0;
+async function ask(path,body){const r=await fetch(path,{method:body?'POST':'GET',headers:{'X-Key':key,'Content-Type':'application/json'},body:body&&JSON.stringify(body)}),d=await r.json();if(!r.ok)throw Error(d.error||'Something went wrong.');return d}
+const option=(text,value=text)=>Object.assign(document.createElement('option'),{textContent:text,value});
+async function refresh(){
+  files=await ask('/files');$('have').hidden=!files.checks.length;
+  $('checks').replaceChildren(...files.checks.map(c=>{const li=document.createElement('li'),d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=c.title;s.textContent=c.name;s.className='soft';d.append(b,s);li.append(d);
+    if(c.report){const o=Object.assign(document.createElement('button'),{textContent:'Open report',className:'quiet'});o.onclick=()=>showReport(c.name,c.title);li.append(o)}
+    const r=Object.assign(document.createElement('button'),{textContent:'Run'});r.onclick=()=>run(c.name);li.append(r);return li}));
+  for(const [id,list,none] of [['input',files.data.map(d=>d.name),'There is no CSV or TSV file in this folder'],['script',files.scripts,'There is no script in this folder']]){const old=$(id).value;$(id).replaceChildren(...(list.length?list.map(n=>option(n)):[option(none,'')]));if(list.includes(old))$(id).value=old}
+  columns();
+}
+function columns(){const c=(files.data.find(d=>d.name===$('input').value)||{columns:[]}).columns;for(const id of ['outcome','measure','unit'])$(id).replaceChildren(option(id==='unit'?'No, each row stands alone':'Skip this part',''),...c.map(n=>option(n)))}
+function kinds(){const k=of('kind');for(const d of document.querySelectorAll('[data-for]'))d.hidden=!d.dataset.for.split(' ').includes(k);const n={groups:'group',labels:'label',ranking:'score'}[k];if(n){$('secondname').textContent=`Column with the ${n}`;$('second').value=n}}
+$('input').onchange=columns;for(const r of document.querySelectorAll('input[name=kind]'))r.onchange=kinds;
+$('form').onsubmit=async e=>{e.preventDefault();$('formwrong').textContent='';const k=of('kind'),f={title:$('title').value,input:$('input').value,script:$('script').value,way:of('way'),kind:k,runs:$('runs').value};
+  if(k==='number')Object.assign(f,{value:$('value').value,conclusion:$('conclusion').value,outcome:$('outcome').value,measure:$('measure').value,unit:$('unit').value});else{f.item=$('item').value;f[{groups:'group',labels:'label',ranking:'score'}[k]]=$('second').value}
+  try{if(!f.input||!f.script)throw Error('Choose your data and your analysis first. Put both files in the folder of this app.');let d=await ask('/save',f);if(d.exists){if(!confirm(`${d.exists} already exists. Replace it?`))return;d=await ask('/save',{...f,replace:true})}await refresh();await run(d.check)}catch(x){$('formwrong').textContent=x.message}};
+async function run(name){$('workwrong').textContent='';try{await ask('/run',{check:name})}catch(x){$('work').hidden=false;$('workwrong').textContent=x.message;return}$('result').hidden=true;$('work').hidden=false;$('stop').hidden=false;$('h-work').textContent='Running';$('h-work').focus();$('work').scrollIntoView({block:'center'});follow()}
+async function follow(){clearTimeout(waiting);let s;try{s=await ask('/state')}catch{$('workwrong').textContent='The program was closed. Start it again to continue.';return}
+  $('bar').max=s.total||1;$('bar').value=s.done;$('said').textContent=`${s.done} of ${s.total} runs are done.`;
+  if(s.running){waiting=setTimeout(follow,700);return}
+  $('stop').hidden=true;if(s.error){$('h-work').textContent='Not finished';$('workwrong').textContent=s.error;return}
+  $('work').hidden=true;await refresh();showReport(s.check,s.headline)}
+function showReport(name,title){$('result').hidden=false;$('h-result').textContent=title;$('report').src=`/report?check=${encodeURIComponent(name)}&key=${encodeURIComponent(key)}`;$('h-result').focus();$('result').scrollIntoView()}
+$('stop').onclick=()=>ask('/stop',{});
+refresh().catch(x=>{$('formwrong').textContent=x.message});
+</script></body></html>

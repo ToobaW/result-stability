@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0
+
+- `result-stability app`: make a check, run it and read the report in the browser, without writing a file.
+- New kind of result, `labels`, with agreement with people (Cohen's kappa) for the whole and for every label.
+- New change, `choices`: other settings, methods or wordings that a careful researcher could have chosen.
+- `result-stability mcp`: AI assistants can run the checks in one folder.
+- New examples: a first one for newcomers, and labels from a language model on your own computer.
+- A check can be stopped and continued later.
+
 ## 0.2.1
 
 - Fixed: the plan depended on the number of processors, so a check spread over different machines could never be finished.

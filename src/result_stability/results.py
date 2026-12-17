@@ -57,7 +57,7 @@ def read(path, spec, order=None, names=None):
         if spec["value"] not in found:
             raise ResultError(f'it wrote no "{spec["value"]}"')
         return _number(found[spec["value"]], spec["value"])
-    item, value = spec["item"], spec["group" if spec["kind"] == "groups" else "score"]
+    item, value = spec["item"], spec[{"groups": "group", "labels": "label"}.get(spec["kind"], "score")]
     rows = _rows(path)
     if not rows or item not in rows[0] or value not in rows[0]:
         raise ResultError(f'the result needs the columns "{item}" and "{value}"')
@@ -66,7 +66,7 @@ def read(path, spec, order=None, names=None):
         name = names.get(row[item], row[item])
         if name in found:
             raise ResultError(f'"{name}" is in the result twice')
-        found[name] = row[value] if spec["kind"] == "groups" else _number(row[value], value)
+        found[name] = row[value] if spec["kind"] in {"groups", "labels"} else _number(row[value], value)
     return found
 
 
@@ -93,8 +93,10 @@ def match_groups(reference, other):
     return {name: pairs.get(name) for name in right}
 
 
-def moved(reference, other):
-    """The items that are in another group than in the reference result."""
+def moved(reference, other, labels=False):
+    """The items that are in another group, or have another label, than in the reference result."""
+    if labels:  # a label means the same in every run, so nothing has to be paired
+        return {i for i in reference if i in other and str(other[i]) != str(reference[i])}
     pairs = match_groups(reference, other)
     return {i for i in reference if i in other and pairs[str(other[i])] != str(reference[i])}
 
@@ -113,6 +115,40 @@ def adjusted_rand(reference, other):
     return 1.0 if best == chance else float((both - chance) / (best - chance))
 
 
+def kappa(one, two):
+    """Cohen's kappa for two arrays of labels: 1 is full agreement, 0 is what chance would give."""
+    names, codes = np.unique(np.concatenate([one, two]), return_inverse=True)
+    a, b = codes[:len(one)], codes[len(one):]
+    same = np.mean(a == b)
+    chance = (np.bincount(a, minlength=len(names)) / len(a)) @ (np.bincount(b, minlength=len(names)) / len(b))
+    return 1.0 if chance == 1 else float((same - chance) / (1 - chance))
+
+
+def compare_with_people(file, spec, reference, runs):
+    """How well labels agree with those of people, and how well the people agree with each other."""
+    rows, coders = _rows(file), spec["coders"]
+    missing = [c for c in [spec["item"], *coders] if not rows or c not in rows[0]]
+    if missing:
+        raise ResultError(f'{Path(file).name} has no column "{missing[0]}"')
+    rows = [r for r in rows if r[spec["item"]] in reference and all(r[c] for c in coders)]
+    if len(rows) < 10:
+        raise ResultError(f"{Path(file).name} has labels for only {len(rows)} of the items; at least 10 are needed")
+    items = [r[spec["item"]] for r in rows]
+    people = np.array([[r[c] for r in rows] for c in coders])
+    ours = np.array([str(reference[i]) for i in items])
+    with_people = lambda labels, pick=slice(None): float(np.mean([kappa(labels[pick], p[pick]) for p in people]))
+    rng = np.random.default_rng(0)
+    spread = [with_people(ours, rng.integers(0, len(items), len(items))) for _ in range(1000)]
+    pairs = [(a, b) for a in range(len(coders)) for b in range(a)]
+    every = [with_people(np.array([str(r.get(i, "")) for i in items])) for r in runs]
+    agreed = (people == people[0]).all(axis=0)  # items that all people give the same label
+    by_label = [{"label": str(name), "items": int(n), "same": float(np.mean(ours[agreed & (people[0] == name)] == name))}
+                for name, n in zip(*np.unique(people[0][agreed], return_counts=True))]
+    return {"items": len(items), "coders": len(coders), "kappa": with_people(ours), "interval": [float(v) for v in np.percentile(spread, [2.5, 97.5])],
+            "between_people": float(np.mean([kappa(people[a], people[b]) for a, b in pairs])) if pairs else None,
+            "runs": [min(every), max(every)] if every else None, "by_label": sorted(by_label, key=lambda r: r["same"])}
+
+
 def ranked(scores, better):
     """Items from best to worst. Equal scores keep the order of the names."""
     sign = -1 if better == "higher" else 1
@@ -124,11 +160,11 @@ def difference(spec, reference, other):
     if spec["kind"] == "number":
         size = abs(other - reference)
         return 0.0 if size <= spec["tolerance"] * max(abs(reference), 1e-12) else size
-    if spec["kind"] == "groups":
+    if spec["kind"] in {"groups", "labels"}:
         shared = sum(i in other for i in reference)
         if not shared:
             raise ResultError("it has no items in common with the first run")
-        return len(moved(reference, other)) / shared
+        return len(moved(reference, other, spec["kind"] == "labels")) / shared
     shared = [i for i in reference if i in other]
     if len(shared) < 2:
         raise ResultError("it has fewer than two items in common with the first run")

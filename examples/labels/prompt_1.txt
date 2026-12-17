@@ -1,0 +1,5 @@
+What feeling does this comment show: positive, negative or neutral?
+Answer with one word.
+
+Comment: {text}
+Answer:

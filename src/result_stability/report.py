@@ -32,8 +32,7 @@ def methods_text(check, judgement):
     if main:
         parts.append(f"We repeated the analysis {main.runs} times; each time we {CHANGES[main.change][1]}.")
         if spec["kind"] == "groups":
-            text = main.text.replace("items kept", "items kept", 1)
-            parts.append(f"{text} The mean adjusted Rand index against the first run was {judgement.agreement:.2f}.")
+            parts.append(f"{main.text} The mean adjusted Rand index against the first run was {judgement.agreement:.2f}.")
         else:
             parts.append(main.text)
     for change, finding in by.items():
@@ -41,12 +40,25 @@ def methods_text(check, judgement):
             parts.append(f"We also repeated it on {finding.runs} data sets in which the outcome was shuffled. {finding.text}")
         elif finding.group == SOMETHING:
             parts.append(f"In {finding.runs} further data sets we shuffled the outcome and added a difference of one standard deviation. {finding.text}")
+        elif change == "choices":
+            parts.append(f"We also {CHANGES[change][1]}. {finding.text}")
         elif finding.level == "problem" and change != judgement.basis:
             parts.append(f"When we {CHANGES[change][1]}, the result was different: {finding.text}")
     fine = [c for c, f in by.items() if f.group == NEVER and f.level == "ok"]
+    if judgement.people:
+        parts.append(people_text(judgement.people))
     if fine:
         parts.append(f"These changes had no effect: {', '.join(fine)}.")
     return " ".join(parts)
+
+
+def people_text(p):
+    """Agreement with people, in one or two sentences."""
+    text = (f"On {p['items']:,} items that people had labelled, the agreement with them was {p['kappa']:.2f} "
+            f"(Cohen's kappa, 95% interval {p['interval'][0]:.2f} to {p['interval'][1]:.2f}).")
+    if p["between_people"] is not None:
+        text += f" The people agreed with each other at {p['between_people']:.2f}."
+    return text
 
 
 def as_data(check, judgement):
@@ -56,7 +68,7 @@ def as_data(check, judgement):
         "passed": not judgement.problems, "based_on": judgement.basis, "adjusted_rand_index": judgement.agreement,
         "findings": [{"change": f.change, "kind": f.group, "level": f.level, "text": f.text, "runs": f.runs,
                       "share_held": f.held} for f in judgement.findings],
-        "not_tested": check.skipped, "groups": judgement.groups, "methods_text": methods_text(check, judgement),
+        "not_tested": check.skipped, "groups": judgement.groups, "people": judgement.people, "methods_text": methods_text(check, judgement),
     }
 
 
@@ -82,7 +94,7 @@ def _strip(values, low, high, kind, limit, first):
         if mark is not None and low <= mark <= high:
             out.append(f'<line class="{name}" x1="{at(mark):.1f}" x2="{at(mark):.1f}" y1="3" y2="{tall - 3}"/>')
     for value, shift in zip(values, rng.uniform(-11, 11, len(values))):
-        label = f"{100 * value:.1f}% moved" if kind == "groups" else number(value)
+        label = f"{100 * value:.1f}% moved" if kind in {"groups", "labels"} else number(value)
         out.append(f'<circle cx="{at(value):.1f}" cy="{tall / 2 + shift:.1f}" r="4"><title>{label}</title></circle>')
     return "".join(out) + "</svg>"
 
@@ -113,8 +125,8 @@ def _findings(check, judgement):
                 f'<div class="seen">{_strip(drawn[f.change], low, high, spec["kind"], limit, first)}<p>{escape(f.text)}</p></div>'
                 f'<div class="chip {f.level}"><i aria-hidden="true">{sign}</i>{name}</div></div>')
         html.append("</div>")
-    if spec["kind"] == "groups":
-        html.append(f'<p class="scale">Each dot is one run. Left is 0% of items moved, right is {100 * high:.0f}%.</p>')
+    if spec["kind"] in {"groups", "labels"}:
+        html.append(f'<p class="scale">Each dot is one run. Left is 0% of items changed, right is {100 * high:.0f}%.</p>')
     elif spec["kind"] == "number":
         marks = " The dashed line is the limit of the conclusion." if limit is not None else ""
         html.append(f'<p class="scale">Each dot is one run, from {number(low)} to {number(high)}. '
@@ -122,20 +134,37 @@ def _findings(check, judgement):
     return "".join(html)
 
 
-def _groups(judgement):
+def _groups(judgement, word):
     if not judgement.groups:
         return ""
     rows = []
     for g in judgement.groups[:25]:
-        goes = f"group {escape(g['goes'])}" if g["goes"] and g["goes"] != "a new group" else (g["goes"] or "stay together")
+        goes = f"{word} {escape(g['goes'])}" if g["goes"] and g["goes"] != "a new group" else (g["goes"] or "stay together")
         rows.append(f"<tr><td>{escape(g['group'])}</td><td class='n'>{g['size']:,}</td>"
                     f"<td><div class='bar'><i style='width:{100 * g['mean']:.1f}%'></i></div></td>"
                     f"<td class='n'>{percent(g['mean'])}</td><td>{goes}</td></tr>")
-    more = f"<p class='scale'>The {len(judgement.groups) - 25} most stable groups are left out.</p>" if len(judgement.groups) > 25 else ""
-    return ("<section><h2>Which groups are uncertain</h2><p class='lead'>Least stable first. An uncertain group can still be "
-            "real, but its border is not settled by these data.</p><div class='wide'><table><thead><tr><th>Group</th>"
+    more = f"<p class='scale'>The {len(judgement.groups) - 25} most stable {word}s are left out.</p>" if len(judgement.groups) > 25 else ""
+    return (f"<section><h2>Which {word}s are uncertain</h2><p class='lead'>Least stable first. An uncertain {word} can still be "
+            f"right, but its border is not settled by these data.</p><div class='wide'><table><thead><tr><th>{word.capitalize()}</th>"
             "<th class='n'>Items</th><th>How often items stay</th><th class='n'></th><th>Otherwise they go to</th></tr></thead>"
             f"<tbody>{''.join(rows)}</tbody></table></div>{more}</section>")
+
+
+def _people(p):
+    if not p:
+        return ""
+    if p["between_people"] is None:
+        note = "There is only one set of labels from people, so this does not show how hard the task is for them."
+    elif p["interval"][1] < p["between_people"]:
+        note = "The analysis agrees with people less than people agree with each other."
+    else:
+        note = "The analysis agrees with people about as well as they agree with each other."
+    rows = "".join(f"<tr><td>{escape(r['label'])}</td><td class='n'>{r['items']:,}</td><td><div class='bar'><i style='width:{100 * r['same']:.1f}%'></i></div></td>"
+                   f"<td class='n'>{percent(r['same'])}</td></tr>" for r in p["by_label"])
+    spread = f" Over all repeated runs it was {p['runs'][0]:.2f} to {p['runs'][1]:.2f}." if p["runs"] else ""
+    return (f"<section><h2>Compared with people</h2><p class='lead'>{note}</p><p>{escape(people_text(p))}{spread} Kappa is 1 for full agreement and 0 for "
+            "what chance would give.</p><div class='wide'><table><thead><tr><th>Label given by people</th><th class='n'>Items</th>"
+            f"<th>How often the analysis gives the same</th><th class='n'></th></tr></thead><tbody>{rows}</tbody></table></div></section>")
 
 
 def _map(check, judgement):
@@ -214,7 +243,7 @@ def build(check, judgement, records):
 <title>{escape(check.title)}: stability report</title><style>{STYLE}</style></head><body><main>
 <h1>{escape(check.title)}</h1><p class="headline">{escape(judgement.headline)}</p><p class="lead">{', '.join(words)}.</p>
 <section><h2>What we changed and what happened</h2>{_findings(check, judgement)}</section>
-{_groups(judgement)}{_map(check, judgement)}
+{_people(judgement.people)}{_groups(judgement, check.result["kind"][:-1])}{_map(check, judgement)}
 <section><h2>For your methods section</h2><blockquote>{escape(methods_text(check, judgement))}</blockquote></section>
 <section><h2>What this check cannot tell you</h2><p class="lead">A result can be stable and still be wrong. This check does not see a wrong unit, a wrong column or a biased sample.</p>
 {f'<p>Not tested:</p><ul>{skipped}</ul>' if skipped else ''}</section>

@@ -38,6 +38,7 @@ class Judgement:
     groups: list          # groups only: one dict per group of the first run
     agreement: float | None
     basis: str | None     # the change that items, groups and agreement are based on
+    people: dict | None = None  # labels only: agreement with people
 
     @property
     def problems(self):
@@ -90,13 +91,14 @@ def _little(check, change, found, failed, distances, reference, kept):
         return Finding(change, "problem", f"The analysis failed in all {n} runs: {failed[0]['note']}", n)
     if not any(distances) and not failed:
         return Finding(change, "ok", f"No effect in {n} of {n} runs.", n, found if spec["kind"] == "number" else distances, 1.0)
-    if spec["kind"] == "groups":
+    if spec["kind"] in {"groups", "labels"}:
         share = sum(k >= SAFE for k in kept.values()) / len(kept)
         counts = [len({*map(str, r.values())}) for r in found]
         size = f"{min(counts)}" if min(counts) == max(counts) else f"{min(counts)} to {max(counts)}"
+        word = spec["kind"][:-1]
+        more = f" The runs gave {size} groups." if word == "group" else ""
         return Finding(change, "ok" if share >= SAFE else "note",
-                       f"{percent(share)} of the items kept their group in at least 9 of 10 runs. "
-                       f"The runs gave {size} groups.{lost}", n, distances, share)
+                       f"{percent(share)} of the items kept their {word} in at least 9 of 10 runs.{more}{lost}", n, distances, share)
     held = [results.conclusion(spec, reference, r) for r in found]
     if spec["kind"] == "ranking":
         share, first = sum(held) / len(held), results.ranked(reference, spec["better"])[0]
@@ -112,6 +114,35 @@ def _little(check, change, found, failed, distances, reference, kept):
     share = sum(held) / len(held)
     return Finding(change, "ok" if share >= SAFE else "note",
                    f"The conclusion held in {sum(held)} of {len(held)} runs. {span}{lost}", n, found, share)
+
+
+def _choices(check, change, records, reference):
+    """Other choices that a careful researcher could have made. Each one is run once."""
+    spec, parts, distances, close = check.result, [], [], True
+    for record in records:
+        name, value = record["choice"]
+        what = f"{name} = {value}"
+        if record["status"] == "failed":
+            parts.append(f"with {what} the analysis failed: {record['note']}")
+            close = False
+            continue
+        distance = results.difference(spec, reference, record["found"])
+        distances.append(distance)
+        if spec["kind"] in {"groups", "labels"}:
+            parts.append(f"with {what}, {percent(distance)} of the items got another {spec['kind'][:-1]}")
+            close &= distance <= 1 - SAFE
+        elif spec["kind"] == "ranking":
+            first = results.ranked(record["found"], spec["better"])[0]
+            parts.append(f"with {what}, {first} comes first")
+            close &= bool(results.conclusion(spec, reference, record["found"]))
+        else:
+            parts.append(f"with {what} it is {number(record['found'])}")
+            same = results.conclusion(spec, reference, record["found"])
+            close &= distance == 0 if same is None else same
+    first = f" The first run gave {number(reference)}." if spec["kind"] == "number" else ""
+    text = "; ".join(parts) + "." + first
+    values = [r["found"] for r in records if r["status"] == "done"] if spec["kind"] == "number" else distances
+    return Finding(change, "ok" if close else "note", text[0].upper() + text[1:], len(records), values)
 
 
 def _nothing(check, change, found, failed, reference):
@@ -167,12 +198,12 @@ def judge(check, records):
     done = {c: [r["found"] for r in by[c] if r["status"] == "done"] for c in by}
     failed = {c: [r for r in by[c] if r["status"] == "failed"] for c in by}
     distances = {c: [results.difference(spec, reference, f) for f in done[c]] for c in done if c not in {"shuffle", "plant"}}
-    kept = {}
-    if spec["kind"] == "groups":
+    kept, labels = {}, spec["kind"] == "labels"
+    if spec["kind"] in {"groups", "labels"}:
         for change in set(done) - {"reference", "copy"}:
             seen, same = Counter(), Counter()
             for found in done[change]:
-                away = results.moved(reference, found)
+                away = results.moved(reference, found, labels)
                 present = [i for i in reference if i in found]
                 seen.update(present)
                 same.update(i for i in present if i not in away)
@@ -196,6 +227,8 @@ def judge(check, records):
                                     "already changed the result. Check how the analysis reads the file.", len(records_here)))
         elif group == NEVER:
             findings.append(_never(check, change, done[change], failed[change], distances[change], floor))
+        elif change == "choices":
+            findings.append(_choices(check, change, records_here, reference))
         elif group == LITTLE:
             findings.append(_little(check, change, done[change], failed[change], distances[change], reference, kept.get(change, {})))
         elif group == NOTHING:
@@ -207,20 +240,23 @@ def judge(check, records):
     ways = [c for c in ("seed", "leave out", "row order", "last digits") if done.get(c) and c in check.changes]
     basis = next((c for c in ways if any(distances[c])), ways[0] if ways else None)
     groups, agreement = [], None
-    if spec["kind"] == "groups" and basis:
-        agreement = float(np.mean([results.adjusted_rand(reference, f) for f in done[basis]]))
-        groups = _by_group(reference, done[basis], kept[basis])
-    return Judgement(reference, findings, _headline(spec, findings, basis), kept.get(basis, {}), groups, agreement, basis)
+    if spec["kind"] in {"groups", "labels"} and basis:
+        agreement = None if labels else float(np.mean([results.adjusted_rand(reference, f) for f in done[basis]]))
+        groups = _by_group(reference, done[basis], kept[basis], labels)
+    people = None
+    if "people" in spec:
+        people = results.compare_with_people(check.path.parent / spec["people"], spec, reference, done.get("seed") or done.get("again", []))
+    return Judgement(reference, findings, _headline(spec, findings, basis), kept.get(basis, {}), groups, agreement, basis, people)
 
 
-def _by_group(reference, runs, kept):
+def _by_group(reference, runs, kept, labels=False):
     """For each group of the first run: its size, how stable it is, and where its items go."""
     members, goes = defaultdict(list), defaultdict(Counter)
     for item, group in reference.items():
         members[str(group)].append(item)
     for found in runs:
-        pairs = results.match_groups(reference, found)
-        for item in results.moved(reference, found):
+        pairs = {str(g): str(g) for g in found.values()} if labels else results.match_groups(reference, found)
+        for item in results.moved(reference, found, labels):
             goes[str(reference[item])][pairs[str(found[item])] or "a new group"] += 1
     rows = [{"group": g, "size": len(items), "stable": sum(kept.get(i, 0) >= SAFE for i in items) / len(items),
              "mean": float(np.mean([kept.get(i, 0) for i in items])),
@@ -243,6 +279,8 @@ def _headline(spec, findings, basis):
              "row order": "the rows in another order", "last digits": "numbers changed in the last digits"}[basis]
     if spec["kind"] == "groups":
         return f"{percent(main.held)} of the items stay in their group with {cause}."
+    if spec["kind"] == "labels":
+        return f"{percent(main.held)} of the items keep their label with {cause}."
     if main.held is None:
         return "The result does not change." if main.level == "ok" else f"The result changes with {cause}."
     what = "The same item comes first" if spec["kind"] == "ranking" else "The conclusion holds"

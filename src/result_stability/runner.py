@@ -52,8 +52,10 @@ def change_input(check, run, table, record):
     raise ValueError(run.change)
 
 
-def _do(check, run, table, mark, retry, call=None):
+def _do(check, run, table, mark, retry, call=None, stop=lambda: False):
     """Do one run. Failures are results too, so they are recorded rather than raised."""
+    if stop():
+        return None
     folder = check.folder / run.key
     record_file = folder / "run.json"
     if record_file.is_file():
@@ -64,10 +66,12 @@ def _do(check, run, table, mark, retry, call=None):
     folder.mkdir(parents=True)
     record = {"key": run.key, "change": run.change, "number": run.number, "seed": run.seed,
               "fingerprint": mark, "status": "done", "found": None, "note": ""}
+    if run.choice:
+        record["choice"] = list(run.choice)
     source, order, names = check.input, None, {}
     started = time.perf_counter()
     try:
-        if run.change not in {"reference", "again", "seed", "threads", "environment"}:
+        if run.change not in {"reference", "again", "seed", "threads", "environment", "choices"}:
             changed, order, names = change_input(check, run, table, record)
             if changed is None:
                 record |= {"status": "skipped", "note": "the input has nothing that this change applies to"}
@@ -80,6 +84,9 @@ def _do(check, run, table, mark, retry, call=None):
             record["found"] = _plain(results.read(output, check.result, order, names))
             return record
         places = {"input": str(source), "output": str(output), "seed": str(run.seed), "folder": str(folder)}
+        places |= {name: str(values[0]) for name, values in check.choices.items()}
+        if run.choice:
+            places[run.choice[0]] = str(run.choice[1])
         command = []
         for word in plan.words(check.command):
             for name, value in places.items():
@@ -110,6 +117,11 @@ def _plain(found):
     return found if isinstance(found, float) else {str(k): v for k, v in found.items()}
 
 
+def cores():
+    """Processor cores that this program may use. On a cluster that is fewer than the machine has."""
+    return len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count() or 2
+
+
 def part_of(runs, part):
     """The share of the runs that task `i` of `n` does. Costs are spread evenly."""
     if part is None:
@@ -118,21 +130,25 @@ def part_of(runs, part):
     return runs[i - 1::n]
 
 
-def run(check, part=None, jobs=1, retry=False, progress=lambda done, total, record: None, call=None):
+def run(check, part=None, jobs=1, retry=False, progress=lambda done, total, record: None, call=None,
+        stop=lambda: False):
     """Do the planned runs that are not saved yet, and return their records in plan order.
 
     With call, a Python function call(input, output, seed) runs in place of the command.
+    When stop() becomes true, no new run is started. The runs that are done stay saved.
     """
     mark, todo = check.fingerprint(), part_of(check.plan(), part)
     table = read_table(check.input) if check.input else None
     records = {}
     with ThreadPoolExecutor(max_workers=max(1, jobs)) as pool:
-        waiting = {pool.submit(_do, check, item, table, mark, retry, call): item for item in todo}
+        waiting = {pool.submit(_do, check, item, table, mark, retry, call, stop): item for item in todo}
         for future in as_completed(waiting):
             record = future.result()
+            if record is None:
+                continue
             records[record["key"]] = record
             progress(len(records), len(todo), record)
-    return [records[item.key] for item in todo]
+    return [records[item.key] for item in todo if item.key in records]
 
 
 def saved(check):

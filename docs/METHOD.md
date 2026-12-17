@@ -20,6 +20,7 @@ Metamorphic testing avoids the need for a right answer. It changes the input in 
 | Seed | Another random seed | `runs` |
 | Leave out | A random 5% of the rows are left out | `runs` |
 | Last digits | Measured numbers change by about one part in a million | up to 20 |
+| Choices | Another reasonable choice that you listed, such as another setting or another wording, one at a time | 1 for each |
 | **Nothing to find** | | |
 | Shuffle | The outcome is dealt out again at random, per row or per unit such as a patient | `runs` |
 | **Something to find** | | |
@@ -31,6 +32,7 @@ Only one thing changes at a time, and all other runs keep the first seed. Before
 
 - **Number:** the distance from the first run. Differences below one part in a million count as none.
 - **Groups:** group names carry no meaning, so the groups of two runs are paired to agree on as many items as possible (the assignment problem). The distance is the share of items that are then in another group. The adjusted Rand index is reported as well.
+- **Labels:** a label means the same in every run, so nothing is paired. The distance is the share of items with another label. Agreement with people is Cohen's kappa, averaged over the people, with a 95% bootstrap interval over the items.
 - **Ranking:** Kendall's tau, rescaled so that 0 is the same order and 1 is the reverse.
 
 An item is called stable when it keeps its group in at least 9 of 10 runs.
@@ -93,6 +95,7 @@ The cases were chosen by hand and the data are simulated. The table shows which 
 | [GeMTest](https://tum-i4.github.io/gemtest-doc/) | Metamorphic tests of Python code, written by software testers | Here the changes are ready-made and the analysis can be in any language |
 | [vflow](https://github.com/Yu-Group/veridical-flow) | Stability of judgement calls in a Python data science pipeline | Needs the pipeline to be written with it; looks at choices, not at mistakes |
 | [scICE](https://doi.org/10.1038/s41467-025-60702-8) | Consistency of cell groups in single-cell data | Faster and more detailed, for that one purpose |
+| [promptstability](https://www.cambridge.org/core/journals/political-science-research-and-methods/article/prompt-stability-scoring-for-text-annotation-with-large-language-models/2ED0A96EEF511F1A79C3F00F8BA126EB) | Stability of labels from a language model over repeated runs and similar prompts | Made for that one purpose; here wordings are one change among others, next to agreement with people |
 | [Verificarlo](https://github.com/verificarlo/verificarlo) | Effect of rounding in compiled code | Goes deeper into the arithmetic; needs the code to be compiled with it |
 
 None of the single ideas here is new. What this tool adds is one check for any analysis, a comparison of every effect with plain randomness, and a public record of what it misses.

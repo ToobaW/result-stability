@@ -1,0 +1,5 @@
+You label comments for a research project. The labels are neutral, negative and positive.
+Give the one label that fits the feeling of the comment best.
+
+Comment: {text}
+Label:

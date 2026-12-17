@@ -27,6 +27,7 @@ CHANGES = {
     "seed": (LITTLE, "used another random seed"),
     "leave out": (LITTLE, "left out a few rows at random"),
     "last digits": (LITTLE, "changed measured numbers in the last digits"),
+    "choices": (LITTLE, "made another reasonable choice, one at a time"),
     "shuffle": (NOTHING, "shuffled the outcome, so there was nothing left to find"),
     "plant": (SOMETHING, "shuffled the outcome and then added a clear difference that should be found"),
 }
@@ -55,6 +56,7 @@ class Run:
     seed: int
     threads: int | None = None
     env: dict = field(default_factory=dict, hash=False)
+    choice: tuple = ()  # the name and value of the one setting that differs from the first run
 
     @property
     def key(self):
@@ -75,6 +77,7 @@ class Check:
     changes: list
     skipped: dict
     map: dict | None
+    choices: dict = field(default_factory=dict)
 
     @property
     def folder(self):
@@ -98,6 +101,9 @@ class Check:
             elif change == "environment":
                 runs += [Run(change, i, self.seed, env={"TZ": zone, "LC_ALL": language, "PYTHONHASHSEED": str(i)})
                          for i, (zone, language) in enumerate(PLACES, 1)]
+            elif change == "choices":
+                others = [(name, value) for name, values in self.choices.items() for value in values[1:]]
+                runs += [Run(change, i, self.seed, choice=other) for i, other in enumerate(others, 1)]
             elif change == "seed":
                 runs += [Run(change, i, self.seed + i) for i in range(1, self.runs + 1)]
             else:
@@ -110,6 +116,9 @@ class Check:
         digest = hashlib.sha256()
         digest.update(json.dumps([self.command, self.seed, self.result, self.data], sort_keys=True).encode())
         files = [self.path.parent / word for word in words(self.command)]
+        if self.choices:
+            digest.update(json.dumps(self.choices, sort_keys=True).encode())
+            files += [self.path.parent / str(value) for values in self.choices.values() for value in values]
         for file in [self.input, *files]:
             if file and file.is_file() and file.suffix not in {".exe", ""}:
                 digest.update(file.name.encode() + file.read_bytes())
@@ -130,7 +139,7 @@ def load(path):
         raise CheckError(f"There is no file {path.name}.") from None
     except tomllib.TOMLDecodeError as error:
         raise CheckError(f"{path.name} is not valid TOML: {error}") from None
-    _known(raw, {"title", "command", "input", "seed", "runs", "timeout", "changes", "result", "data", "map"}, path.name)
+    _known(raw, {"title", "command", "input", "seed", "runs", "timeout", "changes", "result", "data", "map", "choices"}, path.name)
 
     command, result, data = raw.get("command", ""), raw.get("result", {}), raw.get("data", {})
     if "{output}" not in command:
@@ -141,12 +150,12 @@ def load(path):
     if source and not source.is_file():
         raise CheckError(f"There is no input file {raw['input']}.")
 
-    _known(result, {"kind", "file", "item", "group", "score", "value", "better", "conclusion", "chance", "tolerance"}, "[result]")
+    _known(result, {"kind", "file", "item", "group", "score", "value", "better", "conclusion", "chance", "tolerance", "label", "people", "coders"}, "[result]")
     _known(data, {"names", "outcome", "unit", "measure", "leave_out", "noise"}, "[data]")
     kind = result.get("kind")
-    needs = {"groups": ["item", "group"], "ranking": ["item", "score"], "number": ["value"]}
+    needs = {"groups": ["item", "group"], "labels": ["item", "label"], "ranking": ["item", "score"], "number": ["value"]}
     if kind not in needs:
-        raise CheckError('[result] needs kind = "groups", "ranking" or "number".')
+        raise CheckError('[result] needs kind = "groups", "labels", "ranking" or "number".')
     if not str(result.get("file", "")).endswith(".npy"):
         for name in needs[kind]:
             if name not in result:
@@ -156,6 +165,18 @@ def load(path):
     if "conclusion" in result and not re.fullmatch(r"\s*(<=|>=|<|>)\s*-?[\d.]+(e-?\d+)?\s*", result["conclusion"]):
         raise CheckError('conclusion must look like "< 0.05" or "> 0.7".')
 
+    if "people" in result:
+        if kind != "labels" or not result.get("coders") or not isinstance(result["coders"], list):
+            raise CheckError('people needs kind = "labels" and coders = ["column", ...], one column for each person.')
+        if not (path.parent / result["people"]).is_file():
+            raise CheckError(f"There is no file {result['people']}.")
+    choices = raw.get("choices", {})
+    for name, values in choices.items():
+        if not isinstance(values, list) or len(values) < 2:
+            raise CheckError(f"[choices] {name} needs a list of at least two values. The first one is yours.")
+        if name in {"input", "output", "seed", "folder"} or "{" + name + "}" not in command:
+            raise CheckError(f"[choices] {name} must appear in command as {{{name}}}.")
+
     asked = raw.get("changes", list(CHANGES))
     for change in asked:
         if change not in CHANGES:
@@ -163,6 +184,8 @@ def load(path):
     why = {}
     if "{seed}" not in command:
         why["seed"] = "the command has no {seed}"
+    if not choices:
+        why["choices"] = "there is no [choices]"
     if not source:
         why |= dict.fromkeys(["row order", "column order", "names", "leave out", "last digits", "shuffle", "plant"],
                              "there is no input file")
@@ -191,5 +214,5 @@ def load(path):
         data={"names": [], "leave_out": 0.05, "noise": 1e-6} | data,
         changes=[c for c in CHANGES if c in asked and c not in why],
         skipped={c: why.get(c, "it was not asked for") for c in CHANGES if c not in asked or c in why},
-        map=raw.get("map"),
+        map=raw.get("map"), choices=choices,
     )

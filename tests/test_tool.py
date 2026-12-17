@@ -385,3 +385,150 @@ def test_the_starting_file_is_valid(tmp_path):
 @pytest.mark.parametrize("share, text", [(1, "100%"), (0.9999, "over 99%"), (0.5, "50%"), (0.0001, "under 1%"), (0, "0%")])
 def test_percentages_do_not_hide_exceptions(share, text):
     assert verdict.percent(share) == text
+
+
+# Labels, people and other choices
+
+LABEL = ("import os\nout = open(sys.argv[2], 'w'); out.write('id,label\\n')\nfor r in rows:\n"
+         "    n = int(r['id'][1:]); word = 'good' if n % 2 else 'bad'\n"
+         "    if n < 8 and random.Random(f'{seed}{n}').random() < 0.5: word = 'unclear'\n"
+         "    out.write(f\"{r['id']},{word}\\n\")\n")
+LABELS = {"kind": "labels", "item": "id", "label": "label"}
+
+
+def test_labels_are_compared_by_name_and_not_paired_up():
+    one, two = {"a": "x", "b": "y"}, {"a": "y", "b": "x"}
+    assert results.moved(one, two) == set() and results.moved(one, two, labels=True) == {"a", "b"}
+
+
+def test_kappa_matches_known_values():
+    a = np.array(["y"] * 25 + ["n"] * 25)
+    b = np.array(["y"] * 20 + ["n"] * 5 + ["y"] * 10 + ["n"] * 15)
+    assert results.kappa(a, b) == pytest.approx(0.4)  # the example in Cohen's textbook case: 70% agreement, 50% by chance
+    assert results.kappa(a, a) == 1 and results.kappa(a, a[::-1]) == pytest.approx(-1)
+
+
+def test_labels_are_compared_with_people(study, tmp_path):
+    (tmp_path / "people.csv").write_text("id,anna,ben\n" + "".join(f"s{i},{'good' if i % 2 else 'bad'},{'bad' if i in (9, 11) else 'good' if i % 2 else 'bad'}\n" for i in range(40)))
+    check = study(LABEL, LABELS | {"people": "people.csv", "coders": ["anna", "ben"]}, changes=["again", "seed"])
+    judgement, found = findings(check)
+    assert found["again"].level == "ok" and found["seed"].held == pytest.approx(32 / 40)
+    assert judgement.headline == "80% of the items keep their label with another random seed."
+    people = judgement.people
+    assert people["between_people"] == pytest.approx(0.9) and people["interval"][0] < people["kappa"] < people["interval"][1]
+    page = report.build(check, judgement, runner.run(check))
+    assert "Compared with people" in page and "Which labels are uncertain" in page
+
+
+def test_people_need_enough_shared_items(study, tmp_path):
+    (tmp_path / "people.csv").write_text("id,anna\ns1,good\n")
+    with pytest.raises(results.ResultError, match="at least 10"):
+        findings(study(LABEL, LABELS | {"people": "people.csv", "coders": ["anna"]}, changes=["again"]))
+
+
+def test_other_choices_are_tried_one_at_a_time(study):
+    script = "v = float(sys.argv[4]) * (2 if sys.argv[5] == 'b' else 1)\n" + SAVE
+    check = study(script, VALUE | {"conclusion": "< 0.05"}, changes=["again"])
+    text = check.path.read_text().replace("{seed}", "{seed} {size} {way}").replace('["again"]', '["choices"]')
+    check.path.write_text(text + '\n[choices]\nsize = [0.04, 0.03, 0.9]\nway = ["a", "b"]\n')
+    check = plan.load(check.path)
+    assert [r.choice for r in check.plan() if r.change == "choices"] == [("size", 0.03), ("size", 0.9), ("way", "b")]
+    judgement, found = findings(check)
+    assert found["choices"].level == "note" and found["choices"].values == [0.03, 0.9, 0.08]
+    assert "With size = 0.03 it is 0.03; with size = 0.9 it is 0.9; with way = b it is 0.08." in found["choices"].text
+
+
+@pytest.mark.parametrize("extra,wrong", [("[choices]\nsize = [1]", "at least two"), ("[choices]\nsize = [1, 2]", "must appear in command")])
+def test_mistakes_in_choices_are_explained(study, extra, wrong):
+    path = study(MEAN, VALUE).path
+    path.write_text(path.read_text() + "\n" + extra)
+    with pytest.raises(CheckError, match=wrong):
+        plan.load(path)
+
+
+def test_a_run_can_be_stopped_and_continued(study):
+    check, done = study(MEAN, VALUE), []
+    runner.run(check, jobs=1, progress=lambda n, total, record: done.append(n), stop=lambda: len(done) >= 3)
+    assert 3 <= len(runner.saved(check)[0]) < len(check.plan())
+    assert len(runner.run(check)) == len(check.plan())
+
+
+# The app and the connection for AI assistants
+
+def call(link, path, body=None, key=None, host=None):
+    import urllib.error
+    import urllib.request
+    base, own = link.split("/?key=")
+    request = urllib.request.Request(base + path, data=None if body is None else json.dumps(body).encode(),
+                                     headers={"X-Key": own if key is None else key} | ({"Host": host} if host else {}))
+    try:
+        with urllib.request.urlopen(request, timeout=20) as reply:
+            return reply.status, reply.read().decode()
+    except urllib.error.HTTPError as error:
+        return error.code, error.read().decode()
+
+
+@pytest.fixture
+def opened(study):
+    import threading
+
+    from result_stability import app
+    check = study("v = 0.5\n" + SAVE, VALUE)
+    check.path.unlink()
+    server, link, state = app.serve(check.path.parent, cli.finish)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    yield link, state, check.path.parent
+    server.shutdown()
+
+
+FORM = {"title": "My first check", "input": "data.csv", "script": "study.py", "way": "seed last", "kind": "number", "value": "v", "conclusion": "< 0.05", "outcome": "arm", "runs": 10}
+
+
+def test_the_app_makes_runs_and_reports_a_check(opened):
+    import time
+    link, state, folder = opened
+    data = json.loads(call(link, "/files")[1])
+    assert data["data"] == [{"name": "data.csv", "columns": ["id", "arm", "x"]}] and data["scripts"] == ["study.py"]
+    assert json.loads(call(link, "/save", FORM)[1])["check"] == "my_first_check.toml"
+    assert json.loads(call(link, "/save", FORM)[1]) == {"exists": "my_first_check.toml"}
+    path = folder / "my_first_check.toml"
+    path.write_text(path.read_text().replace('"python ', f'"\'{PYTHON}\' ' if os.name != "nt" else '"python '))
+    assert call(link, "/run", {"check": path.name})[0] == 200
+    for _ in range(300):
+        if not state.state["running"]:
+            break
+        time.sleep(0.1)
+    assert state.state["error"] is None and state.state["headline"]
+    status, page = call(link, "/report?check=my_first_check.toml")
+    assert status == 200 and "My first check" in page
+
+
+def test_the_app_refuses_strangers_and_other_folders(opened):
+    link, state, folder = opened
+    assert call(link, "/files", key="wrong")[0] == 403 and call(link, "/files", key="")[0] == 403
+    assert call(link, "/files", host="evil.example")[0] == 403
+    (folder.parent / "outside.toml").write_text("title = 'x'")
+    for name in ("../outside.toml", str(folder.parent / "outside.toml"), "study.py", ""):
+        assert call(link, "/run", {"check": name})[0] == 400
+        assert call(link, f"/report?check={name}")[0] == 400
+    assert call(link, "/save", FORM | {"script": "../../bin/sh"})[0] == 400
+    assert call(link, "/save", FORM | {"title": '"; evil', "conclusion": "maybe"})[0] == 400
+    assert not list(folder.glob("*.toml"))
+
+
+def test_an_assistant_can_run_a_check(study):
+    import io
+
+    from result_stability import mcp
+    check = study(MEAN, VALUE, changes=["again"])
+    ask = lambda n, method, **params: json.dumps({"jsonrpc": "2.0", "id": n, "method": method, "params": params}) + "\n"
+    lines = (ask(1, "initialize", protocolVersion="2025-06-18") + '{"jsonrpc": "2.0", "method": "notifications/initialized"}\n'
+             + ask(2, "tools/list") + ask(3, "tools/call", name="list_checks") + ask(4, "tools/call", name="run_check", arguments={"check": "check.toml"})
+             + ask(5, "tools/call", name="read_findings", arguments={"check": "../check.toml"}) + ask(6, "nothing") + "not json\n")
+    out = io.StringIO()
+    mcp.main(check.path.parent, cli.finish, io.StringIO(lines), out)
+    first, tools, listed, ran, refused, unknown, broken = map(json.loads, out.getvalue().splitlines())
+    assert first["result"]["protocolVersion"] == "2025-06-18" and len(tools["result"]["tools"]) == 3
+    assert json.loads(listed["result"]["content"][0]["text"])[0]["check"] == "check.toml"
+    assert json.loads(ran["result"]["content"][0]["text"])["passed"] is True and refused["result"]["isError"]
+    assert unknown["error"]["code"] == -32601 and broken["error"]["code"] == -32700

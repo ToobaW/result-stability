@@ -1,0 +1,16 @@
+title   = "Feelings in comments, labelled by a language model"
+command = "python label_texts.py {input} {output} --seed {seed} --prompt {prompt} --temperature {temperature}"
+input   = "comments.csv"
+runs    = 10
+changes = ["again", "row order", "seed", "choices"]
+
+[result]
+kind   = "labels"
+item   = "id"
+label  = "label"
+people = "people.csv"       # what people said about the same items
+coders = ["people"]         # one column for each person
+
+[choices]                   # the first value is the one that was used
+prompt      = ["prompt_1.txt", "prompt_2.txt", "prompt_3.txt"]   # the same question in other words
+temperature = [0.7, 0.0]

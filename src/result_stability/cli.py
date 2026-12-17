@@ -1,13 +1,13 @@
-"""The command line: run a check, do a share of it on a cluster, and write the report."""
+"""Find out which results of an analysis survive changes that should not matter."""
 
 from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 
-from . import __version__, plan, report, runner, verdict
+from . import __version__, app, mcp, plan, report, runner, verdict
+from .results import ResultError
 from .tables import TableError
 
 TEMPLATE = '''title   = "My analysis"
@@ -16,7 +16,7 @@ input   = "data.csv"
 runs    = 50
 
 [result]
-kind       = "number"        # or "groups" or "ranking"
+kind       = "number"        # or "groups", "labels" or "ranking"
 value      = "p"             # the name of the number in the result file
 conclusion = "< 0.05"
 
@@ -38,11 +38,6 @@ result-stability run "{check}" --part "$SLURM_ARRAY_TASK_ID/{tasks}" --jobs 1 --
 '''
 
 
-def _cores():
-    """Processor cores that this program may use. On a cluster that is fewer than the machine has."""
-    return len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count() or 2
-
-
 def _part(text):
     try:
         i, n = (int(x) for x in text.split("/"))
@@ -58,21 +53,27 @@ def _progress(done, total, record):
         print(f"\r{done} of {total} runs", end="" if done < total and sys.stderr.isatty() else "\n", file=sys.stderr)
 
 
-def _finish(check, records):
+def finish(check, records):
+    """Judge the runs and write the report files next to the check file."""
     judgement = verdict.judge(check, records)
     page = check.path.with_name(check.path.stem + "_report.html")
     page.write_text(report.build(check, judgement, records), encoding="utf-8")
-    data = page.with_suffix(".json")
-    data.write_text(json.dumps(report.as_data(check, judgement), indent=1), encoding="utf-8")
+    page.with_suffix(".json").write_text(json.dumps(report.as_data(check, judgement), indent=1), encoding="utf-8")
     if judgement.items:
         report.write_items(check, judgement, check.path.with_name(check.path.stem + "_items.csv"))
+    return judgement
+
+
+def _tell(check, judgement):
     print(f"\n{check.title}\n{judgement.headline}\n")
     marks = {"ok": "fine   ", "note": "report ", "problem": "PROBLEM"}
     for finding in judgement.findings:
         print(f"  {marks[finding.level]}  {finding.change:<13} {finding.text}")
+    if judgement.people:
+        print(f"\n  {report.people_text(judgement.people)}\n")
     for change, why in check.skipped.items():
         print(f"  -        {change:<13} Not tested: {why}.")
-    print(f"\nReport: {page}")
+    print(f"\nReport: {check.path.with_name(check.path.stem + '_report.html')}")
     return 1 if judgement.problems else 0
 
 
@@ -84,7 +85,7 @@ def main(argv=None):
     new.add_argument("check", nargs="?", default="check.toml")
     go = commands.add_parser("run", help="do the runs and write the report")
     go.add_argument("check")
-    go.add_argument("--jobs", type=int, default=max(1, _cores() - 1), help="runs at the same time")
+    go.add_argument("--jobs", type=int, default=max(1, runner.cores() - 1), help="runs at the same time")
     go.add_argument("--part", type=_part, help="do one share of the runs, such as 3/20")
     go.add_argument("--retry", action="store_true", help="do failed runs again")
     go.add_argument("--no-report", action="store_true", help="only save the results")
@@ -98,6 +99,12 @@ def main(argv=None):
     job.add_argument("--account", help="the project that pays for the computing, if your cluster asks for one")
     job.add_argument("--partition", help="the queue to use")
     job.add_argument("--setup", help="a command to run first, such as 'source env/bin/activate'")
+    page = commands.add_parser("app", help="make and run checks in the browser, with buttons")
+    page.add_argument("folder", nargs="?", default=".")
+    page.add_argument("--port", type=int, default=0)
+    page.add_argument("--no-browser", action="store_true", help="only print the link")
+    agent = commands.add_parser("mcp", help="let an AI assistant run the checks in a folder")
+    agent.add_argument("folder", nargs="?", default=".")
     args = parser.parse_args(argv)
 
     try:
@@ -106,6 +113,10 @@ def main(argv=None):
                 handle.write(TEMPLATE)
             print(f"Wrote {args.check}. Change it to fit your analysis, then: result-stability run {args.check}")
             return 0
+        if args.command == "app":
+            return app.main(args.folder, finish, args.port, not args.no_browser)
+        if args.command == "mcp":
+            return mcp.main(args.folder, finish)
         check = plan.load(args.check)
         if args.command == "slurm":
             more = "".join(f"#SBATCH --{name}={value}\n" for name, value in (("account", args.account), ("partition", args.partition)) if value)
@@ -121,9 +132,9 @@ def main(argv=None):
             if missing:
                 raise plan.CheckError(f"{len(missing)} runs are not done yet, such as {missing[0]}. "
                                       f"Do them with: result-stability run {args.check}")
-        return _finish(check, records)
+        return _tell(check, finish(check, records))
     except FileExistsError:
         print(f"{args.check} already exists.", file=sys.stderr)
-    except (plan.CheckError, TableError) as error:
+    except (plan.CheckError, TableError, ResultError) as error:
         print(error, file=sys.stderr)
     return 2

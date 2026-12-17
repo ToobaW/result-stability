@@ -1,0 +1,5 @@
+Read the comment below. Decide whether its feeling is positive, negative or neutral.
+Reply with only that word.
+
+Comment: {text}
+Answer:

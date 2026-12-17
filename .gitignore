@@ -15,3 +15,4 @@ examples/splats/*.spz
 examples/splats/*.ply
 examples/bottle/scene.ply
 study/tables/
+examples/labels/*.csv
