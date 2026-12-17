@@ -7,7 +7,7 @@ authors:
   - family-names: Waqar
     given-names: Tooba
     affiliation: Tampere University
-version: 0.1.0
+version: 0.2.0
 date-released: 2026-12-17
 license: MIT
 repository-code: https://github.com/ToobaW/result-stability

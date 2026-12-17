@@ -63,22 +63,28 @@ p{margin:0;max-width:68ch;text-wrap:pretty}a{color:inherit;text-underline-offset
 </style>
 <section class="band how"><div class="in">
 <h2>How to test code when nobody knows the right answer</h2>
-<p style="margin-top:14px">In research there is often no correct result to compare with, so ordinary tests do not work. But we do know what should not change the result. The tool runs any analysis many times, in any programming language, and makes three kinds of change.</p>
+<p style="margin-top:14px">In research there is often no correct result to compare with, so ordinary tests do not work. But we do know what should not change the result. The tool runs any analysis many times, in any programming language, and makes four kinds of change.</p>
 <div class="steps">
 <div><h3>Changes that must not matter</h3><p>Any effect needs an explanation. If it is larger than the effect of a new random seed, it points to a mistake in the code.</p><ul><li>nothing at all</li><li>order of rows</li><li>order of columns</li><li>names</li><li>processor threads</li><li>time zone and language</li></ul></div>
 <div><h3>Changes that should matter little</h3><p>The numbers may move a little. The conclusion should hold in at least 9 of 10 runs, or the paper should say that it does not.</p><ul><li>random seed</li><li>5% of rows left out</li><li>last digits of measured numbers</li></ul></div>
 <div><h3>Data with nothing to find</h3><p>The outcome is shuffled, so there is nothing left to find. Code that still finds something is measuring its own mistake.</p><ul><li>shuffled per row</li><li>shuffled per patient, school or site</li></ul></div>
+<div><h3>Data with something to find</h3><p>A clear difference is added to the shuffled data. If a simple test finds it and your analysis does not, your analysis is too weak or reads the data wrongly.</p><ul><li>planted difference</li></ul></div>
 </div></div></section>
 
 <style>
-.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:0 44px;margin:28px 0 0;padding:0;list-style:none}
-.tally li{display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line);line-height:1.4}
-.tally b{font-weight:600;color:var(--soft)}.tally .missed b{color:var(--mark)}.tally small{display:block;color:var(--soft);font-size:15px}
+.bars{display:grid;gap:14px 24px;margin-top:26px}.bars div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) 58px;gap:16px;align-items:center;line-height:1.35}
+.bars i{display:block;height:20px;background:var(--panel);border-radius:0 4px 4px 0}.bars i span{display:block;height:100%;background:light-dark(#0b1f4b,#b4c2e6);border-radius:0 4px 4px 0}
+.bars b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}.bars .last i span{background:var(--mark)}.bars .last b{color:var(--mark)}
+.small{grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:9px 48px}.small i{height:10px}.small div{font-size:16px}
+@media(max-width:600px){.bars div{grid-template-columns:minmax(0,1fr) 58px;gap:4px 12px}.bars i{grid-row:2}.bars b{grid-row:2}.bars span:first-child{grid-column:1/-1}.bars i span{grid-column:auto}}
 </style>
 <section class="band"><div class="in">
 <h2 id="score">Does it find real mistakes?</h2>
 <p style="margin-top:14px" id="scored"></p>
-<ul class="tally" id="tally"></ul>
+<div class="bars" id="steps"></div>
+<p style="margin-top:22px" id="alarms"></p>
+<h3 style="margin-top:44px">How often it finds each mistake</h3>
+<div class="bars small" id="by"></div>
 </div></section>
 
 <style>
@@ -107,9 +113,9 @@ group = "group"</pre><pre>result-stability run check.toml</pre></div>
 </style>
 <section class="band end"><div class="in">
 <h2>What it cannot tell you</h2>
-<ul><li>A result can be stable and still be wrong. The tool does not see a wrong unit, a wrong column or a biased sample.</li><li>An unstable group can still be real. It means that these data and this method do not settle where its border is.</li><li>The twenty mistakes above were chosen by hand from the literature and common practice. They show what kinds of mistake the tool sees, not how many mistakes it would find in your code.</li></ul>
+<ul><li>A result can be stable and still be wrong. The tool does not see a wrong column, a biased sample or a wrong unit that is used throughout.</li><li>An unstable group can still be real. It means that these data and this method do not settle where its border is.</li><li>The mistakes were put in on purpose and chosen by the author. They show what kinds of mistake the tool sees, not how many it would find in your code.</li></ul>
 <h3>Data and sources</h3>
-<ul class="src"><li>Cells: 2,638 blood cells from 10x Genomics, with the steps of the Scanpy tutorial. Network: EuroSiS, links between the websites of 1,285 European organisations in science and society, from the Gephi project. Scan: 20,000 splats from the "racoonfamily" sample in Niantic's spz project. All three are grouped with the Leiden method at its usual settings.</li>
+<ul class="src"><li>Cells: 2,638 blood cells from 10x Genomics, with the steps of the Scanpy tutorial. Network: EuroSiS, links between the websites of 1,285 European organisations in science and society, from the Gephi project. Scan: 20,000 splats from the "racoonfamily" sample in Niantic's spz project. All three are grouped with the Leiden method at its usual settings. Mistake test: tables from the Rdatasets collection.</li>
 <li>Seeds and cell groups across 28 data sets: <a href="https://doi.org/10.64898/2026.06.16.732539">SABER preprint, 2026</a>. Communities in business networks: <a href="https://doi.org/10.1007/s42001-021-00145-5">van Kuppevelt et al., 2021</a>. Seeds in 3D Gaussian splatting: <a href="https://arxiv.org/abs/2609.38525">study of 3D quality in VR, 2026</a>.</li>
 <li>AI agents and silent errors: <a href="https://arxiv.org/abs/2612.02482">RBioBench, 2026</a>. Leakage in 294 papers: <a href="https://doi.org/10.1016/j.patter.2023.100804">Kapoor and Narayanan, 2023</a>. Testing without a known answer: <a href="https://par.nsf.gov/biblio/10136661">Kanewala and Chen, 2019</a>.</li></ul>
 <!--repo--><p style="margin-top:34px">By Tooba Waqar, doctoral researcher at Tampere University. Code, method and examples: <a href="https://github.com/ToobaW/result-stability">github.com/ToobaW/result-stability</a></p><!--/repo-->
@@ -119,7 +125,7 @@ group = "group"</pre><pre>result-stability run check.toml</pre></div>
 <script>
 {
 const $=id=>document.getElementById(id),cv=$('view'),g=cv.getContext('2d'),tip=$('tip'),still=matchMedia('(prefers-reduced-motion:reduce)');
-const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer,num=n=>n.toLocaleString('en-GB'),pct=x=>Math.round(100*x)+'%';
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer,num=n=>n.toLocaleString('en-GB'),pct=x=>(x<1?Math.min(99,Math.round(100*x)):100)+'%';
 const SETS={cells:{name:'Blood cells',what:'cells'},network:{name:'European organisations',what:'organisations'},scene:{name:'Parts of a 3D scan',what:'splats'}};
 let id='cells',run=1,all=false,turn=.5,grab=null,pop=1,W=0,H=0,dots=[],spin=0;
 
@@ -128,7 +134,7 @@ async function load(){
     d.mask=new Uint16Array(bytes(d.mask));d.stay=new Uint8Array(bytes(d.stay));
     for(const [f,T] of [['xy',Uint16Array],['links',Uint16Array],['xyz',Int16Array],['colour',Uint8Array],['keep',Uint8Array],['kind',Uint8Array]])if(d[f])d[f]=new T(bytes(d[f]));
     Object.assign(SETS[k],d)}));
-  const m=await (await fetch('data/mistakes.json')).json(),t=await (await fetch('data/cells_tutorial.json')).json();
+  const m=await (await fetch('data/study.json')).json(),t=await (await fetch('data/cells_tutorial.json')).json();
   finds(t);tally(m);rows();size();show();
 }
 
@@ -146,13 +152,14 @@ function finds(t){
   ].map(([b,h,p])=>`<div><span class="big">${b}</span><h3>${h}</h3><p>${p}</p></div>`).join('');
 }
 
-function tally(m){
-  const hit=m.filter(x=>x.found),bad=m.filter(x=>x.false_alarm).length;
-  $('score').textContent=`It found ${hit.length} of ${m.length} known mistakes`;
-  $('scored').textContent=`Each analysis exists in a sound version and in a version with one well-known mistake. The tool saw both, without being told which is which. ${bad?`It also flagged ${bad} of the ${m.length} sound versions by mistake.`:`It flagged none of the ${m.length} sound versions.`}`;
-  const ul=$('tally');
-  for(const x of [...hit,...m.filter(x=>!x.found)]){const li=document.createElement('li'),b=document.createElement('b'),d=document.createElement('div'),s=document.createElement('small');
-    li.className=x.found?'':'missed';b.textContent=x.found?'Found':'Missed';d.textContent=x.mistake;s.textContent=x.why;d.append(s);li.append(b,d);ul.append(li)}
+function tally(d){
+  const last=d.steps.at(-1),bar=([t,v],cls='')=>`<div class="${cls}"><span>${t}</span><i><span style="width:${100*v}%"></span></i><b>${pct(v)}</b></div>`;
+  $('score').textContent=`It found ${pct(last[1])} of the hidden mistakes. Running the code again found ${pct(d.steps[0][1])}.`;
+  $('scored').textContent=`Common mistakes were put into analyses of ${d.tables} real public tables: ${num(d.wrong)} spoiled analyses in all, and ${num(d.sound)} sound ones. The rules were fixed before this test. Each bar adds one kind of change.`;
+  $('steps').innerHTML=d.steps.map((x,i)=>bar(x,i===d.steps.length-1?'last':'')).join('');
+  const f=d.steps.map(x=>(100*x[2]).toFixed(1)+'%');
+  $('alarms').textContent=`The cost is false alarms: ${f.at(-1)} of the sound analyses are accused, against ${f.at(-2)} without the planted difference. In most of these, a t-test missed a difference that a rank test sees.`;
+  $('by').innerHTML=d.by.map(x=>bar(x)).join('');
 }
 
 function say(){

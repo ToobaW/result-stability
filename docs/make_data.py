@@ -3,7 +3,6 @@
 import base64
 import csv
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -99,38 +98,31 @@ def scene():
     return data | {"xyz": pack(xyz, "<i2"), "colour": pack(np.round(points[:, 3:] * 255), "u1"), "keep": pack(keep, "u1")}
 
 
-WHY = {"numbers_sorted_as_text": "The wrong order is the same in every run.",
-       "missing_code_averaged": "The code is in the data in every run, shuffled or not.",
-       "mixed_units": "The units are mixed in every run, shuffled or not.",
-       "pairs_ignored": "The test is too weak, not too eager, so it finds nothing false.",
-       "one_sided_afterwards": "It doubles the false findings, from 5% to 10%. In 100 runs that looks like chance; in 500 runs the tool finds it."}
+STEPS = [("Run the code again", {"again"}), ("Also change the order of rows and columns", {"again", "row order", "column order"}),
+         ("Also shuffle the outcome", {"again", "row order", "column order", "shuffle"}),
+         ("Also plant a difference", {"again", "row order", "column order", "shuffle", "plant"})]
+NAMES = {"outcome among inputs": "Leaves the outcome among the inputs", "copies before split": "Copies rare cases before splitting the data",
+         "tested on training data": "Tests a model on its training data", "split without seed": "Splits the data without setting the seed",
+         "best of many": "Tests many measures, reports the best", "copied rows": "A join copied every row", "wrong standard error": "Wrong formula for the standard error",
+         "rows misaligned": "Sorts one column but not the other", "missing code averaged": "Averages a code for missing values",
+         "mixed units": "Mixes two units", "one-sided afterwards": "Picks a one-sided test afterwards", "corrected by rows": "Corrects far too strictly"}
 
 
-def mistakes():
-    rows = []
-    for r in table("../mistakes/results.csv"):
-        found = r["found"] == "yes"
-        said = re.findall(r"\d+(?:\.\d+)?", r["what_it_said"])
-        why = {
-            "": lambda: WHY[r["case"]],
-            "again": lambda: "The result changes when it simply runs again.",
-            "row order": lambda: "The result changes when the rows are in another order.",
-            "names": lambda: "The result changes when the regions get other names.",
-            "seed": lambda: f"Only {said[0]}% of the items keep their group with another random seed.",
-            "shuffle": lambda: (f"It still finds an effect in {said[0]} of {said[1]} shuffled data sets. About {said[2]} are expected."
-                                if "data sets" in r["what_it_said"] else f"It still scores {float(said[0]):.2g} on shuffled data. Chance is {said[1]}."),
-        }[r["found_by"].split(", ")[0]]()
-        rows.append({"mistake": r["mistake"], "found": found, "false_alarm": r["false_alarm"], "why": why})
-    return rows
+def study(part="test"):
+    rows = table(f"../study/{part}.csv")
+    wrong, sound = ([r for r in rows if bool(r["mistake"]) == w] for w in (True, False))
+    share = lambda group, use: round(sum(bool(use & set(r["found_by"].split("|"))) for r in group) / len(group), 4)
+    kinds = sorted({(r["analysis"], r["mistake"]) for r in wrong})
+    name = lambda a, m: NAMES.get(m) or f"Forgets a limit on rows, {'prediction' if a == 'classify' else 'comparison'}"
+    by = [[name(a, m), share([r for r in wrong if (r["analysis"], r["mistake"]) == (a, m)], STEPS[-1][1])] for a, m in kinds]
+    return {"tables": len({r["table"] for r in rows}), "wrong": len(wrong), "sound": len(sound),
+            "steps": [[text, share(wrong, use), share(sound, use)] for text, use in STEPS], "by": sorted(by, key=lambda x: -x[1])}
 
 
 if __name__ == "__main__":
     (here / "data").mkdir(exist_ok=True)
-    made = {"cells": lambda: cells("cells/check_default.toml"), "cells_tutorial": lambda: cells("cells/check_tutorial.toml"), "network": network, "scene": scene, "mistakes": mistakes}
+    made = {"cells": lambda: cells("cells/check_default.toml"), "cells_tutorial": lambda: cells("cells/check_tutorial.toml"), "network": network, "scene": scene, "study": study}
     for name in sys.argv[1:] or made:
         data = made[name]()
         (here / "data" / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
-        if isinstance(data, list):
-            print(name, sum(r["found"] for r in data), "of", len(data), "found,", sum(bool(r["false_alarm"]) for r in data), "false alarms")
-        else:
-            print(name, {k: v for k, v in data.items() if k in {"n", "runs", "moved", "groups", "held", "by_kind", "portugal_with_italy"}})
+        print(name, data if name == "study" else {k: v for k, v in data.items() if k in {"n", "runs", "moved", "groups", "held", "by_kind", "portugal_with_italy"}})

@@ -4,7 +4,7 @@
 
 Ordinary tests compare a result with the right answer. In research the right answer is usually unknown, which software engineering calls the oracle problem. An analysis can therefore run without an error and still be wrong, or be right only by luck.
 
-Metamorphic testing avoids the need for a right answer. It changes the input in a way whose effect is known and checks that the output follows [1]. Stability, in the sense of Yu and Kumbier, asks whether a conclusion survives reasonable changes to data and method [2]. Negative controls ask whether a method finds something where there is nothing. Result Stability puts these three ideas into one check that needs no change to the analysis itself.
+Metamorphic testing avoids the need for a right answer. It changes the input in a way whose effect is known and checks that the output follows [1]. Stability, in the sense of Yu and Kumbier, asks whether a conclusion survives reasonable changes to data and method [2]. Negative controls ask whether a method finds something where there is nothing. Positive controls ask whether it finds something that is certainly there. Result Stability puts these ideas into one check that needs no change to the analysis itself.
 
 ## The changes
 
@@ -22,6 +22,8 @@ Metamorphic testing avoids the need for a right answer. It changes the input in 
 | Last digits | Measured numbers change by about one part in a million | up to 20 |
 | **Nothing to find** | | |
 | Shuffle | The outcome is dealt out again at random, per row or per unit such as a patient | `runs` |
+| **Something to find** | | |
+| Plant | The outcome is shuffled, then one half gets a difference of one standard deviation in the measure (estimated from the middle half of the data) | `runs` |
 
 Only one thing changes at a time, and all other runs keep the first seed. Before any change is judged, the input is written back unchanged. If that alone alters the result, changes to the file are not judged.
 
@@ -39,9 +41,11 @@ An item is called stable when it keeps its group in at least 9 of 10 runs.
 2. **Should matter little.** These are never called mistakes. If the conclusion holds in fewer than 9 of 10 runs, or fewer than 9 of 10 items are stable, the report says that this belongs in the paper.
 3. **Nothing to find.** For a rule such as `< 0.05`, about 5% of the shuffled data sets pass by chance. More than that (one-sided binomial test, p below 0.01) is a problem. For a score with a known chance level, the mean on shuffled data must not lie above it (one-sided t-test, p below 0.01, and by more than a tenth of the real gain).
 
-The limits were set before the test on known mistakes and were not changed afterwards.
+4. **Something to find.** Small data can hide a real difference, and that is not the fault of the code. So the analysis is compared with a plain rank test on the same data sets. It is a problem when the rank test finds the planted difference in at least half of them and the analysis finds it less than half as often (one-sided Fisher test, p below 0.01).
 
-## Test on known mistakes
+Rules 1 to 3 were set before any test. Rule 4 was added after the first test below had shown that the check was blind to weak analyses. All four were fixed before the study on real tables, which is the one to judge the tool by: see [STUDY.md](STUDY.md).
+
+## First test: twenty simulated cases
 
 `mistakes/cases.py` holds twenty small analyses, each in a sound version and in a version with one well-known mistake. `mistakes/run.py` runs the same check on both and writes `mistakes/results.csv`.
 
@@ -76,7 +80,8 @@ The cases were chosen by hand and the data are simulated. The table shows which 
 
 ## Limits
 
-- The tool cannot see mistakes that none of its changes touch, such as a wrong unit, a wrong column, or a wrong reading of a code for missing values.
+- The tool cannot see mistakes that none of its changes touch, such as a wrong column or a wrong unit used throughout.
+- The planted difference works for p-values and an outcome with two values, so far.
 - Pairing groups one to one counts a split group as movement, even when the split is sensible.
 - Leaving out rows at random is not right for every design. For repeated measurements it can leave a patient with fewer visits.
 - The distance depends on the first run. Another first run gives slightly different shares.

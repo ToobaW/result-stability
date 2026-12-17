@@ -2,7 +2,7 @@
 
 Find out which research results survive changes that should not matter, such as the random seed or the order of the rows.
 
-[**Try the demonstration**](https://toobaw.github.io/result-stability/) · [Method](docs/METHOD.md) · [Known mistakes it finds and misses](mistakes/results.csv)
+[**Try the demonstration**](https://toobaw.github.io/result-stability/) · [Method](docs/METHOD.md) · [Study on real data](docs/STUDY.md)
 
 ![Blood cells, a network of organisations and a 3D scan. Pink marks what lands in another group when only the random seed changes.](docs/three-fields.png)
 
@@ -16,7 +16,7 @@ But we do know what should *not* change a result. Result Stability runs your ana
 
 - **It works with any language.** If your analysis runs from the command line, it can be checked. Your code does not change.
 - **It separates mistakes from chance.** If your analysis uses random numbers, an effect counts as a problem only when it is larger than that of a new random seed.
-- **It looks for findings in nothing.** It shuffles the outcome and checks that your analysis then finds nothing.
+- **It looks for findings in nothing, and for misses.** It shuffles the outcome and checks that your analysis then finds nothing. It also plants a clear difference and checks that your analysis finds it.
 - **It is ready for long analyses.** Runs are saved, can continue after an interruption and can be spread over a computing cluster.
 
 ## What it shows on real data
@@ -53,6 +53,7 @@ conclusion = "< 0.05"
 
 [data]
 outcome = "recovered"        # shuffled, to check that nothing is found in nothing
+measure = "blood_pressure"   # a clear difference is added here, to check that it is found
 unit    = "patient"          # when several rows belong to one patient
 names   = ["hospital"]       # columns whose names should not matter
 ```
@@ -89,17 +90,18 @@ The command ends with 0 when nothing is wrong, 1 when it found a problem and 2 w
 
 ## What it finds and what it misses
 
-The tool was tested on twenty small analyses, each in a sound version and in a version with one well-known mistake. It found **15 of 20** mistakes and raised **no false alarms** on the sound versions.
+Fourteen common mistakes were put into analyses of 178 real public tables, 2,492 analyses in all. The rules were fixed before the test.
 
-| It finds | It misses |
-|---|---|
-| training data that leaks into test data (5 kinds) | a one-sided test chosen afterwards (needs 500 runs, not 100) |
-| p-values that are too small (4 kinds) | a test that is too weak for paired data |
-| rows that no longer match, a forgotten row limit | numbers sorted as text |
-| results that depend on names, on a set or on a missing seed | a code for missing values that is averaged |
-| clusters that depend on one lucky start | mixed units |
+| Checks used | Mistakes found | Sound analyses accused |
+|---|---|---|
+| Run the code again | 7% | 0% |
+| Also change the order of rows and columns | 25% | 0% |
+| Also shuffle the outcome | 71% | 0.6% |
+| **Also plant a difference** | **79%** | **1.9%** |
 
-A result can be stable and still be wrong. The tool does not see a wrong unit, a wrong column or a biased sample. [docs/METHOD.md](docs/METHOD.md) explains the rules, the limits and how this compares with related tools.
+It finds leaks from test data, copied rows, misaligned rows and wrong standard errors almost every time. It mostly misses mixed units, a one-sided test chosen afterwards and a correction that is too strict. [docs/STUDY.md](docs/STUDY.md) has the design, all numbers and the limits.
+
+A result can be stable and still be wrong. The tool does not see a wrong column, a biased sample or a wrong unit that is used throughout. [docs/METHOD.md](docs/METHOD.md) explains the rules, the limits and how this compares with related tools.
 
 ## Examples
 
