@@ -22,6 +22,7 @@ conclusion = "< 0.05"
 
 [data]
 outcome = "recovered"        # shuffled, to check that nothing is found in nothing
+# measure = "blood_pressure" # a clear difference is added here, to check that it is found
 # unit  = "patient"          # when several rows belong to one patient
 # names = ["hospital"]       # columns whose names should not matter
 '''

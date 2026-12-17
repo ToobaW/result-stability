@@ -13,3 +13,4 @@ examples/cells/known_types.csv
 examples/network/*.csv
 examples/splats/*.spz
 examples/splats/*.ply
+study/tables/

@@ -1,0 +1,875 @@
+table,rows,analysis,mistake,data,found_by,said
+AER__Fatalities,336,compare,,,,
+AER__Fatalities,336,classify,,,,
+AER__Fatalities,336,nearest,,,,
+AER__Fatalities,336,compare,,missing code averaged,,
+AER__Fatalities,336,compare,,mixed units,,
+AER__Fatalities,336,compare,copied rows,copied rows,shuffle,It still found an effect in 26 of 100 shuffled data sets. About 5 are expected by chance.
+AER__Fatalities,336,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 88 of 100 shuffled data sets. About 5 are expected by chance.
+AER__Fatalities,336,compare,best of many,best of many,shuffle,It still found an effect in 35 of 100 shuffled data sets. About 5 are expected by chance.
+AER__Fatalities,336,compare,one-sided afterwards,one-sided afterwards,,
+AER__Fatalities,336,compare,corrected by rows,corrected by rows,,
+AER__Fatalities,336,compare,row limit,row limit,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 27 of 100 data sets. A plain rank test found it in 100."
+AER__Fatalities,336,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 8 of 100 data sets. A plain rank test found it in 100."
+AER__Fatalities,336,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 5 of 100 data sets. A plain rank test found it in 100.
+AER__Fatalities,336,compare,mixed units,mixed units,plant,It found the planted difference in 6 of 100 data sets. A plain rank test found it in 100.
+AER__Fatalities,336,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+AER__Fatalities,336,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.732 on average, where chance is 0.5. The real data gave 0.947."
+AER__Fatalities,336,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+AER__Fatalities,336,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+AER__Fatalities,336,classify,row limit,row limit,,
+AER__GrowthDJ,115,compare,,,plant,It found the planted difference in 26 of 100 data sets. A plain rank test found it in 100.
+AER__GrowthDJ,115,classify,,,,
+AER__GrowthDJ,115,nearest,,,,
+AER__GrowthDJ,115,compare,,missing code averaged,plant,It found the planted difference in 2 of 100 data sets. A plain rank test found it in 97.
+AER__GrowthDJ,115,compare,,mixed units,plant,It found the planted difference in 27 of 100 data sets. A plain rank test found it in 100.
+AER__GrowthDJ,115,compare,copied rows,copied rows,shuffle,It still found an effect in 25 of 100 shuffled data sets. About 5 are expected by chance.
+AER__GrowthDJ,115,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 74 of 100 shuffled data sets. About 5 are expected by chance.
+AER__GrowthDJ,115,compare,best of many,best of many,shuffle|plant,It still found an effect in 17 of 100 shuffled data sets. About 5 are expected by chance. It found the planted difference in 36 of 100 data sets. A plain rank test found it in 100.
+AER__GrowthDJ,115,compare,one-sided afterwards,one-sided afterwards,shuffle|plant,It still found an effect in 12 of 100 shuffled data sets. About 5 are expected by chance. It found the planted difference in 42 of 100 data sets. A plain rank test found it in 100.
+AER__GrowthDJ,115,compare,corrected by rows,corrected by rows,plant,It found the planted difference in 1 of 100 data sets. A plain rank test found it in 100.
+AER__GrowthDJ,115,compare,row limit,row limit,row order|shuffle|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It still found an effect in 19 of 100 shuffled data sets. About 5 are expected by chance. It found the planted difference in 13 of 100 data sets. A plain rank test found it in 100."
+AER__GrowthDJ,115,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 6 of 100 data sets. A plain rank test found it in 100."
+AER__GrowthDJ,115,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 13 of 100 data sets. A plain rank test found it in 97.
+AER__GrowthDJ,115,compare,mixed units,mixed units,plant,It found the planted difference in 32 of 100 data sets. A plain rank test found it in 100.
+AER__GrowthDJ,115,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+AER__GrowthDJ,115,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.895 on average, where chance is 0.5. The real data gave 0.903."
+AER__GrowthDJ,115,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+AER__GrowthDJ,115,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+AER__GrowthDJ,115,classify,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+CardioDataSets__heartdisease_tbl_df,303,compare,,,,
+CardioDataSets__heartdisease_tbl_df,303,classify,,,,
+CardioDataSets__heartdisease_tbl_df,303,nearest,,,,
+CardioDataSets__heartdisease_tbl_df,303,compare,,missing code averaged,,
+CardioDataSets__heartdisease_tbl_df,303,compare,,mixed units,,
+CardioDataSets__heartdisease_tbl_df,303,compare,copied rows,copied rows,shuffle,It still found an effect in 30 of 100 shuffled data sets. About 5 are expected by chance.
+CardioDataSets__heartdisease_tbl_df,303,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 86 of 100 shuffled data sets. About 5 are expected by chance.
+CardioDataSets__heartdisease_tbl_df,303,compare,best of many,best of many,shuffle,It still found an effect in 15 of 100 shuffled data sets. About 5 are expected by chance.
+CardioDataSets__heartdisease_tbl_df,303,compare,one-sided afterwards,one-sided afterwards,,
+CardioDataSets__heartdisease_tbl_df,303,compare,corrected by rows,corrected by rows,,
+CardioDataSets__heartdisease_tbl_df,303,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+CardioDataSets__heartdisease_tbl_df,303,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 4 of 100 data sets. A plain rank test found it in 100."
+CardioDataSets__heartdisease_tbl_df,303,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 2 of 100 data sets. A plain rank test found it in 100.
+CardioDataSets__heartdisease_tbl_df,303,compare,mixed units,mixed units,,
+CardioDataSets__heartdisease_tbl_df,303,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+CardioDataSets__heartdisease_tbl_df,303,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.811 on average, where chance is 0.5. The real data gave 0.834."
+CardioDataSets__heartdisease_tbl_df,303,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+CardioDataSets__heartdisease_tbl_df,303,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+CardioDataSets__heartdisease_tbl_df,303,classify,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+CardioDataSets__radial_ivus_df,107,compare,,,,
+CardioDataSets__radial_ivus_df,107,classify,,,,
+CardioDataSets__radial_ivus_df,107,nearest,,,,
+CardioDataSets__radial_ivus_df,107,compare,,missing code averaged,,
+CardioDataSets__radial_ivus_df,107,compare,,mixed units,,
+CardioDataSets__radial_ivus_df,107,compare,copied rows,copied rows,shuffle,It still found an effect in 22 of 100 shuffled data sets. About 5 are expected by chance.
+CardioDataSets__radial_ivus_df,107,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 81 of 100 shuffled data sets. About 5 are expected by chance.
+CardioDataSets__radial_ivus_df,107,compare,best of many,best of many,shuffle,It still found an effect in 21 of 100 shuffled data sets. About 5 are expected by chance.
+CardioDataSets__radial_ivus_df,107,compare,one-sided afterwards,one-sided afterwards,,
+CardioDataSets__radial_ivus_df,107,compare,corrected by rows,corrected by rows,,
+CardioDataSets__radial_ivus_df,107,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+CardioDataSets__radial_ivus_df,107,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 5 of 100 data sets. A plain rank test found it in 100."
+CardioDataSets__radial_ivus_df,107,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 13 of 100 data sets. A plain rank test found it in 100.
+CardioDataSets__radial_ivus_df,107,compare,mixed units,mixed units,plant,It found the planted difference in 43 of 100 data sets. A plain rank test found it in 99.
+CardioDataSets__radial_ivus_df,107,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+CardioDataSets__radial_ivus_df,107,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.721 on average, where chance is 0.5. The real data gave 0.85."
+CardioDataSets__radial_ivus_df,107,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+CardioDataSets__radial_ivus_df,107,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+CardioDataSets__radial_ivus_df,107,classify,row limit,row limit,,
+DAAG__fossum,42,compare,,,,
+DAAG__fossum,42,classify,,,,
+DAAG__fossum,42,nearest,,,,
+DAAG__fossum,42,compare,,missing code averaged,,
+DAAG__fossum,42,compare,,mixed units,,
+DAAG__fossum,42,compare,copied rows,copied rows,shuffle,It still found an effect in 30 of 100 shuffled data sets. About 5 are expected by chance.
+DAAG__fossum,42,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 65 of 100 shuffled data sets. About 5 are expected by chance.
+DAAG__fossum,42,compare,best of many,best of many,shuffle,It still found an effect in 26 of 100 shuffled data sets. About 5 are expected by chance.
+DAAG__fossum,42,compare,one-sided afterwards,one-sided afterwards,shuffle,It still found an effect in 12 of 100 shuffled data sets. About 5 are expected by chance.
+DAAG__fossum,42,compare,corrected by rows,corrected by rows,plant,It found the planted difference in 21 of 100 data sets. A plain rank test found it in 76.
+DAAG__fossum,42,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+DAAG__fossum,42,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 4 of 100 data sets. A plain rank test found it in 76."
+DAAG__fossum,42,compare,missing code averaged,missing code averaged,,
+DAAG__fossum,42,compare,mixed units,mixed units,plant,It found the planted difference in 10 of 100 data sets. A plain rank test found it in 86.
+DAAG__fossum,42,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+DAAG__fossum,42,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.754 on average, where chance is 0.5. The real data gave 1."
+DAAG__fossum,42,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+DAAG__fossum,42,classify,split without seed,split without seed,,
+DAAG__fossum,42,classify,row limit,row limit,,
+DAAG__psid2,253,compare,,,,
+DAAG__psid2,253,classify,,,,
+DAAG__psid2,253,nearest,,,,
+DAAG__psid2,253,compare,,missing code averaged,,
+DAAG__psid2,253,compare,,mixed units,,
+DAAG__psid2,253,compare,copied rows,copied rows,shuffle,It still found an effect in 26 of 100 shuffled data sets. About 5 are expected by chance.
+DAAG__psid2,253,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 85 of 100 shuffled data sets. About 5 are expected by chance.
+DAAG__psid2,253,compare,best of many,best of many,shuffle,It still found an effect in 22 of 100 shuffled data sets. About 5 are expected by chance.
+DAAG__psid2,253,compare,one-sided afterwards,one-sided afterwards,,
+DAAG__psid2,253,compare,corrected by rows,corrected by rows,,
+DAAG__psid2,253,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+DAAG__psid2,253,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 7 of 100 data sets. A plain rank test found it in 100."
+DAAG__psid2,253,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 12 of 100 data sets. A plain rank test found it in 100.
+DAAG__psid2,253,compare,mixed units,mixed units,,
+DAAG__psid2,253,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+DAAG__psid2,253,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.731 on average, where chance is 0.5. The real data gave 0.808."
+DAAG__psid2,253,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 0.921 on average, where chance is 0.5. The real data gave 0.945."
+DAAG__psid2,253,classify,split without seed,split without seed,again,The result changed in 3 of 5 runs although nothing else did. The seed does not control everything that is random.
+DAAG__psid2,253,classify,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+DAAG__psid3,128,compare,,,,
+DAAG__psid3,128,classify,,,,
+DAAG__psid3,128,nearest,,,,
+DAAG__psid3,128,compare,,missing code averaged,,
+DAAG__psid3,128,compare,,mixed units,,
+DAAG__psid3,128,compare,copied rows,copied rows,shuffle,It still found an effect in 28 of 100 shuffled data sets. About 5 are expected by chance.
+DAAG__psid3,128,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 80 of 100 shuffled data sets. About 5 are expected by chance.
+DAAG__psid3,128,compare,best of many,best of many,shuffle,It still found an effect in 21 of 100 shuffled data sets. About 5 are expected by chance.
+DAAG__psid3,128,compare,one-sided afterwards,one-sided afterwards,shuffle,It still found an effect in 13 of 100 shuffled data sets. About 5 are expected by chance.
+DAAG__psid3,128,compare,corrected by rows,corrected by rows,,
+DAAG__psid3,128,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+DAAG__psid3,128,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 7 of 100 data sets. A plain rank test found it in 100."
+DAAG__psid3,128,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 14 of 100 data sets. A plain rank test found it in 100.
+DAAG__psid3,128,compare,mixed units,mixed units,,
+DAAG__psid3,128,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+DAAG__psid3,128,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.677 on average, where chance is 0.5. The real data gave 0.779."
+DAAG__psid3,128,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 0.869 on average, where chance is 0.5. The real data gave 0.864."
+DAAG__psid3,128,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+DAAG__psid3,128,classify,row limit,row limit,,
+DAAG__repPsych,97,compare,,,,
+DAAG__repPsych,97,classify,,,,
+DAAG__repPsych,97,nearest,,,,
+DAAG__repPsych,97,compare,,missing code averaged,,
+DAAG__repPsych,97,compare,,mixed units,,
+DAAG__repPsych,97,compare,copied rows,copied rows,shuffle,It still found an effect in 22 of 100 shuffled data sets. About 5 are expected by chance.
+DAAG__repPsych,97,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 77 of 100 shuffled data sets. About 5 are expected by chance.
+DAAG__repPsych,97,compare,best of many,best of many,,
+DAAG__repPsych,97,compare,one-sided afterwards,one-sided afterwards,,
+DAAG__repPsych,97,compare,corrected by rows,corrected by rows,,
+DAAG__repPsych,97,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+DAAG__repPsych,97,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 5 of 100 data sets. A plain rank test found it in 100."
+DAAG__repPsych,97,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 9 of 100 data sets. A plain rank test found it in 100.
+DAAG__repPsych,97,compare,mixed units,mixed units,plant,It found the planted difference in 5 of 100 data sets. A plain rank test found it in 100.
+DAAG__repPsych,97,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+DAAG__repPsych,97,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.743 on average, where chance is 0.5. The real data gave 0.806."
+DAAG__repPsych,97,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+DAAG__repPsych,97,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+DAAG__repPsych,97,classify,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+Ecdat__Bids,126,compare,,,,
+Ecdat__Bids,126,classify,,,,
+Ecdat__Bids,126,nearest,,,,
+Ecdat__Bids,126,compare,,missing code averaged,,
+Ecdat__Bids,126,compare,,mixed units,,
+Ecdat__Bids,126,compare,copied rows,copied rows,shuffle,It still found an effect in 32 of 100 shuffled data sets. About 5 are expected by chance.
+Ecdat__Bids,126,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 82 of 100 shuffled data sets. About 5 are expected by chance.
+Ecdat__Bids,126,compare,best of many,best of many,shuffle,It still found an effect in 17 of 100 shuffled data sets. About 5 are expected by chance.
+Ecdat__Bids,126,compare,one-sided afterwards,one-sided afterwards,,
+Ecdat__Bids,126,compare,corrected by rows,corrected by rows,,
+Ecdat__Bids,126,compare,row limit,row limit,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 40 of 100 data sets. A plain rank test found it in 100."
+Ecdat__Bids,126,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 2 of 100 data sets. A plain rank test found it in 100."
+Ecdat__Bids,126,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 0 of 100 data sets. A plain rank test found it in 100.
+Ecdat__Bids,126,compare,mixed units,mixed units,,
+Ecdat__Bids,126,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+Ecdat__Bids,126,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.762 on average, where chance is 0.5. The real data gave 0.78."
+Ecdat__Bids,126,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+Ecdat__Bids,126,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+Ecdat__Bids,126,classify,row limit,row limit,,
+Ecdat__Fatality,336,compare,,,,
+Ecdat__Fatality,336,classify,,,,
+Ecdat__Fatality,336,nearest,,,,
+Ecdat__Fatality,336,compare,,missing code averaged,,
+Ecdat__Fatality,336,compare,,mixed units,,
+Ecdat__Fatality,336,compare,copied rows,copied rows,shuffle,It still found an effect in 27 of 100 shuffled data sets. About 5 are expected by chance.
+Ecdat__Fatality,336,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 81 of 100 shuffled data sets. About 5 are expected by chance.
+Ecdat__Fatality,336,compare,best of many,best of many,shuffle,It still found an effect in 24 of 100 shuffled data sets. About 5 are expected by chance.
+Ecdat__Fatality,336,compare,one-sided afterwards,one-sided afterwards,,
+Ecdat__Fatality,336,compare,corrected by rows,corrected by rows,,
+Ecdat__Fatality,336,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+Ecdat__Fatality,336,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 8 of 100 data sets. A plain rank test found it in 100."
+Ecdat__Fatality,336,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 15 of 100 data sets. A plain rank test found it in 100.
+Ecdat__Fatality,336,compare,mixed units,mixed units,,
+Ecdat__Fatality,336,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+Ecdat__Fatality,336,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.824 on average, where chance is 0.5. The real data gave 0.93."
+Ecdat__Fatality,336,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+Ecdat__Fatality,336,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+Ecdat__Fatality,336,classify,row limit,row limit,,
+Ecdat__FriendFoe,227,compare,,,,
+Ecdat__FriendFoe,227,classify,,,,
+Ecdat__FriendFoe,227,nearest,,,,
+Ecdat__FriendFoe,227,compare,,missing code averaged,,
+Ecdat__FriendFoe,227,compare,,mixed units,,
+Ecdat__FriendFoe,227,compare,copied rows,copied rows,shuffle,It still found an effect in 18 of 100 shuffled data sets. About 5 are expected by chance.
+Ecdat__FriendFoe,227,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 83 of 100 shuffled data sets. About 5 are expected by chance.
+Ecdat__FriendFoe,227,compare,best of many,best of many,shuffle,It still found an effect in 18 of 100 shuffled data sets. About 5 are expected by chance.
+Ecdat__FriendFoe,227,compare,one-sided afterwards,one-sided afterwards,,
+Ecdat__FriendFoe,227,compare,corrected by rows,corrected by rows,,
+Ecdat__FriendFoe,227,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+Ecdat__FriendFoe,227,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 7 of 100 data sets. A plain rank test found it in 100."
+Ecdat__FriendFoe,227,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 7 of 100 data sets. A plain rank test found it in 100.
+Ecdat__FriendFoe,227,compare,mixed units,mixed units,,
+Ecdat__FriendFoe,227,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+Ecdat__FriendFoe,227,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.712 on average, where chance is 0.5. The real data gave 0.711."
+Ecdat__FriendFoe,227,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 0.968 on average, where chance is 0.5. The real data gave 0.97."
+Ecdat__FriendFoe,227,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+Ecdat__FriendFoe,227,classify,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+ISLR__Carseats,400,compare,,,,
+ISLR__Carseats,400,classify,,,,
+ISLR__Carseats,400,nearest,,,,
+ISLR__Carseats,400,compare,,missing code averaged,,
+ISLR__Carseats,400,compare,,mixed units,,
+ISLR__Carseats,400,compare,copied rows,copied rows,shuffle,It still found an effect in 32 of 100 shuffled data sets. About 5 are expected by chance.
+ISLR__Carseats,400,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 90 of 100 shuffled data sets. About 5 are expected by chance.
+ISLR__Carseats,400,compare,best of many,best of many,shuffle,It still found an effect in 36 of 100 shuffled data sets. About 5 are expected by chance.
+ISLR__Carseats,400,compare,one-sided afterwards,one-sided afterwards,shuffle,It still found an effect in 14 of 100 shuffled data sets. About 5 are expected by chance.
+ISLR__Carseats,400,compare,corrected by rows,corrected by rows,,
+ISLR__Carseats,400,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+ISLR__Carseats,400,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 3 of 100 data sets. A plain rank test found it in 100."
+ISLR__Carseats,400,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 3 of 100 data sets. A plain rank test found it in 100.
+ISLR__Carseats,400,compare,mixed units,mixed units,,
+ISLR__Carseats,400,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+ISLR__Carseats,400,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.818 on average, where chance is 0.5. The real data gave 0.846."
+ISLR__Carseats,400,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+ISLR__Carseats,400,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+ISLR__Carseats,400,classify,row limit,row limit,,
+ISLR__Hitters,322,compare,,,,
+ISLR__Hitters,322,classify,,,,
+ISLR__Hitters,322,nearest,,,,
+ISLR__Hitters,322,compare,,missing code averaged,,
+ISLR__Hitters,322,compare,,mixed units,,
+ISLR__Hitters,322,compare,copied rows,copied rows,shuffle,It still found an effect in 28 of 100 shuffled data sets. About 5 are expected by chance.
+ISLR__Hitters,322,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 90 of 100 shuffled data sets. About 5 are expected by chance.
+ISLR__Hitters,322,compare,best of many,best of many,shuffle,It still found an effect in 26 of 100 shuffled data sets. About 5 are expected by chance.
+ISLR__Hitters,322,compare,one-sided afterwards,one-sided afterwards,shuffle,It still found an effect in 14 of 100 shuffled data sets. About 5 are expected by chance.
+ISLR__Hitters,322,compare,corrected by rows,corrected by rows,,
+ISLR__Hitters,322,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+ISLR__Hitters,322,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 4 of 100 data sets. A plain rank test found it in 100."
+ISLR__Hitters,322,compare,missing code averaged,missing code averaged,,
+ISLR__Hitters,322,compare,mixed units,mixed units,,
+ISLR__Hitters,322,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+ISLR__Hitters,322,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.742 on average, where chance is 0.5. The real data gave 0.767."
+ISLR__Hitters,322,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+ISLR__Hitters,322,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+ISLR__Hitters,322,classify,row limit,row limit,row order,"The result changed in 19 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+KMsurv__bmt,137,compare,,,,
+KMsurv__bmt,137,classify,,,,
+KMsurv__bmt,137,nearest,,,,
+KMsurv__bmt,137,compare,,missing code averaged,,
+KMsurv__bmt,137,compare,,mixed units,,
+KMsurv__bmt,137,compare,copied rows,copied rows,shuffle,It still found an effect in 28 of 100 shuffled data sets. About 5 are expected by chance.
+KMsurv__bmt,137,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 86 of 100 shuffled data sets. About 5 are expected by chance.
+KMsurv__bmt,137,compare,best of many,best of many,shuffle,It still found an effect in 27 of 100 shuffled data sets. About 5 are expected by chance.
+KMsurv__bmt,137,compare,one-sided afterwards,one-sided afterwards,shuffle,It still found an effect in 12 of 100 shuffled data sets. About 5 are expected by chance.
+KMsurv__bmt,137,compare,corrected by rows,corrected by rows,,
+KMsurv__bmt,137,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+KMsurv__bmt,137,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 6 of 100 data sets. A plain rank test found it in 100."
+KMsurv__bmt,137,compare,missing code averaged,missing code averaged,,
+KMsurv__bmt,137,compare,mixed units,mixed units,,
+KMsurv__bmt,137,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+KMsurv__bmt,137,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.768 on average, where chance is 0.5. The real data gave 0.926."
+KMsurv__bmt,137,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+KMsurv__bmt,137,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+KMsurv__bmt,137,classify,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+MASS__UScrime,47,compare,,,,
+MASS__UScrime,47,classify,,,,
+MASS__UScrime,47,nearest,,,,
+MASS__UScrime,47,compare,,missing code averaged,,
+MASS__UScrime,47,compare,,mixed units,,
+MASS__UScrime,47,compare,copied rows,copied rows,shuffle,It still found an effect in 23 of 100 shuffled data sets. About 5 are expected by chance.
+MASS__UScrime,47,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 62 of 100 shuffled data sets. About 5 are expected by chance.
+MASS__UScrime,47,compare,best of many,best of many,shuffle,It still found an effect in 24 of 100 shuffled data sets. About 5 are expected by chance.
+MASS__UScrime,47,compare,one-sided afterwards,one-sided afterwards,,
+MASS__UScrime,47,compare,corrected by rows,corrected by rows,plant,It found the planted difference in 29 of 100 data sets. A plain rank test found it in 90.
+MASS__UScrime,47,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+MASS__UScrime,47,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 4 of 100 data sets. A plain rank test found it in 90."
+MASS__UScrime,47,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 11 of 100 data sets. A plain rank test found it in 92.
+MASS__UScrime,47,compare,mixed units,mixed units,,
+MASS__UScrime,47,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+MASS__UScrime,47,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.778 on average, where chance is 0.5. The real data gave 0.952."
+MASS__UScrime,47,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+MASS__UScrime,47,classify,split without seed,split without seed,again,The result changed in 4 of 5 runs although nothing else did. The seed does not control everything that is random.
+MASS__UScrime,47,classify,row limit,row limit,,
+MASS__crabs,200,compare,,,,
+MASS__crabs,200,classify,,,,
+MASS__crabs,200,nearest,,,,
+MASS__crabs,200,compare,,missing code averaged,,
+MASS__crabs,200,compare,,mixed units,,
+MASS__crabs,200,compare,copied rows,copied rows,shuffle,It still found an effect in 28 of 100 shuffled data sets. About 5 are expected by chance.
+MASS__crabs,200,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 81 of 100 shuffled data sets. About 5 are expected by chance.
+MASS__crabs,200,compare,best of many,best of many,shuffle,It still found an effect in 14 of 100 shuffled data sets. About 5 are expected by chance.
+MASS__crabs,200,compare,one-sided afterwards,one-sided afterwards,,
+MASS__crabs,200,compare,corrected by rows,corrected by rows,,
+MASS__crabs,200,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+MASS__crabs,200,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 9 of 100 data sets. A plain rank test found it in 100."
+MASS__crabs,200,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 15 of 100 data sets. A plain rank test found it in 100.
+MASS__crabs,200,compare,mixed units,mixed units,,
+MASS__crabs,200,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+MASS__crabs,200,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.731 on average, where chance is 0.5. The real data gave 0.98."
+MASS__crabs,200,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+MASS__crabs,200,classify,split without seed,split without seed,again,The result changed in 4 of 5 runs although nothing else did. The seed does not control everything that is random.
+MASS__crabs,200,classify,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+NeuroDataSets__OASIS_cross_tbl_df,436,compare,,,,
+NeuroDataSets__OASIS_cross_tbl_df,436,classify,,,,
+NeuroDataSets__OASIS_cross_tbl_df,436,nearest,,,,
+NeuroDataSets__OASIS_cross_tbl_df,436,compare,,missing code averaged,,
+NeuroDataSets__OASIS_cross_tbl_df,436,compare,,mixed units,,
+NeuroDataSets__OASIS_cross_tbl_df,436,compare,copied rows,copied rows,shuffle,It still found an effect in 18 of 100 shuffled data sets. About 5 are expected by chance.
+NeuroDataSets__OASIS_cross_tbl_df,436,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 89 of 100 shuffled data sets. About 5 are expected by chance.
+NeuroDataSets__OASIS_cross_tbl_df,436,compare,best of many,best of many,,
+NeuroDataSets__OASIS_cross_tbl_df,436,compare,one-sided afterwards,one-sided afterwards,,
+NeuroDataSets__OASIS_cross_tbl_df,436,compare,corrected by rows,corrected by rows,,
+NeuroDataSets__OASIS_cross_tbl_df,436,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+NeuroDataSets__OASIS_cross_tbl_df,436,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 3 of 100 data sets. A plain rank test found it in 100."
+NeuroDataSets__OASIS_cross_tbl_df,436,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 36 of 100 data sets. A plain rank test found it in 100.
+NeuroDataSets__OASIS_cross_tbl_df,436,compare,mixed units,mixed units,,
+NeuroDataSets__OASIS_cross_tbl_df,436,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+NeuroDataSets__OASIS_cross_tbl_df,436,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.771 on average, where chance is 0.5. The real data gave 0.87."
+NeuroDataSets__OASIS_cross_tbl_df,436,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+NeuroDataSets__OASIS_cross_tbl_df,436,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+NeuroDataSets__OASIS_cross_tbl_df,436,classify,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+NeuroDataSets__brain_size_iq_df,40,compare,,,,
+NeuroDataSets__brain_size_iq_df,40,classify,,,,
+NeuroDataSets__brain_size_iq_df,40,nearest,,,,
+NeuroDataSets__brain_size_iq_df,40,compare,,missing code averaged,,
+NeuroDataSets__brain_size_iq_df,40,compare,,mixed units,,
+NeuroDataSets__brain_size_iq_df,40,compare,copied rows,copied rows,shuffle,It still found an effect in 29 of 100 shuffled data sets. About 5 are expected by chance.
+NeuroDataSets__brain_size_iq_df,40,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 65 of 100 shuffled data sets. About 5 are expected by chance.
+NeuroDataSets__brain_size_iq_df,40,compare,best of many,best of many,shuffle,It still found an effect in 12 of 100 shuffled data sets. About 5 are expected by chance.
+NeuroDataSets__brain_size_iq_df,40,compare,one-sided afterwards,one-sided afterwards,,
+NeuroDataSets__brain_size_iq_df,40,compare,corrected by rows,corrected by rows,,
+NeuroDataSets__brain_size_iq_df,40,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+NeuroDataSets__brain_size_iq_df,40,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 7 of 100 data sets. A plain rank test found it in 87."
+NeuroDataSets__brain_size_iq_df,40,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 0 of 100 data sets. A plain rank test found it in 86.
+NeuroDataSets__brain_size_iq_df,40,compare,mixed units,mixed units,,
+NeuroDataSets__brain_size_iq_df,40,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+NeuroDataSets__brain_size_iq_df,40,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.731 on average, where chance is 0.5. The real data gave 0.787."
+NeuroDataSets__brain_size_iq_df,40,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+NeuroDataSets__brain_size_iq_df,40,classify,split without seed,split without seed,again,The result changed in 4 of 5 runs although nothing else did. The seed does not control everything that is random.
+NeuroDataSets__brain_size_iq_df,40,classify,row limit,row limit,,
+OncoDataSets__BreastCancerWI_df,569,compare,,,,
+OncoDataSets__BreastCancerWI_df,569,classify,,,,
+OncoDataSets__BreastCancerWI_df,569,nearest,,,,
+OncoDataSets__BreastCancerWI_df,569,compare,,missing code averaged,,
+OncoDataSets__BreastCancerWI_df,569,compare,,mixed units,,
+OncoDataSets__BreastCancerWI_df,569,compare,copied rows,copied rows,shuffle,It still found an effect in 35 of 100 shuffled data sets. About 5 are expected by chance.
+OncoDataSets__BreastCancerWI_df,569,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 92 of 100 shuffled data sets. About 5 are expected by chance.
+OncoDataSets__BreastCancerWI_df,569,compare,best of many,best of many,shuffle,It still found an effect in 20 of 100 shuffled data sets. About 5 are expected by chance.
+OncoDataSets__BreastCancerWI_df,569,compare,one-sided afterwards,one-sided afterwards,shuffle,It still found an effect in 16 of 100 shuffled data sets. About 5 are expected by chance.
+OncoDataSets__BreastCancerWI_df,569,compare,corrected by rows,corrected by rows,,
+OncoDataSets__BreastCancerWI_df,569,compare,row limit,row limit,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 38 of 100 data sets. A plain rank test found it in 100."
+OncoDataSets__BreastCancerWI_df,569,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 4 of 100 data sets. A plain rank test found it in 100."
+OncoDataSets__BreastCancerWI_df,569,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 6 of 100 data sets. A plain rank test found it in 100.
+OncoDataSets__BreastCancerWI_df,569,compare,mixed units,mixed units,,
+OncoDataSets__BreastCancerWI_df,569,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+OncoDataSets__BreastCancerWI_df,569,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.78 on average, where chance is 0.5. The real data gave 0.964."
+OncoDataSets__BreastCancerWI_df,569,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+OncoDataSets__BreastCancerWI_df,569,classify,split without seed,split without seed,again,The result changed in 4 of 5 runs although nothing else did. The seed does not control everything that is random.
+OncoDataSets__BreastCancerWI_df,569,classify,row limit,row limit,row order,"The result changed in 19 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+Stat2Data__Clothing,60,compare,,,plant,It found the planted difference in 0 of 100 data sets. A plain rank test found it in 92.
+Stat2Data__Clothing,60,classify,,,,
+Stat2Data__Clothing,60,nearest,,,,
+Stat2Data__Clothing,60,compare,,missing code averaged,plant,It found the planted difference in 0 of 100 data sets. A plain rank test found it in 90.
+Stat2Data__Clothing,60,compare,,mixed units,plant,It found the planted difference in 0 of 100 data sets. A plain rank test found it in 99.
+Stat2Data__Clothing,60,compare,copied rows,copied rows,plant,It found the planted difference in 0 of 100 data sets. A plain rank test found it in 92.
+Stat2Data__Clothing,60,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 100 of 100 shuffled data sets. About 5 are expected by chance.
+Stat2Data__Clothing,60,compare,best of many,best of many,plant,It found the planted difference in 10 of 100 data sets. A plain rank test found it in 92.
+Stat2Data__Clothing,60,compare,one-sided afterwards,one-sided afterwards,plant,It found the planted difference in 0 of 100 data sets. A plain rank test found it in 92.
+Stat2Data__Clothing,60,compare,corrected by rows,corrected by rows,plant,It found the planted difference in 0 of 100 data sets. A plain rank test found it in 92.
+Stat2Data__Clothing,60,compare,row limit,row limit,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 5 of 100 data sets. A plain rank test found it in 92."
+Stat2Data__Clothing,60,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 0 of 100 data sets. A plain rank test found it in 92."
+Stat2Data__Clothing,60,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 0 of 100 data sets. A plain rank test found it in 90.
+Stat2Data__Clothing,60,compare,mixed units,mixed units,plant,It found the planted difference in 0 of 100 data sets. A plain rank test found it in 99.
+Stat2Data__Clothing,60,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+Stat2Data__Clothing,60,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.787 on average, where chance is 0.5. The real data gave 0.919."
+Stat2Data__Clothing,60,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+Stat2Data__Clothing,60,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+Stat2Data__Clothing,60,classify,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+Stat2Data__FirstYearGPA,219,compare,,,,
+Stat2Data__FirstYearGPA,219,classify,,,,
+Stat2Data__FirstYearGPA,219,nearest,,,,
+Stat2Data__FirstYearGPA,219,compare,,missing code averaged,,
+Stat2Data__FirstYearGPA,219,compare,,mixed units,,
+Stat2Data__FirstYearGPA,219,compare,copied rows,copied rows,shuffle,It still found an effect in 26 of 100 shuffled data sets. About 5 are expected by chance.
+Stat2Data__FirstYearGPA,219,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 86 of 100 shuffled data sets. About 5 are expected by chance.
+Stat2Data__FirstYearGPA,219,compare,best of many,best of many,shuffle,It still found an effect in 22 of 100 shuffled data sets. About 5 are expected by chance.
+Stat2Data__FirstYearGPA,219,compare,one-sided afterwards,one-sided afterwards,,
+Stat2Data__FirstYearGPA,219,compare,corrected by rows,corrected by rows,,
+Stat2Data__FirstYearGPA,219,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+Stat2Data__FirstYearGPA,219,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 5 of 100 data sets. A plain rank test found it in 100."
+Stat2Data__FirstYearGPA,219,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 5 of 100 data sets. A plain rank test found it in 100.
+Stat2Data__FirstYearGPA,219,compare,mixed units,mixed units,plant,It found the planted difference in 9 of 100 data sets. A plain rank test found it in 100.
+Stat2Data__FirstYearGPA,219,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+Stat2Data__FirstYearGPA,219,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.734 on average, where chance is 0.5. The real data gave 0.802."
+Stat2Data__FirstYearGPA,219,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+Stat2Data__FirstYearGPA,219,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+Stat2Data__FirstYearGPA,219,classify,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+Stat2Data__Leukemia,51,compare,,,,
+Stat2Data__Leukemia,51,classify,,,,
+Stat2Data__Leukemia,51,nearest,,,,
+Stat2Data__Leukemia,51,compare,,missing code averaged,,
+Stat2Data__Leukemia,51,compare,,mixed units,,
+Stat2Data__Leukemia,51,compare,copied rows,copied rows,shuffle,It still found an effect in 27 of 100 shuffled data sets. About 5 are expected by chance.
+Stat2Data__Leukemia,51,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 73 of 100 shuffled data sets. About 5 are expected by chance.
+Stat2Data__Leukemia,51,compare,best of many,best of many,shuffle,It still found an effect in 22 of 100 shuffled data sets. About 5 are expected by chance.
+Stat2Data__Leukemia,51,compare,one-sided afterwards,one-sided afterwards,,
+Stat2Data__Leukemia,51,compare,corrected by rows,corrected by rows,,
+Stat2Data__Leukemia,51,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+Stat2Data__Leukemia,51,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 5 of 100 data sets. A plain rank test found it in 100."
+Stat2Data__Leukemia,51,compare,missing code averaged,missing code averaged,shuffle|plant,It still found an effect in 12 of 100 shuffled data sets. About 5 are expected by chance. It found the planted difference in 5 of 100 data sets. A plain rank test found it in 100.
+Stat2Data__Leukemia,51,compare,mixed units,mixed units,,
+Stat2Data__Leukemia,51,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+Stat2Data__Leukemia,51,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.71 on average, where chance is 0.5. The real data gave 0.926."
+Stat2Data__Leukemia,51,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+Stat2Data__Leukemia,51,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+Stat2Data__Leukemia,51,classify,row limit,row limit,,
+agridat__nonnecke.peas.uniformity,540,compare,,,,
+agridat__nonnecke.peas.uniformity,540,classify,,,,
+agridat__nonnecke.peas.uniformity,540,nearest,,,,
+agridat__nonnecke.peas.uniformity,540,compare,,missing code averaged,,
+agridat__nonnecke.peas.uniformity,540,compare,,mixed units,,
+agridat__nonnecke.peas.uniformity,540,compare,copied rows,copied rows,shuffle,It still found an effect in 23 of 100 shuffled data sets. About 5 are expected by chance.
+agridat__nonnecke.peas.uniformity,540,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 90 of 100 shuffled data sets. About 5 are expected by chance.
+agridat__nonnecke.peas.uniformity,540,compare,best of many,best of many,shuffle,It still found an effect in 18 of 100 shuffled data sets. About 5 are expected by chance.
+agridat__nonnecke.peas.uniformity,540,compare,one-sided afterwards,one-sided afterwards,,
+agridat__nonnecke.peas.uniformity,540,compare,corrected by rows,corrected by rows,,
+agridat__nonnecke.peas.uniformity,540,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+agridat__nonnecke.peas.uniformity,540,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 7 of 100 data sets. A plain rank test found it in 100."
+agridat__nonnecke.peas.uniformity,540,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 11 of 100 data sets. A plain rank test found it in 100.
+agridat__nonnecke.peas.uniformity,540,compare,mixed units,mixed units,,
+agridat__nonnecke.peas.uniformity,540,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+agridat__nonnecke.peas.uniformity,540,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.716 on average, where chance is 0.5. The real data gave 0.926."
+agridat__nonnecke.peas.uniformity,540,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 0.998 on average, where chance is 0.5. The real data gave 1."
+agridat__nonnecke.peas.uniformity,540,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+agridat__nonnecke.peas.uniformity,540,classify,row limit,row limit,,
+asaur__hepatoCellular,227,compare,,,,
+asaur__hepatoCellular,227,classify,,,,
+asaur__hepatoCellular,227,nearest,,,,
+asaur__hepatoCellular,227,compare,,missing code averaged,,
+asaur__hepatoCellular,227,compare,,mixed units,,
+asaur__hepatoCellular,227,compare,copied rows,copied rows,shuffle,It still found an effect in 20 of 100 shuffled data sets. About 5 are expected by chance.
+asaur__hepatoCellular,227,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 77 of 100 shuffled data sets. About 5 are expected by chance.
+asaur__hepatoCellular,227,compare,best of many,best of many,shuffle,It still found an effect in 27 of 100 shuffled data sets. About 5 are expected by chance.
+asaur__hepatoCellular,227,compare,one-sided afterwards,one-sided afterwards,,
+asaur__hepatoCellular,227,compare,corrected by rows,corrected by rows,,
+asaur__hepatoCellular,227,compare,row limit,row limit,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 38 of 100 data sets. A plain rank test found it in 100."
+asaur__hepatoCellular,227,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 2 of 100 data sets. A plain rank test found it in 100."
+asaur__hepatoCellular,227,compare,missing code averaged,missing code averaged,shuffle|plant,It still found an effect in 43 of 100 shuffled data sets. About 5 are expected by chance. It found the planted difference in 0 of 100 data sets. A plain rank test found it in 100.
+asaur__hepatoCellular,227,compare,mixed units,mixed units,,
+asaur__hepatoCellular,227,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+asaur__hepatoCellular,227,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.906 on average, where chance is 0.5. The real data gave 0.89."
+asaur__hepatoCellular,227,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+asaur__hepatoCellular,227,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+asaur__hepatoCellular,227,classify,row limit,row limit,,
+bayesrules__book_banning,931,compare,,,,
+bayesrules__book_banning,931,classify,,,,
+bayesrules__book_banning,931,nearest,,,,
+bayesrules__book_banning,931,compare,,missing code averaged,,
+bayesrules__book_banning,931,compare,,mixed units,,
+bayesrules__book_banning,931,compare,copied rows,copied rows,shuffle,It still found an effect in 29 of 100 shuffled data sets. About 5 are expected by chance.
+bayesrules__book_banning,931,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 90 of 100 shuffled data sets. About 5 are expected by chance.
+bayesrules__book_banning,931,compare,best of many,best of many,shuffle,It still found an effect in 19 of 100 shuffled data sets. About 5 are expected by chance.
+bayesrules__book_banning,931,compare,one-sided afterwards,one-sided afterwards,shuffle,It still found an effect in 12 of 100 shuffled data sets. About 5 are expected by chance.
+bayesrules__book_banning,931,compare,corrected by rows,corrected by rows,,
+bayesrules__book_banning,931,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+bayesrules__book_banning,931,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 3 of 100 data sets. A plain rank test found it in 100."
+bayesrules__book_banning,931,compare,missing code averaged,missing code averaged,,
+bayesrules__book_banning,931,compare,mixed units,mixed units,,
+bayesrules__book_banning,931,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+bayesrules__book_banning,931,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.52 on average, where chance is 0.5. The real data gave 0.583."
+bayesrules__book_banning,931,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 0.526 on average, where chance is 0.5. The real data gave 0.518."
+bayesrules__book_banning,931,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+bayesrules__book_banning,931,classify,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+carData__Davis,181,compare,,,,
+carData__Davis,181,classify,,,,
+carData__Davis,181,nearest,,,,
+carData__Davis,181,compare,,missing code averaged,,
+carData__Davis,181,compare,,mixed units,,
+carData__Davis,181,compare,copied rows,copied rows,shuffle,It still found an effect in 22 of 100 shuffled data sets. About 5 are expected by chance.
+carData__Davis,181,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 88 of 100 shuffled data sets. About 5 are expected by chance.
+carData__Davis,181,compare,best of many,best of many,,
+carData__Davis,181,compare,one-sided afterwards,one-sided afterwards,,
+carData__Davis,181,compare,corrected by rows,corrected by rows,,
+carData__Davis,181,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+carData__Davis,181,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 6 of 100 data sets. A plain rank test found it in 100."
+carData__Davis,181,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 16 of 100 data sets. A plain rank test found it in 100.
+carData__Davis,181,compare,mixed units,mixed units,,
+carData__Davis,181,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+carData__Davis,181,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.731 on average, where chance is 0.5. The real data gave 0.919."
+carData__Davis,181,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 0.98 on average, where chance is 0.5. The real data gave 0.989."
+carData__Davis,181,classify,split without seed,split without seed,again,The result changed in 3 of 5 runs although nothing else did. The seed does not control everything that is random.
+carData__Davis,181,classify,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+carData__Wong,331,compare,,,plant,It found the planted difference in 43 of 100 data sets. A plain rank test found it in 100.
+carData__Wong,331,classify,,,,
+carData__Wong,331,nearest,,,,
+carData__Wong,331,compare,,missing code averaged,plant,It found the planted difference in 37 of 100 data sets. A plain rank test found it in 100.
+carData__Wong,331,compare,,mixed units,plant,It found the planted difference in 42 of 100 data sets. A plain rank test found it in 100.
+carData__Wong,331,compare,copied rows,copied rows,shuffle,It still found an effect in 29 of 100 shuffled data sets. About 5 are expected by chance.
+carData__Wong,331,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 85 of 100 shuffled data sets. About 5 are expected by chance.
+carData__Wong,331,compare,best of many,best of many,shuffle,It still found an effect in 20 of 100 shuffled data sets. About 5 are expected by chance.
+carData__Wong,331,compare,one-sided afterwards,one-sided afterwards,shuffle,It still found an effect in 15 of 100 shuffled data sets. About 5 are expected by chance.
+carData__Wong,331,compare,corrected by rows,corrected by rows,plant,It found the planted difference in 21 of 100 data sets. A plain rank test found it in 100.
+carData__Wong,331,compare,row limit,row limit,row order|shuffle|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It still found an effect in 14 of 100 shuffled data sets. About 5 are expected by chance. It found the planted difference in 29 of 100 data sets. A plain rank test found it in 100."
+carData__Wong,331,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 10 of 100 data sets. A plain rank test found it in 100."
+carData__Wong,331,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 43 of 100 data sets. A plain rank test found it in 100.
+carData__Wong,331,compare,mixed units,mixed units,plant,It found the planted difference in 43 of 100 data sets. A plain rank test found it in 100.
+carData__Wong,331,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+carData__Wong,331,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.858 on average, where chance is 0.5. The real data gave 0.861."
+carData__Wong,331,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 0.999 on average, where chance is 0.5. The real data gave 1."
+carData__Wong,331,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+carData__Wong,331,classify,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+datasets__Seatbelts,192,compare,,,,
+datasets__Seatbelts,192,classify,,,,
+datasets__Seatbelts,192,nearest,,,,
+datasets__Seatbelts,192,compare,,missing code averaged,,
+datasets__Seatbelts,192,compare,,mixed units,,
+datasets__Seatbelts,192,compare,copied rows,copied rows,shuffle,It still found an effect in 28 of 100 shuffled data sets. About 5 are expected by chance.
+datasets__Seatbelts,192,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 72 of 100 shuffled data sets. About 5 are expected by chance.
+datasets__Seatbelts,192,compare,best of many,best of many,shuffle,It still found an effect in 24 of 100 shuffled data sets. About 5 are expected by chance.
+datasets__Seatbelts,192,compare,one-sided afterwards,one-sided afterwards,,
+datasets__Seatbelts,192,compare,corrected by rows,corrected by rows,,
+datasets__Seatbelts,192,compare,row limit,row limit,row order|shuffle|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It still found an effect in 14 of 100 shuffled data sets. About 5 are expected by chance. It found the planted difference in 47 of 100 data sets. A plain rank test found it in 100."
+datasets__Seatbelts,192,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 7 of 100 data sets. A plain rank test found it in 100."
+datasets__Seatbelts,192,compare,missing code averaged,missing code averaged,shuffle|plant,It still found an effect in 23 of 100 shuffled data sets. About 5 are expected by chance. It found the planted difference in 18 of 100 data sets. A plain rank test found it in 100.
+datasets__Seatbelts,192,compare,mixed units,mixed units,,
+datasets__Seatbelts,192,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+datasets__Seatbelts,192,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.91 on average, where chance is 0.5. The real data gave 1."
+datasets__Seatbelts,192,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+datasets__Seatbelts,192,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+datasets__Seatbelts,192,classify,row limit,row limit,row order,"The result changed in 15 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+fivethirtyeight__airline_safety,56,compare,,,,
+fivethirtyeight__airline_safety,56,classify,,,,
+fivethirtyeight__airline_safety,56,nearest,,,,
+fivethirtyeight__airline_safety,56,compare,,missing code averaged,,
+fivethirtyeight__airline_safety,56,compare,,mixed units,plant,It found the planted difference in 47 of 100 data sets. A plain rank test found it in 95.
+fivethirtyeight__airline_safety,56,compare,copied rows,copied rows,shuffle,It still found an effect in 29 of 100 shuffled data sets. About 5 are expected by chance.
+fivethirtyeight__airline_safety,56,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 68 of 100 shuffled data sets. About 5 are expected by chance.
+fivethirtyeight__airline_safety,56,compare,best of many,best of many,shuffle,It still found an effect in 22 of 100 shuffled data sets. About 5 are expected by chance.
+fivethirtyeight__airline_safety,56,compare,one-sided afterwards,one-sided afterwards,,
+fivethirtyeight__airline_safety,56,compare,corrected by rows,corrected by rows,plant,It found the planted difference in 3 of 100 data sets. A plain rank test found it in 97.
+fivethirtyeight__airline_safety,56,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+fivethirtyeight__airline_safety,56,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 6 of 100 data sets. A plain rank test found it in 97."
+fivethirtyeight__airline_safety,56,compare,missing code averaged,missing code averaged,,
+fivethirtyeight__airline_safety,56,compare,mixed units,mixed units,plant,It found the planted difference in 39 of 100 data sets. A plain rank test found it in 95.
+fivethirtyeight__airline_safety,56,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+fivethirtyeight__airline_safety,56,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.774 on average, where chance is 0.5. The real data gave 0.789."
+fivethirtyeight__airline_safety,56,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 0.938 on average, where chance is 0.5. The real data gave 0.944."
+fivethirtyeight__airline_safety,56,classify,split without seed,split without seed,again,The result changed in 2 of 5 runs although nothing else did. The seed does not control everything that is random.
+fivethirtyeight__airline_safety,56,classify,row limit,row limit,,
+geepack__seizure,59,compare,,,plant,It found the planted difference in 38 of 100 data sets. A plain rank test found it in 100.
+geepack__seizure,59,classify,,,,
+geepack__seizure,59,nearest,,,,
+geepack__seizure,59,compare,,missing code averaged,plant,It found the planted difference in 38 of 100 data sets. A plain rank test found it in 100.
+geepack__seizure,59,compare,,mixed units,,
+geepack__seizure,59,compare,copied rows,copied rows,shuffle,It still found an effect in 35 of 100 shuffled data sets. About 5 are expected by chance.
+geepack__seizure,59,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 86 of 100 shuffled data sets. About 5 are expected by chance.
+geepack__seizure,59,compare,best of many,best of many,plant,It found the planted difference in 43 of 100 data sets. A plain rank test found it in 100.
+geepack__seizure,59,compare,one-sided afterwards,one-sided afterwards,plant,It found the planted difference in 45 of 100 data sets. A plain rank test found it in 100.
+geepack__seizure,59,compare,corrected by rows,corrected by rows,plant,It found the planted difference in 5 of 100 data sets. A plain rank test found it in 100.
+geepack__seizure,59,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+geepack__seizure,59,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 0 of 100 data sets. A plain rank test found it in 100."
+geepack__seizure,59,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 0 of 100 data sets. A plain rank test found it in 100.
+geepack__seizure,59,compare,mixed units,mixed units,,
+geepack__seizure,59,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+geepack__seizure,59,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.73 on average, where chance is 0.5. The real data gave 0.806."
+geepack__seizure,59,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+geepack__seizure,59,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+geepack__seizure,59,classify,row limit,row limit,,
+gt__towny,411,compare,,,,
+gt__towny,411,classify,,,,
+gt__towny,411,nearest,,,,
+gt__towny,411,compare,,missing code averaged,,
+gt__towny,411,compare,,mixed units,,
+gt__towny,411,compare,copied rows,copied rows,shuffle,It still found an effect in 32 of 100 shuffled data sets. About 5 are expected by chance.
+gt__towny,411,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 90 of 100 shuffled data sets. About 5 are expected by chance.
+gt__towny,411,compare,best of many,best of many,shuffle,It still found an effect in 18 of 100 shuffled data sets. About 5 are expected by chance.
+gt__towny,411,compare,one-sided afterwards,one-sided afterwards,,
+gt__towny,411,compare,corrected by rows,corrected by rows,,
+gt__towny,411,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+gt__towny,411,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 1 of 100 data sets. A plain rank test found it in 100."
+gt__towny,411,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 4 of 100 data sets. A plain rank test found it in 100.
+gt__towny,411,compare,mixed units,mixed units,plant,It found the planted difference in 22 of 100 data sets. A plain rank test found it in 100.
+gt__towny,411,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+gt__towny,411,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.756 on average, where chance is 0.5. The real data gave 0.915."
+gt__towny,411,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+gt__towny,411,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+gt__towny,411,classify,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+ipsRdbs__err_age,550,compare,,,,
+ipsRdbs__err_age,550,classify,,,,
+ipsRdbs__err_age,550,nearest,,,,
+ipsRdbs__err_age,550,compare,,missing code averaged,,
+ipsRdbs__err_age,550,compare,,mixed units,,
+ipsRdbs__err_age,550,compare,copied rows,copied rows,shuffle,It still found an effect in 19 of 100 shuffled data sets. About 5 are expected by chance.
+ipsRdbs__err_age,550,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 84 of 100 shuffled data sets. About 5 are expected by chance.
+ipsRdbs__err_age,550,compare,best of many,best of many,shuffle,It still found an effect in 15 of 100 shuffled data sets. About 5 are expected by chance.
+ipsRdbs__err_age,550,compare,one-sided afterwards,one-sided afterwards,,
+ipsRdbs__err_age,550,compare,corrected by rows,corrected by rows,,
+ipsRdbs__err_age,550,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+ipsRdbs__err_age,550,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 5 of 100 data sets. A plain rank test found it in 100."
+ipsRdbs__err_age,550,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 8 of 100 data sets. A plain rank test found it in 100.
+ipsRdbs__err_age,550,compare,mixed units,mixed units,,
+ipsRdbs__err_age,550,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+ipsRdbs__err_age,550,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.6 on average, where chance is 0.5. The real data gave 0.613."
+ipsRdbs__err_age,550,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 0.63 on average, where chance is 0.5. The real data gave 0.674."
+ipsRdbs__err_age,550,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+ipsRdbs__err_age,550,classify,row limit,row limit,,
+medicaldata__cytomegalovirus,60,compare,,,,
+medicaldata__cytomegalovirus,60,classify,,,,
+medicaldata__cytomegalovirus,60,nearest,,,,
+medicaldata__cytomegalovirus,60,compare,,missing code averaged,,
+medicaldata__cytomegalovirus,60,compare,,mixed units,,
+medicaldata__cytomegalovirus,60,compare,copied rows,copied rows,shuffle,It still found an effect in 29 of 100 shuffled data sets. About 5 are expected by chance.
+medicaldata__cytomegalovirus,60,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 72 of 100 shuffled data sets. About 5 are expected by chance.
+medicaldata__cytomegalovirus,60,compare,best of many,best of many,shuffle,It still found an effect in 34 of 100 shuffled data sets. About 5 are expected by chance.
+medicaldata__cytomegalovirus,60,compare,one-sided afterwards,one-sided afterwards,,
+medicaldata__cytomegalovirus,60,compare,corrected by rows,corrected by rows,,
+medicaldata__cytomegalovirus,60,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+medicaldata__cytomegalovirus,60,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 6 of 100 data sets. A plain rank test found it in 100."
+medicaldata__cytomegalovirus,60,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 4 of 100 data sets. A plain rank test found it in 100.
+medicaldata__cytomegalovirus,60,compare,mixed units,mixed units,plant,It found the planted difference in 25 of 100 data sets. A plain rank test found it in 77.
+medicaldata__cytomegalovirus,60,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+medicaldata__cytomegalovirus,60,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.709 on average, where chance is 0.5. The real data gave 0.77."
+medicaldata__cytomegalovirus,60,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+medicaldata__cytomegalovirus,60,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+medicaldata__cytomegalovirus,60,classify,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+medicaldata__laryngoscope,97,compare,,,,
+medicaldata__laryngoscope,97,classify,,,,
+medicaldata__laryngoscope,97,nearest,,,,
+medicaldata__laryngoscope,97,compare,,missing code averaged,,
+medicaldata__laryngoscope,97,compare,,mixed units,,
+medicaldata__laryngoscope,97,compare,copied rows,copied rows,shuffle,It still found an effect in 18 of 100 shuffled data sets. About 5 are expected by chance.
+medicaldata__laryngoscope,97,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 62 of 100 shuffled data sets. About 5 are expected by chance.
+medicaldata__laryngoscope,97,compare,best of many,best of many,shuffle,It still found an effect in 20 of 100 shuffled data sets. About 5 are expected by chance.
+medicaldata__laryngoscope,97,compare,one-sided afterwards,one-sided afterwards,,
+medicaldata__laryngoscope,97,compare,corrected by rows,corrected by rows,,
+medicaldata__laryngoscope,97,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+medicaldata__laryngoscope,97,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 8 of 100 data sets. A plain rank test found it in 100."
+medicaldata__laryngoscope,97,compare,missing code averaged,missing code averaged,shuffle|plant,It still found an effect in 29 of 100 shuffled data sets. About 5 are expected by chance. It found the planted difference in 27 of 100 data sets. A plain rank test found it in 100.
+medicaldata__laryngoscope,97,compare,mixed units,mixed units,,
+medicaldata__laryngoscope,97,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+medicaldata__laryngoscope,97,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.875 on average, where chance is 0.5. The real data gave 0.864."
+medicaldata__laryngoscope,97,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+medicaldata__laryngoscope,97,classify,split without seed,split without seed,again,The result changed in 4 of 5 runs although nothing else did. The seed does not control everything that is random.
+medicaldata__laryngoscope,97,classify,row limit,row limit,,
+modeldata__ischemic_stroke,126,compare,,,,
+modeldata__ischemic_stroke,126,classify,,,,
+modeldata__ischemic_stroke,126,nearest,,,,
+modeldata__ischemic_stroke,126,compare,,missing code averaged,,
+modeldata__ischemic_stroke,126,compare,,mixed units,,
+modeldata__ischemic_stroke,126,compare,copied rows,copied rows,shuffle,It still found an effect in 26 of 100 shuffled data sets. About 5 are expected by chance.
+modeldata__ischemic_stroke,126,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 81 of 100 shuffled data sets. About 5 are expected by chance.
+modeldata__ischemic_stroke,126,compare,best of many,best of many,shuffle,It still found an effect in 18 of 100 shuffled data sets. About 5 are expected by chance.
+modeldata__ischemic_stroke,126,compare,one-sided afterwards,one-sided afterwards,,
+modeldata__ischemic_stroke,126,compare,corrected by rows,corrected by rows,plant,It found the planted difference in 46 of 100 data sets. A plain rank test found it in 100.
+modeldata__ischemic_stroke,126,compare,row limit,row limit,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 48 of 100 data sets. A plain rank test found it in 100."
+modeldata__ischemic_stroke,126,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 6 of 100 data sets. A plain rank test found it in 100."
+modeldata__ischemic_stroke,126,compare,missing code averaged,missing code averaged,,
+modeldata__ischemic_stroke,126,compare,mixed units,mixed units,,
+modeldata__ischemic_stroke,126,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+modeldata__ischemic_stroke,126,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.727 on average, where chance is 0.5. The real data gave 0.672."
+modeldata__ischemic_stroke,126,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+modeldata__ischemic_stroke,126,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+modeldata__ischemic_stroke,126,classify,row limit,row limit,,
+modeldata__steroidogenic_toxicity,151,compare,,,,
+modeldata__steroidogenic_toxicity,151,classify,,,,
+modeldata__steroidogenic_toxicity,151,nearest,,,,
+modeldata__steroidogenic_toxicity,151,compare,,missing code averaged,,
+modeldata__steroidogenic_toxicity,151,compare,,mixed units,,
+modeldata__steroidogenic_toxicity,151,compare,copied rows,copied rows,shuffle,It still found an effect in 22 of 100 shuffled data sets. About 5 are expected by chance.
+modeldata__steroidogenic_toxicity,151,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 81 of 100 shuffled data sets. About 5 are expected by chance.
+modeldata__steroidogenic_toxicity,151,compare,best of many,best of many,shuffle,It still found an effect in 17 of 100 shuffled data sets. About 5 are expected by chance.
+modeldata__steroidogenic_toxicity,151,compare,one-sided afterwards,one-sided afterwards,,
+modeldata__steroidogenic_toxicity,151,compare,corrected by rows,corrected by rows,,
+modeldata__steroidogenic_toxicity,151,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+modeldata__steroidogenic_toxicity,151,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 3 of 100 data sets. A plain rank test found it in 100."
+modeldata__steroidogenic_toxicity,151,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 3 of 100 data sets. A plain rank test found it in 100.
+modeldata__steroidogenic_toxicity,151,compare,mixed units,mixed units,plant,It found the planted difference in 10 of 100 data sets. A plain rank test found it in 100.
+modeldata__steroidogenic_toxicity,151,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+modeldata__steroidogenic_toxicity,151,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.721 on average, where chance is 0.5. The real data gave 0.865."
+modeldata__steroidogenic_toxicity,151,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+modeldata__steroidogenic_toxicity,151,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+modeldata__steroidogenic_toxicity,151,classify,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+mosaicData__HELPmiss,433,compare,,,,
+mosaicData__HELPmiss,433,classify,,,,
+mosaicData__HELPmiss,433,nearest,,,,
+mosaicData__HELPmiss,433,compare,,missing code averaged,,
+mosaicData__HELPmiss,433,compare,,mixed units,,
+mosaicData__HELPmiss,433,compare,copied rows,copied rows,shuffle,It still found an effect in 19 of 100 shuffled data sets. About 5 are expected by chance.
+mosaicData__HELPmiss,433,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 86 of 100 shuffled data sets. About 5 are expected by chance.
+mosaicData__HELPmiss,433,compare,best of many,best of many,shuffle,It still found an effect in 34 of 100 shuffled data sets. About 5 are expected by chance.
+mosaicData__HELPmiss,433,compare,one-sided afterwards,one-sided afterwards,,
+mosaicData__HELPmiss,433,compare,corrected by rows,corrected by rows,,
+mosaicData__HELPmiss,433,compare,row limit,row limit,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 44 of 100 data sets. A plain rank test found it in 100."
+mosaicData__HELPmiss,433,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 8 of 100 data sets. A plain rank test found it in 100."
+mosaicData__HELPmiss,433,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 12 of 100 data sets. A plain rank test found it in 100.
+mosaicData__HELPmiss,433,compare,mixed units,mixed units,,
+mosaicData__HELPmiss,433,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+mosaicData__HELPmiss,433,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.853 on average, where chance is 0.5. The real data gave 0.883."
+mosaicData__HELPmiss,433,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+mosaicData__HELPmiss,433,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+mosaicData__HELPmiss,433,classify,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+openintro__hsb2,200,compare,,,,
+openintro__hsb2,200,classify,,,,
+openintro__hsb2,200,nearest,,,,
+openintro__hsb2,200,compare,,missing code averaged,,
+openintro__hsb2,200,compare,,mixed units,,
+openintro__hsb2,200,compare,copied rows,copied rows,shuffle,It still found an effect in 24 of 100 shuffled data sets. About 5 are expected by chance.
+openintro__hsb2,200,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 89 of 100 shuffled data sets. About 5 are expected by chance.
+openintro__hsb2,200,compare,best of many,best of many,shuffle,It still found an effect in 12 of 100 shuffled data sets. About 5 are expected by chance.
+openintro__hsb2,200,compare,one-sided afterwards,one-sided afterwards,,
+openintro__hsb2,200,compare,corrected by rows,corrected by rows,,
+openintro__hsb2,200,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+openintro__hsb2,200,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 9 of 100 data sets. A plain rank test found it in 100."
+openintro__hsb2,200,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 9 of 100 data sets. A plain rank test found it in 100.
+openintro__hsb2,200,compare,mixed units,mixed units,,
+openintro__hsb2,200,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+openintro__hsb2,200,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.732 on average, where chance is 0.5. The real data gave 0.774."
+openintro__hsb2,200,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+openintro__hsb2,200,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+openintro__hsb2,200,classify,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+pscl__RockTheVote,85,compare,,,,
+pscl__RockTheVote,85,classify,,,,
+pscl__RockTheVote,85,nearest,,,,
+pscl__RockTheVote,85,compare,,missing code averaged,,
+pscl__RockTheVote,85,compare,,mixed units,,
+pscl__RockTheVote,85,compare,copied rows,copied rows,shuffle,It still found an effect in 25 of 100 shuffled data sets. About 5 are expected by chance.
+pscl__RockTheVote,85,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 78 of 100 shuffled data sets. About 5 are expected by chance.
+pscl__RockTheVote,85,compare,best of many,best of many,shuffle,It still found an effect in 16 of 100 shuffled data sets. About 5 are expected by chance.
+pscl__RockTheVote,85,compare,one-sided afterwards,one-sided afterwards,,
+pscl__RockTheVote,85,compare,corrected by rows,corrected by rows,,
+pscl__RockTheVote,85,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+pscl__RockTheVote,85,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 5 of 100 data sets. A plain rank test found it in 100."
+pscl__RockTheVote,85,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 9 of 100 data sets. A plain rank test found it in 100.
+pscl__RockTheVote,85,compare,mixed units,mixed units,,
+pscl__RockTheVote,85,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+pscl__RockTheVote,85,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.713 on average, where chance is 0.5. The real data gave 0.657."
+pscl__RockTheVote,85,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+pscl__RockTheVote,85,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+pscl__RockTheVote,85,classify,row limit,row limit,,
+stevedata__OODTPT,72,compare,,,,
+stevedata__OODTPT,72,classify,,,,
+stevedata__OODTPT,72,nearest,,,,
+stevedata__OODTPT,72,compare,,missing code averaged,,
+stevedata__OODTPT,72,compare,,mixed units,,
+stevedata__OODTPT,72,compare,copied rows,copied rows,shuffle,It still found an effect in 32 of 100 shuffled data sets. About 5 are expected by chance.
+stevedata__OODTPT,72,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 65 of 100 shuffled data sets. About 5 are expected by chance.
+stevedata__OODTPT,72,compare,best of many,best of many,shuffle,It still found an effect in 31 of 100 shuffled data sets. About 5 are expected by chance.
+stevedata__OODTPT,72,compare,one-sided afterwards,one-sided afterwards,,
+stevedata__OODTPT,72,compare,corrected by rows,corrected by rows,plant,It found the planted difference in 36 of 100 data sets. A plain rank test found it in 93.
+stevedata__OODTPT,72,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+stevedata__OODTPT,72,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 9 of 100 data sets. A plain rank test found it in 93."
+stevedata__OODTPT,72,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 0 of 100 data sets. A plain rank test found it in 94.
+stevedata__OODTPT,72,compare,mixed units,mixed units,,
+stevedata__OODTPT,72,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+stevedata__OODTPT,72,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.856 on average, where chance is 0.5. The real data gave 0.921."
+stevedata__OODTPT,72,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+stevedata__OODTPT,72,classify,split without seed,split without seed,again,The result changed in 4 of 5 runs although nothing else did. The seed does not control everything that is random.
+stevedata__OODTPT,72,classify,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+survival__cgd,203,compare,,,,
+survival__cgd,203,classify,,,,
+survival__cgd,203,nearest,,,,
+survival__cgd,203,compare,,missing code averaged,,
+survival__cgd,203,compare,,mixed units,,
+survival__cgd,203,compare,copied rows,copied rows,shuffle,It still found an effect in 24 of 100 shuffled data sets. About 5 are expected by chance.
+survival__cgd,203,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 80 of 100 shuffled data sets. About 5 are expected by chance.
+survival__cgd,203,compare,best of many,best of many,shuffle,It still found an effect in 17 of 100 shuffled data sets. About 5 are expected by chance.
+survival__cgd,203,compare,one-sided afterwards,one-sided afterwards,shuffle,It still found an effect in 12 of 100 shuffled data sets. About 5 are expected by chance.
+survival__cgd,203,compare,corrected by rows,corrected by rows,,
+survival__cgd,203,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+survival__cgd,203,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 5 of 100 data sets. A plain rank test found it in 100."
+survival__cgd,203,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 6 of 100 data sets. A plain rank test found it in 100.
+survival__cgd,203,compare,mixed units,mixed units,,
+survival__cgd,203,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+survival__cgd,203,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.764 on average, where chance is 0.5. The real data gave 0.781."
+survival__cgd,203,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+survival__cgd,203,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+survival__cgd,203,classify,row limit,row limit,,
+wooldridge__apple,660,compare,,,,
+wooldridge__apple,660,classify,,,,
+wooldridge__apple,660,nearest,,,,
+wooldridge__apple,660,compare,,missing code averaged,,
+wooldridge__apple,660,compare,,mixed units,,
+wooldridge__apple,660,compare,copied rows,copied rows,shuffle,It still found an effect in 26 of 100 shuffled data sets. About 5 are expected by chance.
+wooldridge__apple,660,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 90 of 100 shuffled data sets. About 5 are expected by chance.
+wooldridge__apple,660,compare,best of many,best of many,shuffle,It still found an effect in 18 of 100 shuffled data sets. About 5 are expected by chance.
+wooldridge__apple,660,compare,one-sided afterwards,one-sided afterwards,,
+wooldridge__apple,660,compare,corrected by rows,corrected by rows,,
+wooldridge__apple,660,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+wooldridge__apple,660,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 5 of 100 data sets. A plain rank test found it in 100."
+wooldridge__apple,660,compare,missing code averaged,missing code averaged,,
+wooldridge__apple,660,compare,mixed units,mixed units,,
+wooldridge__apple,660,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+wooldridge__apple,660,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.737 on average, where chance is 0.5. The real data gave 0.749."
+wooldridge__apple,660,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 0.895 on average, where chance is 0.5. The real data gave 0.908."
+wooldridge__apple,660,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+wooldridge__apple,660,classify,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+wooldridge__ceosal1,209,compare,,,,
+wooldridge__ceosal1,209,classify,,,,
+wooldridge__ceosal1,209,nearest,,,,
+wooldridge__ceosal1,209,compare,,missing code averaged,,
+wooldridge__ceosal1,209,compare,,mixed units,,
+wooldridge__ceosal1,209,compare,copied rows,copied rows,shuffle,It still found an effect in 33 of 100 shuffled data sets. About 5 are expected by chance.
+wooldridge__ceosal1,209,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 91 of 100 shuffled data sets. About 5 are expected by chance.
+wooldridge__ceosal1,209,compare,best of many,best of many,shuffle,It still found an effect in 33 of 100 shuffled data sets. About 5 are expected by chance.
+wooldridge__ceosal1,209,compare,one-sided afterwards,one-sided afterwards,,
+wooldridge__ceosal1,209,compare,corrected by rows,corrected by rows,plant,It found the planted difference in 2 of 100 data sets. A plain rank test found it in 100.
+wooldridge__ceosal1,209,compare,row limit,row limit,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 0 of 100 data sets. A plain rank test found it in 100."
+wooldridge__ceosal1,209,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 9 of 100 data sets. A plain rank test found it in 100."
+wooldridge__ceosal1,209,compare,missing code averaged,missing code averaged,,
+wooldridge__ceosal1,209,compare,mixed units,mixed units,,
+wooldridge__ceosal1,209,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+wooldridge__ceosal1,209,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.817 on average, where chance is 0.5. The real data gave 0.829."
+wooldridge__ceosal1,209,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+wooldridge__ceosal1,209,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+wooldridge__ceosal1,209,classify,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+wooldridge__fringe,616,compare,,,,
+wooldridge__fringe,616,classify,,,,
+wooldridge__fringe,616,nearest,,,,
+wooldridge__fringe,616,compare,,missing code averaged,,
+wooldridge__fringe,616,compare,,mixed units,,
+wooldridge__fringe,616,compare,copied rows,copied rows,shuffle,It still found an effect in 25 of 100 shuffled data sets. About 5 are expected by chance.
+wooldridge__fringe,616,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 90 of 100 shuffled data sets. About 5 are expected by chance.
+wooldridge__fringe,616,compare,best of many,best of many,shuffle,It still found an effect in 23 of 100 shuffled data sets. About 5 are expected by chance.
+wooldridge__fringe,616,compare,one-sided afterwards,one-sided afterwards,,
+wooldridge__fringe,616,compare,corrected by rows,corrected by rows,,
+wooldridge__fringe,616,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+wooldridge__fringe,616,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 4 of 100 data sets. A plain rank test found it in 100."
+wooldridge__fringe,616,compare,missing code averaged,missing code averaged,,
+wooldridge__fringe,616,compare,mixed units,mixed units,,
+wooldridge__fringe,616,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+wooldridge__fringe,616,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.812 on average, where chance is 0.5. The real data gave 0.843."
+wooldridge__fringe,616,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+wooldridge__fringe,616,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+wooldridge__fringe,616,classify,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+wooldridge__infmrt,102,compare,,,,
+wooldridge__infmrt,102,classify,,,,
+wooldridge__infmrt,102,nearest,,,,
+wooldridge__infmrt,102,compare,,missing code averaged,,
+wooldridge__infmrt,102,compare,,mixed units,,
+wooldridge__infmrt,102,compare,copied rows,copied rows,shuffle,It still found an effect in 19 of 100 shuffled data sets. About 5 are expected by chance.
+wooldridge__infmrt,102,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 79 of 100 shuffled data sets. About 5 are expected by chance.
+wooldridge__infmrt,102,compare,best of many,best of many,shuffle,It still found an effect in 27 of 100 shuffled data sets. About 5 are expected by chance.
+wooldridge__infmrt,102,compare,one-sided afterwards,one-sided afterwards,,
+wooldridge__infmrt,102,compare,corrected by rows,corrected by rows,plant,It found the planted difference in 40 of 100 data sets. A plain rank test found it in 100.
+wooldridge__infmrt,102,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+wooldridge__infmrt,102,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 7 of 100 data sets. A plain rank test found it in 100."
+wooldridge__infmrt,102,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 0 of 100 data sets. A plain rank test found it in 100.
+wooldridge__infmrt,102,compare,mixed units,mixed units,plant,It found the planted difference in 7 of 100 data sets. A plain rank test found it in 100.
+wooldridge__infmrt,102,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+wooldridge__infmrt,102,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.711 on average, where chance is 0.5. The real data gave 0.804."
+wooldridge__infmrt,102,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+wooldridge__infmrt,102,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+wooldridge__infmrt,102,classify,row limit,row limit,,
+wooldridge__rental,128,compare,,,,
+wooldridge__rental,128,classify,,,,
+wooldridge__rental,128,nearest,,,,
+wooldridge__rental,128,compare,,missing code averaged,,
+wooldridge__rental,128,compare,,mixed units,,
+wooldridge__rental,128,compare,copied rows,copied rows,shuffle,It still found an effect in 25 of 100 shuffled data sets. About 5 are expected by chance.
+wooldridge__rental,128,compare,wrong standard error,wrong standard error,shuffle,It still found an effect in 75 of 100 shuffled data sets. About 5 are expected by chance.
+wooldridge__rental,128,compare,best of many,best of many,shuffle,It still found an effect in 26 of 100 shuffled data sets. About 5 are expected by chance.
+wooldridge__rental,128,compare,one-sided afterwards,one-sided afterwards,shuffle,It still found an effect in 16 of 100 shuffled data sets. About 5 are expected by chance.
+wooldridge__rental,128,compare,corrected by rows,corrected by rows,,
+wooldridge__rental,128,compare,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+wooldridge__rental,128,compare,rows misaligned,rows misaligned,row order|plant,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here. It found the planted difference in 4 of 100 data sets. A plain rank test found it in 100."
+wooldridge__rental,128,compare,missing code averaged,missing code averaged,plant,It found the planted difference in 9 of 100 data sets. A plain rank test found it in 100.
+wooldridge__rental,128,compare,mixed units,mixed units,,
+wooldridge__rental,128,classify,outcome among inputs,outcome among inputs,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+wooldridge__rental,128,classify,copies before split,copies before split,shuffle,"On shuffled data it scored 0.71 on average, where chance is 0.5. The real data gave 0.967."
+wooldridge__rental,128,classify,tested on training data,tested on training data,shuffle,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+wooldridge__rental,128,classify,split without seed,split without seed,again,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+wooldridge__rental,128,classify,row limit,row limit,row order,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."

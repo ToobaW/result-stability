@@ -221,6 +221,45 @@ def test_a_score_on_shuffled_data_is_compared_with_chance(study):
     assert found["shuffle"].level == "problem" and "where chance is 0.5" in found["shuffle"].text
 
 
+WELCH = ("from scipy.stats import ttest_ind\na, b = ([float(r['x']) for r in rows if r['arm'] == k] for k in 'ab')\n"
+         "v = float(ttest_ind(a, b).pvalue)\n")
+PLANT = {"outcome": "arm", "measure": "x"}
+
+
+def test_a_sound_test_finds_the_planted_difference(study):
+    _, found = findings(study(WELCH + SAVE, VALUE | {"conclusion": "< 0.05"}, runs=20, changes=["plant"], data=PLANT))
+    assert found["plant"].level == "ok"
+
+
+def test_a_test_that_is_too_weak_is_found(study):
+    judgement, found = findings(study(WELCH + "v = min(1.0, v * 10**6)\n" + SAVE, VALUE | {"conclusion": "< 0.05"}, runs=20, changes=["plant"], data=PLANT))
+    assert found["plant"].level == "problem"
+    assert judgement.headline == "The analysis misses a clear difference that a simple test finds."
+
+
+def test_too_few_rows_are_not_blamed_on_the_code(study):
+    rows = [f"s{i},{'ab'[i % 2]},{i * 0.37 % 5:.3f}" for i in range(8)]
+    _, found = findings(study(WELCH + SAVE, VALUE | {"conclusion": "< 0.05"}, rows=rows, runs=30, changes=["plant"], data=PLANT))
+    assert found["plant"].level == "note" and "too few" in found["plant"].text
+
+
+def test_planting_leaves_codes_for_missing_values_alone(tmp_path):
+    (tmp_path / "a.csv").write_text("arm,x\n" + "".join(f"{'ab'[i % 2]},{-999 if i == 5 else i % 7 + 0.5}\n" for i in range(40)))
+    table, plain = read_table(tmp_path / "a.csv").plant("arm", None, "x", 1.0, rng())
+    values = [float(row[1]) for row in table.body]
+    assert values.count(-999) == 1 and 0 <= plain <= 1
+
+
+def test_a_python_function_can_be_checked_directly(study):
+    check = study(MEAN, VALUE)
+
+    def call(source, output, seed):
+        Path(output).write_text(json.dumps({"v": len(read_table(source))}))
+
+    judgement = verdict.judge(check, runner.run(check, call=call))
+    assert {f.change: f for f in judgement.findings}["row order"].level == "ok"
+
+
 def test_a_ranking_reports_who_else_came_first(study):
     script = ("g = random.Random(seed)\nwith open(sys.argv[2], 'w') as out:\n"
               "    out.write('method,score\\n')\n    out.writelines(f'{m},{g.random()}\\n' for m in 'AB')")

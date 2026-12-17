@@ -12,7 +12,7 @@ from html import escape
 import numpy as np
 
 from . import __version__
-from .plan import CHANGES, LITTLE, NEVER, NOTHING, CheckError
+from .plan import CHANGES, LITTLE, NEVER, NOTHING, SOMETHING, CheckError
 from .verdict import SAFE, number, percent
 
 LEVELS = {"ok": ("Fine", "&#10003;"), "note": ("Report it", "!"), "problem": ("Problem", "&#10005;")}
@@ -20,6 +20,7 @@ TITLES = {
     NEVER: ("Changes that must not matter", "Any effect here needs an explanation."),
     LITTLE: ("Changes that should matter little", "The result may move, but the conclusion should hold."),
     NOTHING: ("Data with nothing to find", "The outcome was shuffled, so a sound analysis finds nothing."),
+    SOMETHING: ("Data with something to find", "A clear difference was added, so a sound analysis finds it as often as a simple test does."),
 }
 
 
@@ -38,6 +39,8 @@ def methods_text(check, judgement):
     for change, finding in by.items():
         if finding.group == NOTHING:
             parts.append(f"We also repeated it on {finding.runs} data sets in which the outcome was shuffled. {finding.text}")
+        elif finding.group == SOMETHING:
+            parts.append(f"In {finding.runs} further data sets we shuffled the outcome and added a difference of one standard deviation. {finding.text}")
         elif finding.level == "problem" and change != judgement.basis:
             parts.append(f"When we {CHANGES[change][1]}, the result was different: {finding.text}")
     fine = [c for c, f in by.items() if f.group == NEVER and f.level == "ok"]

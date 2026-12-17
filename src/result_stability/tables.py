@@ -10,6 +10,7 @@ import io
 from pathlib import Path
 
 import numpy as np
+from scipy.stats import mannwhitneyu
 
 
 class TableError(Exception):
@@ -81,7 +82,7 @@ class TextTable:
                 continue  # counts and codes are exact, so they are left alone
             touched = True
             for row, value, noise in zip(body, values, rng.standard_normal(len(body))):
-                if value is not None and np.isfinite(value):
+                if value is not None and np.isfinite(value) and not row[i].strip().lstrip("-").isdigit():
                     row[i] = repr(float(value * (1 + size * noise)))
         return TextTable(self.header, body, self.delimiter) if touched else None
 
@@ -103,6 +104,32 @@ class TextTable:
             for row in body:
                 row[at] = dealt[row[key]]
         return TextTable(self.header, body, self.delimiter)
+
+    def plant(self, column, unit, measure, size, rng):
+        """Shuffle the outcome, then raise the measure in one of its two halves by `size` spreads.
+
+        Also returns the p-value of a plain rank test on the same data, as a yardstick: with few
+        rows no analysis can find the difference, and that is not the fault of the code.
+        """
+        table = self.shuffle(column, unit, rng)
+        at, where = self.column(column), self.column(measure)
+        sides = sorted({row[at] for row in table.body if row[at] != ""})
+        if len(sides) != 2:
+            raise TableError(f'"{column}" needs exactly two values to plant a difference, not {len(sides)}.')
+        values = np.array([float(row[where]) if row[where].strip() not in {"", "NA", "NaN", "nan"} else np.nan for row in table.body])
+        low, high = np.nanpercentile(values, [25, 75])
+        spread = (high - low) / 1.349  # like a standard deviation, but codes such as -999 do not inflate it
+        if not spread > 0:
+            raise TableError(f'"{measure}" does not vary enough to plant a difference.')
+        up, groups = size * spread, {side: {} for side in sides}
+        far = np.abs(values - np.nanmedian(values)) > 10 * spread  # likely a code for "missing": leave it alone
+        for n, (row, value) in enumerate(zip(table.body, values)):
+            if np.isfinite(value) and not far[n] and row[at] in groups:
+                value += up * (row[at] == sides[1])
+                row[where] = repr(float(value))
+                groups[row[at]].setdefault(row[self.column(unit)] if unit else n, []).append(value)
+        plain = mannwhitneyu(*([np.mean(v) for v in groups[side].values()] for side in sides)).pvalue
+        return table, float(plain)
 
     def write(self, path):
         with open(path, "w", encoding="utf-8", newline="") as handle:

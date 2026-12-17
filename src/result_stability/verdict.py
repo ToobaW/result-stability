@@ -6,10 +6,10 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 
 import numpy as np
-from scipy.stats import binomtest, mannwhitneyu, ttest_1samp
+from scipy.stats import binomtest, fisher_exact, mannwhitneyu, ttest_1samp
 
 from . import results
-from .plan import CHANGES, LITTLE, NEVER, NOTHING, CheckError
+from .plan import CHANGES, LITTLE, NEVER, NOTHING, SOMETHING, CheckError
 
 DOUBT = 0.01  # a problem is reported only when chance would explain it less than once in 100 checks
 SAFE = 0.9    # "stable" means: the same in at least 9 of 10 runs
@@ -135,6 +135,24 @@ def _nothing(check, change, found, failed, reference):
     return Finding(change, "problem" if wrong else "ok", text, n, found)
 
 
+def _something(check, change, records):
+    """Data with a planted difference, compared with a plain rank test on the same data."""
+    limit = check.result["conclusion"]
+    done = [r for r in records if r["status"] == "done"]
+    n = len(records)
+    if not done:
+        return Finding(change, "problem", f"The analysis failed in all {n} runs: {records[0]['note']}", n)
+    found = [r["found"] for r in done]
+    ours, plain = (sum(results.holds(limit, v) for v in values) for values in (found, [r["plain"] for r in done]))
+    n = len(done)
+    unlucky = fisher_exact([[plain, n - plain], [ours, n - ours]], alternative="greater").pvalue
+    weak = plain >= n / 2 and ours < plain / 2 and unlucky < DOUBT
+    text = f"It found the planted difference in {ours} of {n} data sets. A plain rank test found it in {plain}."
+    if plain < n / 2 and not weak:
+        text += " These data are too few to show such a difference reliably."
+    return Finding(change, "problem" if weak else "note" if plain < n / 2 else "ok", text, n, found, ours / n)
+
+
 def judge(check, records):
     by = defaultdict(list)
     for record in records:
@@ -148,7 +166,7 @@ def judge(check, records):
 
     done = {c: [r["found"] for r in by[c] if r["status"] == "done"] for c in by}
     failed = {c: [r for r in by[c] if r["status"] == "failed"] for c in by}
-    distances = {c: [results.difference(spec, reference, f) for f in done[c]] for c in done if c != "shuffle"}
+    distances = {c: [results.difference(spec, reference, f) for f in done[c]] for c in done if c not in {"shuffle", "plant"}}
     kept = {}
     if spec["kind"] == "groups":
         for change in set(done) - {"reference", "copy"}:
@@ -182,6 +200,8 @@ def judge(check, records):
             findings.append(_little(check, change, done[change], failed[change], distances[change], reference, kept.get(change, {})))
         elif group == NOTHING:
             findings.append(_nothing(check, change, done[change], failed[change], reference))
+        elif group == SOMETHING:
+            findings.append(_something(check, change, records_here))
 
     # Describe the result by the first of these changes that had an effect.
     ways = [c for c in ("seed", "leave out", "row order", "last digits") if done.get(c) and c in check.changes]
@@ -212,6 +232,8 @@ def _headline(spec, findings, basis):
     problems = [f for f in findings if f.level == "problem"]
     if any(f.change == "shuffle" for f in problems):
         return "The analysis finds something even when there is nothing to find."
+    if any(f.change == "plant" for f in problems):
+        return "The analysis misses a clear difference that a simple test finds."
     if problems:
         return "The result depends on something that should not matter."
     main = next((f for f in findings if f.change == basis), None)

@@ -17,8 +17,10 @@ from .tables import TableError, read_table
 
 THREADS = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS")
 
+PLANTED = 1.0  # size of the planted difference, in spreads of the measure
 
-def change_input(check, run, table):
+
+def change_input(check, run, table, record):
     """Return the changed table, the original row of each row, and new name -> old name.
 
     The table is None when this change does nothing to this input.
@@ -44,10 +46,13 @@ def change_input(check, run, table):
         return table.nudge(check.data["noise"], rng, exact), rows, {}
     if run.change == "shuffle":
         return table.shuffle(check.data["outcome"], check.data.get("unit"), rng), rows, {}
+    if run.change == "plant":
+        changed, record["plain"] = table.plant(check.data["outcome"], check.data.get("unit"), check.data["measure"], PLANTED, rng)
+        return changed, rows, {}
     raise ValueError(run.change)
 
 
-def _do(check, run, table, mark, retry):
+def _do(check, run, table, mark, retry, call=None):
     """Do one run. Failures are results too, so they are recorded rather than raised."""
     folder = check.folder / run.key
     record_file = folder / "run.json"
@@ -63,13 +68,17 @@ def _do(check, run, table, mark, retry):
     started = time.perf_counter()
     try:
         if run.change not in {"reference", "again", "seed", "threads", "environment"}:
-            changed, order, names = change_input(check, run, table)
+            changed, order, names = change_input(check, run, table, record)
             if changed is None:
                 record |= {"status": "skipped", "note": "the input has nothing that this change applies to"}
                 return record
             source = folder / f"input{check.input.suffix}"
             changed.write(source)
         output = folder / check.output_name
+        if call:
+            call(str(source), str(output), run.seed)
+            record["found"] = _plain(results.read(output, check.result, order, names))
+            return record
         places = {"input": str(source), "output": str(output), "seed": str(run.seed), "folder": str(folder)}
         command = []
         for word in plan.words(check.command):
@@ -84,8 +93,7 @@ def _do(check, run, table, mark, retry):
             last = [line for line in done.stderr.splitlines() if line.strip()][-1:]
             record |= {"status": "failed", "note": last[0][:300] if last else f"exit code {done.returncode}"}
         else:
-            found = results.read(output, check.result, order, names)
-            record["found"] = found if isinstance(found, float) else {str(k): v for k, v in found.items()}
+            record["found"] = _plain(results.read(output, check.result, order, names))
     except subprocess.TimeoutExpired:
         record |= {"status": "failed", "note": f"it was still running after {check.timeout:g} seconds"}
     except (results.ResultError, TableError, OSError, ValueError) as error:
@@ -98,6 +106,10 @@ def _do(check, run, table, mark, retry):
     return record
 
 
+def _plain(found):
+    return found if isinstance(found, float) else {str(k): v for k, v in found.items()}
+
+
 def part_of(runs, part):
     """The share of the runs that task `i` of `n` does. Costs are spread evenly."""
     if part is None:
@@ -106,13 +118,16 @@ def part_of(runs, part):
     return runs[i - 1::n]
 
 
-def run(check, part=None, jobs=1, retry=False, progress=lambda done, total, record: None):
-    """Do the planned runs that are not saved yet, and return their records in plan order."""
+def run(check, part=None, jobs=1, retry=False, progress=lambda done, total, record: None, call=None):
+    """Do the planned runs that are not saved yet, and return their records in plan order.
+
+    With call, a Python function call(input, output, seed) runs in place of the command.
+    """
     mark, todo = check.fingerprint(), part_of(check.plan(), part)
     table = read_table(check.input) if check.input else None
     records = {}
     with ThreadPoolExecutor(max_workers=max(1, jobs)) as pool:
-        waiting = {pool.submit(_do, check, item, table, mark, retry): item for item in todo}
+        waiting = {pool.submit(_do, check, item, table, mark, retry, call): item for item in todo}
         for future in as_completed(waiting):
             record = future.result()
             records[record["key"]] = record

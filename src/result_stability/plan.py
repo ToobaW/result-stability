@@ -14,6 +14,7 @@ from pathlib import Path
 NEVER = "must not matter"
 LITTLE = "should matter little"
 NOTHING = "nothing to find"
+SOMETHING = "something to find"
 
 #: name -> (group, what it does, in words that follow "we ...")
 CHANGES = {
@@ -27,6 +28,7 @@ CHANGES = {
     "leave out": (LITTLE, "left out a few rows at random"),
     "last digits": (LITTLE, "changed measured numbers in the last digits"),
     "shuffle": (NOTHING, "shuffled the outcome, so there was nothing left to find"),
+    "plant": (SOMETHING, "shuffled the outcome and then added a clear difference that should be found"),
 }
 
 PLACES = [("Pacific/Auckland", "C"), ("America/New_York", "C.UTF-8"), ("UTC", "C"), ("Asia/Karachi", "C.UTF-8")]
@@ -99,7 +101,7 @@ class Check:
             elif change == "seed":
                 runs += [Run(change, i, self.seed + i) for i in range(1, self.runs + 1)]
             else:
-                many = self.runs if change in {"leave out", "shuffle"} else min(FEW, self.runs)
+                many = self.runs if change in {"leave out", "shuffle", "plant"} else min(FEW, self.runs)
                 runs += [Run(change, i, self.seed) for i in range(1, many + 1)]
         return runs
 
@@ -140,7 +142,7 @@ def load(path):
         raise CheckError(f"There is no input file {raw['input']}.")
 
     _known(result, {"kind", "file", "item", "group", "score", "value", "better", "conclusion", "chance", "tolerance"}, "[result]")
-    _known(data, {"names", "outcome", "unit", "leave_out", "noise"}, "[data]")
+    _known(data, {"names", "outcome", "unit", "measure", "leave_out", "noise"}, "[data]")
     kind = result.get("kind")
     needs = {"groups": ["item", "group"], "ranking": ["item", "score"], "number": ["value"]}
     if kind not in needs:
@@ -162,7 +164,7 @@ def load(path):
     if "{seed}" not in command:
         why["seed"] = "the command has no {seed}"
     if not source:
-        why |= dict.fromkeys(["row order", "column order", "names", "leave out", "last digits", "shuffle"],
+        why |= dict.fromkeys(["row order", "column order", "names", "leave out", "last digits", "shuffle", "plant"],
                              "there is no input file")
     else:
         binary = source.suffix.lower()
@@ -176,6 +178,12 @@ def load(path):
             why["shuffle"] = "[result] needs chance, or a conclusion such as \"< 0.05\""
         elif kind != "number":
             why["shuffle"] = 'it needs a result of kind "number"'
+        if binary in {".ply", ".h5ad"}:
+            why["plant"] = "it needs a CSV or TSV file"
+        elif "outcome" not in data or "measure" not in data:
+            why["plant"] = "[data] outcome or measure is not set"
+        elif kind != "number" or not result.get("conclusion", "").strip().startswith("<") or "chance" in result:
+            why["plant"] = 'it needs a p-value with a conclusion such as "< 0.05"'
     return Check(
         path=path, title=raw.get("title", path.stem), command=command, input=source,
         seed=int(raw.get("seed", 0)), runs=int(raw.get("runs", 50)), timeout=float(raw.get("timeout", 3600)),
