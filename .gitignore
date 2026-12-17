@@ -1,0 +1,15 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+*_runs/
+*_report.html
+*_report.json
+*_items.csv
+mistakes/work/
+examples/cells/*.h5ad
+examples/cells/known_types.csv
+examples/network/*.csv
+examples/splats/*.spz
+examples/splats/*.ply

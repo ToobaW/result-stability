@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Result Stability</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#070f26);--ink:light-dark(#10182c,#eef1fa);--soft:light-dark(#4c5874,#a9b4d0);--line:light-dark(#d9deea,#26345c);--deep:#0b1f4b;--pale:#b4c2e6;--hit:#ff5a9f;--mark:light-dark(#c8104f,#ff5a9f);--panel:light-dark(#f1f4fb,#0e1a3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}.in{max-width:1180px;margin-inline:auto}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5.2vw,52px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:20px;line-height:1.25}
+p{margin:0;max-width:68ch;text-wrap:pretty}a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--hit);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+.hero{background:var(--deep);color:#fff;padding-block:clamp(24px,3.4vw,48px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.hero .lead{color:#d5def5}
+.view{position:relative;margin-inline:calc(-1*max(5vw,16px));height:clamp(290px,46vh,560px)}
+.view canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
+.tip{position:absolute;pointer-events:none;background:#fff;color:#10182c;font-size:14px;line-height:1.35;padding:7px 10px;border-radius:6px;max-width:260px;visibility:hidden}
+.act{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.act button,.pick button{font:inherit;cursor:pointer;color:inherit}
+.again{background:var(--hit);color:#1a0410!important;font-weight:600!important;border:0;border-radius:8px;min-height:48px;padding:0 22px}
+.mode{background:none;border:1px solid #7d90c4;border-radius:8px;min-height:48px;padding:0 16px}.mode[aria-pressed=true]{background:#fff;color:#10182c!important}
+.said{flex:1 1 260px;font-size:18px;min-height:3.1em;display:flex;align-items:center}.said b{color:var(--hit);font-weight:600}
+.pick{display:grid;gap:6px}.pick button{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) 52px;gap:14px;align-items:center;text-align:left;background:none;border:1px solid transparent;border-radius:8px;padding:8px 12px;min-height:46px;margin-inline:-12px}
+.pick button[aria-pressed=true]{border-color:#7d90c4;background:#16306b}.pick i{display:block;height:12px;background:#26407f;border-radius:0 4px 4px 0}.pick i span{display:block;height:100%;background:var(--pale);border-radius:0 4px 4px 0}
+.pick b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}.note{font-size:14px;color:#c2cdec}
+@media(min-width:1000px){.hero .in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:40px;align-content:center}.view{grid-column:2;grid-row:1/6;margin:0;margin-right:calc(-1*max(5vw,16px));height:min(74vh,640px)}}
+</style>
+<section class="hero band"><div class="in">
+<h1>Run it again and the answer changes</h1>
+<p class="lead">Same data, same code. Only the random seed is different. Everything pink lands in another group than it did the first time, and the software gives no warning.</p>
+<div class="view"><canvas id="view" role="img" aria-label="The selected example. Pink items are in another group than in the first run."></canvas><div class="tip" id="tip"></div></div>
+<div class="act"><button class="again" id="again">Run again</button><button class="mode" id="all" aria-pressed="false">Show all runs</button><p class="said" id="said" aria-live="polite"></p></div>
+<div><div class="pick" id="pick"></div><p class="note" id="note" style="margin-top:10px">Bars show how many stay in their group in at least 9 of 10 runs.</p></div>
+</div></section>
+
+<style>
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:32px 44px;margin-top:32px}
+.three p{margin-top:8px;color:var(--soft)}.big{font:700 clamp(40px,5vw,60px)/1 "Red Hat Display",system-ui,sans-serif;color:var(--mark);display:block;margin-bottom:12px;font-variant-numeric:tabular-nums}
+</style>
+<section class="band"><div class="in">
+<h2>What that does to a finding</h2>
+<div class="three" id="finds"></div>
+</div></section>
+
+<style>
+.how{background:var(--panel)}.steps{display:grid;gap:0;margin-top:28px}
+.steps>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,4fr);gap:8px 36px;padding:22px 0;border-top:1px solid var(--line)}
+.steps p{color:var(--soft)}.steps ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px;align-content:start}.steps li{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:3px 10px;font-size:15px}
+@media(max-width:800px){.steps>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band how"><div class="in">
+<h2>How to test code when nobody knows the right answer</h2>
+<p style="margin-top:14px">In research there is often no correct result to compare with, so ordinary tests do not work. But we do know what should not change the result. The tool runs any analysis many times, in any programming language, and makes three kinds of change.</p>
+<div class="steps">
+<div><h3>Changes that must not matter</h3><p>Any effect needs an explanation. If it is larger than the effect of a new random seed, it points to a mistake in the code.</p><ul><li>nothing at all</li><li>order of rows</li><li>order of columns</li><li>names</li><li>processor threads</li><li>time zone and language</li></ul></div>
+<div><h3>Changes that should matter little</h3><p>The numbers may move a little. The conclusion should hold in at least 9 of 10 runs, or the paper should say that it does not.</p><ul><li>random seed</li><li>5% of rows left out</li><li>last digits of measured numbers</li></ul></div>
+<div><h3>Data with nothing to find</h3><p>The outcome is shuffled, so there is nothing left to find. Code that still finds something is measuring its own mistake.</p><ul><li>shuffled per row</li><li>shuffled per patient, school or site</li></ul></div>
+</div></div></section>
+
+<style>
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:0 44px;margin:28px 0 0;padding:0;list-style:none}
+.tally li{display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line);line-height:1.4}
+.tally b{font-weight:600;color:var(--soft)}.tally .missed b{color:var(--mark)}.tally small{display:block;color:var(--soft);font-size:15px}
+</style>
+<section class="band"><div class="in">
+<h2 id="score">Does it find real mistakes?</h2>
+<p style="margin-top:14px" id="scored"></p>
+<ul class="tally" id="tally"></ul>
+</div></section>
+
+<style>
+.use{background:var(--deep);color:#fff}.use p{color:#d5def5}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px 44px;margin-top:26px}
+pre{margin:0;background:#071536;border-radius:8px;padding:18px 20px;font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}.use h3{margin-bottom:8px}.use .cols div>p+h3{margin-top:26px}
+</style>
+<section class="band use"><div class="in">
+<h2>One small file and one command</h2>
+<div class="cols">
+<div style="display:grid;gap:14px"><pre tabindex="0" aria-label="Example check file">title   = "Grouping blood cells"
+command = "python group_cells.py {input} {output} --seed {seed}"
+input   = "cells.h5ad"
+runs    = 50
+
+[result]
+kind  = "groups"
+item  = "cell"
+group = "group"</pre><pre>result-stability run check.toml</pre></div>
+<div><h3>You get a report</h3><p>It says in plain words what holds and what does not, lists the uncertain items, and gives a paragraph for the methods section of a paper.<!--repo--> <a href="example-report.html">See the report for the blood cells.</a><!--/repo--></p>
+<h3>It fits a computing cluster</h3><p>Every run is independent and saved. One command prints the job script that spreads them over the cluster, and an interrupted check continues where it stopped.</p>
+<h3>It gives AI assistants something to check against</h3><p>When AI agents wrote biomedical analysis code in a 2026 test, 476 of the 1,849 runs that finished without an error still gave a wrong result. This tool returns a pass or fail and a machine-readable report that an assistant can use before it says "done".</p></div>
+</div></div></section>
+
+<style>
+.end ul{margin:14px 0 0;padding-left:20px}.end li{margin-bottom:8px;max-width:78ch}.end h3{margin-top:34px}.src{font-size:15px;color:var(--soft)}
+</style>
+<section class="band end"><div class="in">
+<h2>What it cannot tell you</h2>
+<ul><li>A result can be stable and still be wrong. The tool does not see a wrong unit, a wrong column or a biased sample.</li><li>An unstable group can still be real. It means that these data and this method do not settle where its border is.</li><li>The twenty mistakes above were chosen by hand from the literature and common practice. They show what kinds of mistake the tool sees, not how many mistakes it would find in your code.</li></ul>
+<h3>Data and sources</h3>
+<ul class="src"><li>Cells: 2,638 blood cells from 10x Genomics, with the steps of the Scanpy tutorial. Network: EuroSiS, links between the websites of 1,285 European organisations in science and society, from the Gephi project. Scan: 20,000 splats from the "racoonfamily" sample in Niantic's spz project. All three are grouped with the Leiden method at its usual settings.</li>
+<li>Seeds and cell groups across 28 data sets: <a href="https://doi.org/10.64898/2026.06.16.732539">SABER preprint, 2026</a>. Communities in business networks: <a href="https://doi.org/10.1007/s42001-021-00145-5">van Kuppevelt et al., 2021</a>. Seeds in 3D Gaussian splatting: <a href="https://arxiv.org/abs/2609.38525">study of 3D quality in VR, 2026</a>.</li>
+<li>AI agents and silent errors: <a href="https://arxiv.org/abs/2612.02482">RBioBench, 2026</a>. Leakage in 294 papers: <a href="https://doi.org/10.1016/j.patter.2023.100804">Kapoor and Narayanan, 2023</a>. Testing without a known answer: <a href="https://par.nsf.gov/biblio/10136661">Kanewala and Chen, 2019</a>.</li></ul>
+<!--repo--><p style="margin-top:34px">By Tooba Waqar, doctoral researcher at Tampere University. Code, method and examples: <a href="https://github.com/ToobaW/result-stability">github.com/ToobaW/result-stability</a></p><!--/repo-->
+</div></section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id),cv=$('view'),g=cv.getContext('2d'),tip=$('tip'),still=matchMedia('(prefers-reduced-motion:reduce)');
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer,num=n=>n.toLocaleString('en-GB'),pct=x=>Math.round(100*x)+'%';
+const SETS={cells:{name:'Blood cells',what:'cells'},network:{name:'European organisations',what:'organisations'},scene:{name:'Parts of a 3D scan',what:'splats'}};
+let id='cells',run=1,all=false,turn=.5,grab=null,pop=1,W=0,H=0,dots=[],spin=0;
+
+async function load(){
+  await Promise.all(Object.keys(SETS).map(async k=>{const r=await fetch(`data/${k}.json`);if(!r.ok)throw Error(k);const d=await r.json();
+    d.mask=new Uint16Array(bytes(d.mask));d.stay=new Uint8Array(bytes(d.stay));
+    for(const [f,T] of [['xy',Uint16Array],['links',Uint16Array],['xyz',Int16Array],['colour',Uint8Array],['keep',Uint8Array],['kind',Uint8Array]])if(d[f])d[f]=new T(bytes(d[f]));
+    Object.assign(SETS[k],d)}));
+  const m=await (await fetch('data/mistakes.json')).json(),t=await (await fetch('data/cells_tutorial.json')).json();
+  finds(t);tally(m);rows();size();show();
+}
+
+function rows(){
+  $('pick').innerHTML=Object.entries(SETS).map(([k,s])=>`<button data-k="${k}" aria-pressed="${k===id}"><span>${s.name}</span><i><span style="width:${100*s.held.seed}%"></span></i><b>${pct(s.held.seed)}</b></button>`).join('');
+  for(const b of $('pick').children)b.onclick=()=>{id=b.dataset.k;run=1;all=false;tip.style.visibility='hidden';for(const o of $('pick').children)o.setAttribute('aria-pressed',o===b);show()};
+}
+
+function finds(t){
+  const c=SETS.cells,n=SETS.network,s=SETS.scene,[,kept,of]=n.portugal_with_italy;
+  $('finds').innerHTML=[
+    [pct(c.by_kind['CD4 T cells'][1]),'of the CD4 T cells keep their group',`All B cells do, but the CD4 T cells are the largest type here. This is the program's default setting, 1.0. With the tutorial's setting, 0.7, ${pct(t.held.seed)} of all cells stay, and the program gives no sign of which case you are in.`],
+    [`${kept} of ${of}`,'runs put Portugal and Italy together','In the first run, most Portuguese and Italian organisations form one community. A paper based on that run would report it as a finding. In the other runs they form two.'],
+    [pct(s.held.seed),'of the scan keeps its part',`Each run splits the scene into ${s.groups[0]} to ${s.groups[1]} parts. A study that compares ways of splitting a scene first has to know how much of the difference is luck.`]
+  ].map(([b,h,p])=>`<div><span class="big">${b}</span><h3>${h}</h3><p>${p}</p></div>`).join('');
+}
+
+function tally(m){
+  const hit=m.filter(x=>x.found),bad=m.filter(x=>x.false_alarm).length;
+  $('score').textContent=`It found ${hit.length} of ${m.length} known mistakes`;
+  $('scored').textContent=`Each analysis exists in a sound version and in a version with one well-known mistake. The tool saw both, without being told which is which. ${bad?`It also flagged ${bad} of the ${m.length} sound versions by mistake.`:`It flagged none of the ${m.length} sound versions.`}`;
+  const ul=$('tally');
+  for(const x of [...hit,...m.filter(x=>!x.found)]){const li=document.createElement('li'),b=document.createElement('b'),d=document.createElement('div'),s=document.createElement('small');
+    li.className=x.found?'':'missed';b.textContent=x.found?'Found':'Missed';d.textContent=x.mistake;s.textContent=x.why;d.append(s);li.append(b,d);ul.append(li)}
+}
+
+function say(){
+  const s=SETS[id];
+  if(all){const n=s.stay.reduce((a,v)=>a+(v<90),0);$('said').innerHTML=`<span><b>${num(n)} of ${num(s.n)}</b> ${s.what} change group in more than 1 of 10 runs. Stronger pink means more often.</span>`}
+  else if(!run)$('said').innerHTML=`<span>This is the first run: ${num(s.n)} ${s.what}. A paper would usually report only this one.</span>`;
+  else $('said').innerHTML=`<span>Run ${run+1}: <b>${num(s.moved[run-1])} of ${num(s.n)}</b> ${s.what} are in another group than in run 1.</span>`;
+  $('note').textContent='Bars show how many stay in their group in at least 9 of 10 runs.'+(id==='scene'?' Drag the scan to turn it.':' Point at a dot to see what it is.');
+  $('all').textContent=all?'Show one run':`Show all ${s.runs} runs`;$('all').setAttribute('aria-pressed',all);
+}
+
+function size(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)}
+const part=i=>{const s=SETS[id];return all?(s.stay[i]<90?.4+.6*(100-s.stay[i])/100:0):run&&s.mask[i]>>(run-1)&1?1:0};
+
+function flat(s){
+  let mx=0,my=0;for(let i=0;i<s.n;i++){mx=Math.max(mx,s.xy[2*i]);my=Math.max(my,s.xy[2*i+1])}
+  const k=Math.min((W-40)/mx,(H-44)/my),x0=(W-mx*k)/2,y0=(H-my*k)/2,X=i=>x0+s.xy[2*i]*k,Y=i=>y0+s.xy[2*i+1]*k;
+  g.clearRect(0,0,W,H);dots=[];
+  if(s.links){g.strokeStyle='#8fa6de';g.globalAlpha=.13;g.lineWidth=.7;g.beginPath();for(let e=0;e<s.links.length;e+=2){g.moveTo(X(s.links[e]),Y(s.links[e]));g.lineTo(X(s.links[e+1]),Y(s.links[e+1]))}g.stroke()}
+  const r=Math.max(1.5,Math.min(W,H)/(s.links?190:230));
+  for(const late of [0,1])for(let i=0;i<s.n;i++){const p=part(i);if(!!p!=!!late)continue;g.fillStyle=p?'#ff5a9f':'#b4c2e6';g.globalAlpha=p?.35+.65*p*Math.min(1,pop):.6;g.beginPath();g.arc(X(i),Y(i),p?r*(1.25+.5*(1-Math.min(1,pop))):r,0,7);g.fill();dots.push([X(i),Y(i),i])}
+  g.globalAlpha=1;g.font='600 13px "Red Hat Text",system-ui,sans-serif';g.textAlign='center';g.lineJoin='round';
+  const set=[];
+  for(const [t,x,y] of s.labels){const wide=g.measureText(t).width/2+4,px=Math.max(wide,Math.min(W-wide,x0+x*k));let py=y0+y*k;
+    for(const step of [0,17,-17,34,-34])if(!set.some(b=>Math.abs(b[0]-px)<b[2]+wide&&Math.abs(b[1]-py-step)<16)){py+=step;break}
+    set.push([px,py,wide]);g.lineWidth=4;g.strokeStyle='#0b1f4b';g.strokeText(t,px,py);g.fillStyle='#fff';g.fillText(t,px,py)}
+}
+
+let img=null,deep=null;
+function solid(s){
+  const w=cv.width,h=cv.height,d=w/W;if(!img||img.width!==w||img.height!==h){img=g.createImageData(w,h);deep=new Float32Array(w*h)}
+  const px=new Uint32Array(img.data.buffer);px.fill(0);deep.fill(1e9);dots=[];
+  const c=Math.cos(turn),q=Math.sin(turn),tc=Math.cos(.32),ts=Math.sin(.32),k=Math.min(w*.62,h*.82)/64000*2,b=Math.max(1,Math.round(d*Math.min(W,H)/330));
+  for(let i=0;i<s.n;i++){if(!s.keep[i])continue;const x=s.xyz[3*i],y=s.xyz[3*i+1],z=s.xyz[3*i+2],u=x*c+z*q,v=-x*q+z*c,yy=y*tc-v*ts,zz=y*ts+v*tc,f=1/(1+zz/150000),sx=Math.round(w/2+u*k*f),sy=Math.round(h*.5-yy*k*f),p=part(i);
+    let R=s.colour[3*i],G=s.colour[3*i+1],B=s.colour[3*i+2];R=R*.8+50;G=G*.8+50;B=B*.8+50;
+    if(p){const a=.25+.75*p*Math.min(1,pop);R+=(255-R)*a;G+=(90-G)*a;B+=(159-B)*a}
+    const col=255<<24|B<<16|G<<8|R;
+    for(let dy=-b;dy<=b;dy++)for(let dx=-b;dx<=b;dx++){const X=sx+dx,Y=sy+dy;if(X<0||Y<0||X>=w||Y>=h)continue;const o=Y*w+X;if(zz<deep[o]){deep[o]=zz;px[o]=col}}}
+  g.putImageData(img,0,0);
+}
+const draw=()=>{const s=SETS[id];if(s.n)(s.xyz?solid:flat)(s)};
+function show(){say();cv.setAttribute('aria-label',`${SETS[id].name}. ${$('said').textContent}`);pop=still.matches?1:0;tick()}
+let busy=0;
+function tick(){cancelAnimationFrame(busy);busy=requestAnimationFrame(()=>{pop=Math.min(1,pop+.07);if(id==='scene'&&!grab&&!still.matches)turn+=.0035;draw();if(pop<1||id==='scene'&&!still.matches&&!document.hidden&&onscreen)tick()})}
+let onscreen=true;new IntersectionObserver(e=>{onscreen=e[0].isIntersecting;if(onscreen&&SETS[id].n)tick()}).observe(cv);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SETS[id].n)tick()});
+$('again').onclick=()=>{all=false;run=(run+1)%(SETS[id].moved.length+1);show()};
+$('all').onclick=()=>{all=!all;if(!all&&!run)run=1;show()};
+cv.onpointerdown=e=>{if(id==='scene'){grab=[e.clientX,turn];cv.setPointerCapture(e.pointerId)}else point(e)};
+cv.onpointerup=cv.onpointercancel=()=>{grab=null};
+cv.onpointermove=e=>{if(grab){turn=grab[1]-(e.clientX-grab[0])/160;tick()}else if(id!=='scene')point(e)};
+cv.onpointerleave=()=>{tip.style.visibility='hidden'};
+function point(e){
+  const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,s=SETS[id];let best=null,near=196;
+  for(const [a,b,i] of dots){const q=(a-x)**2+(b-y)**2;if(q<=near){near=q;best=[a,b,i]}}
+  if(!best){tip.style.visibility='hidden';return}
+  const i=best[2],often=100-s.stay[i];
+  tip.textContent=`${s.names?`${s.names[i]}, ${s.country[i]}`:s.kinds[s.kind[i]].replace(/s$/,'')}: ${often?`changes group in ${often}% of runs`:'stays in its group in every run'}`;
+  tip.style.visibility='visible';tip.style.left=Math.max(4,Math.min(W-tip.offsetWidth-4,best[0]+12))+'px';tip.style.top=Math.max(4,Math.min(H-tip.offsetHeight-4,best[1]+12))+'px';
+}
+const ro=new ResizeObserver(()=>{size();draw()});ro.observe(cv);
+load().catch(()=>{$('said').textContent='The example data could not be loaded. Open this page through a web server.'});
+}
+</script>
+</body>
+</html>

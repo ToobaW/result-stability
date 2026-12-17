@@ -1,0 +1,18 @@
+title   = "Grouping blood cells, with the tutorial's setting"
+command = "python group_cells.py {input} {output} --seed {seed} --resolution 0.7"
+input   = "cells.h5ad"
+runs    = 50
+
+[result]
+kind  = "groups"
+item  = "cell"
+group = "group"
+
+[data]
+names = ["cell"]
+
+[map]
+file = "known_types.csv"
+item = "cell"
+x    = "x"
+y    = "y"

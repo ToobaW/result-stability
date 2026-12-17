@@ -1,0 +1,18 @@
+title   = "Communities among European science organisations"
+command = "python find_communities.py {input} {output} --seed {seed}"
+input   = "links.csv"
+runs    = 100
+
+[result]
+kind  = "groups"
+item  = "organisation"
+group = "community"
+
+[data]
+names = ["source", "target"]
+
+[map]
+file = "organisations.csv"
+item = "id"
+x    = "x"
+y    = "y"

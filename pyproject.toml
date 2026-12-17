@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "result-stability"
+dynamic = ["version"]
+description = "Find out which research results survive changes that should not matter, such as the random seed or the order of the rows."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Tooba Waqar" }]
+keywords = ["reproducibility", "robustness", "stability", "metamorphic testing", "negative control", "research software", "clustering", "single-cell", "network analysis", "gaussian splatting"]
+classifiers = [
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering",
+  "Topic :: Software Development :: Testing",
+]
+dependencies = ["numpy>=1.26", "scipy>=1.11"]
+
+[project.optional-dependencies]
+cells = ["anndata>=0.10"]
+test = ["pytest>=8"]
+
+[project.scripts]
+result-stability = "result_stability.cli:main"
+
+[project.urls]
+Source = "https://github.com/ToobaW/result-stability"
+
+[tool.hatch.version]
+path = "src/result_stability/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/result_stability"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

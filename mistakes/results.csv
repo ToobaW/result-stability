@@ -1,0 +1,21 @@
+case,mistake,found,found_by,false_alarm,what_it_said
+genes_before_split,Chooses the best genes before splitting into training and test data,yes,shuffle,,"On shuffled data it scored 0.827 on average, where chance is 0.5. The real data gave 0.84."
+copies_before_split,"Copies rare cases before splitting, so copies end up on both sides",yes,shuffle,,"On shuffled data it scored 0.872 on average, where chance is 0.5. The real data gave 0.875."
+same_patient_both_sides,Puts scans of one patient in both training and test data,yes,shuffle,,"On shuffled data it scored 0.822 on average, where chance is 0.5. The real data gave 0.786."
+outcome_among_inputs,Leaves the outcome among the inputs of the model,yes,shuffle,,"On shuffled data it scored 1 on average, where chance is 0.5. The real data gave 1."
+split_without_seed,Splits the data at random without setting the seed,yes,again,,The result changed in 5 of 5 runs although nothing else did. The seed does not control everything that is random.
+looks_into_the_future,Predicts a day with an average that includes that day,yes,shuffle,,"On shuffled data it scored 0.56 on average, where chance is 0. The real data gave 0.912."
+cells_as_patients,Counts cells as if each were a separate patient,yes,shuffle,,It still found an effect in 71 of 100 shuffled data sets. About 5 are expected by chance.
+join_copies_rows,Uses a joined table in which each patient appears once per visit,yes,shuffle,,It still found an effect in 45 of 100 shuffled data sets. About 5 are expected by chance.
+many_outcomes,Tests 30 outcomes and reports the smallest p-value as it is,yes,shuffle,,It still found an effect in 76 of 100 shuffled data sets. About 5 are expected by chance.
+wrong_standard_error,Divides by n instead of the square root of n in the standard error,yes,shuffle,,It still found an effect in 70 of 100 shuffled data sets. About 5 are expected by chance.
+one_sided_afterwards,Chooses a one-sided test after seeing the direction,no,,,
+pairs_ignored,Compares before and after as if they were different people,no,,,
+rows_no_longer_match,"Sorts one column but not the other, so rows no longer match",yes,row order,,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+forgotten_limit,Still has the limit of 30 rows that was used to try out the code,yes,row order,,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+names_as_numbers,Turns region names into numbers and treats them as a scale,yes,names,,"The result changed in 20 of 20 runs. It depends on something that should not matter, so look for a mistake here."
+order_of_a_set,Takes the first item of an unordered set as the reference,yes,again,,The result changed in 4 of 5 runs although nothing else did. The seed does not control everything that is random.
+numbers_sorted_as_text,"Sorts the doses 5, 10, 50 and 100 as text",no,,,
+missing_code_averaged,Averages the code -999 that stands for a missing value,no,,,
+mixed_units,Mixes temperatures in Celsius and Fahrenheit,no,,,
+single_start,Trusts a single random start of k-means,yes,seed,,54% of the items kept their group in at least 9 of 10 runs. The runs gave 7 groups.

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: If you use Result Stability in your research, please cite it.
+title: Result Stability
+abstract: Finds out which research results survive changes that should not matter, such as the random seed or the order of the rows.
+type: software
+authors:
+  - family-names: Waqar
+    given-names: Tooba
+    affiliation: Tampere University
+version: 0.1.0
+date-released: 2026-12-17
+license: MIT
+repository-code: https://github.com/ToobaW/result-stability
+keywords: [reproducibility, robustness, metamorphic testing, negative control, research software]
