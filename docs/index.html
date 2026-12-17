@@ -4,55 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Result Stability</title>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="preload" href="fonts/gilda-display.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#3a3a3a;--soft:#5c5c5c;--line:#e2e2e2;--panel:#fafafa;--mark:#b84300;--bar:#8a8a8a;
---text:"Times New Roman",Tinos,Times,serif;--sub:"Helvetica Neue",Helvetica,Arimo,Arial,sans-serif}
+@font-face{font-family:"Gilda Display";src:url(fonts/gilda-display.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken-grotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--navy:#233a56;--ivory:#f4f3ee;--soft:#4d6078;--line:#d6d8d6;--blue:#8fa9bd;
+--show:"Gilda Display","Times New Roman",Times,serif;--text:"Hanken Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.5 var(--text);overflow-x:clip}
-.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}.in{max-width:1180px;margin-inline:auto}
-h1,h2,h3{font-weight:700;line-height:1.12;margin:0;text-wrap:balance}
-h1{font-family:var(--text);font-size:clamp(36px,5.4vw,56px)}h2,h3{font-family:var(--sub)}h2{font-size:clamp(23px,2.7vw,31px);line-height:1.2}h3{font-size:18px;line-height:1.3}
-p{margin:0;max-width:68ch;text-wrap:pretty}a{color:var(--mark);text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+body{margin:0;background:#fff;color:var(--navy);font:18px/1.6 var(--text);overflow-x:clip}
+.band{padding-block:clamp(56px,8.5vw,120px);padding-inline:max(5.8vw,16px)}.in{max-width:1180px;margin-inline:auto}.ivory{background:var(--ivory)}
+h1,h2,h3{margin:0;text-wrap:balance}h1,h2{font-family:var(--show);font-weight:400;letter-spacing:-.005em}
+h1{font-size:clamp(40px,5.6vw,68px);line-height:1.08}h2{font-size:clamp(31px,4vw,48px);line-height:1.15;max-width:20ch}h3{font-size:18px;font-weight:650;line-height:1.35}
+p{margin:0;max-width:62ch;text-wrap:pretty}a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--blue);text-underline-offset:5px}a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid #46608c;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
 <style>
-.hero{padding-block:clamp(24px,3.4vw,48px)}.hero .in{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
-.do{font:700 16px/1.3 var(--sub);display:flex;gap:10px;align-items:center;margin-bottom:10px}.do b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--mark);color:#fff;display:grid;place-items:center;font-size:14px}
+.hero{padding-block:clamp(36px,4.6vw,64px) clamp(56px,7vw,104px)}.lead{font-size:clamp(18px,1.7vw,21px);line-height:1.5;margin-top:18px}
+.frame{margin-top:clamp(26px,3.2vw,44px);background:#fff;border:clamp(6px,.9vw,11px) solid var(--navy);border-radius:clamp(24px,3vw,38px);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr)}
+.step{padding:22px clamp(16px,2.4vw,32px) 0}.step:last-child{padding-bottom:26px}
+.do{font-weight:650;font-size:17px;line-height:1.35;display:flex;gap:11px;align-items:center;margin-bottom:12px}.do b{flex:none;width:28px;height:28px;border:1px solid var(--navy);border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:600}
 .pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.pick button{font:15px/1.3 var(--sub);color:var(--ink);text-align:left;cursor:pointer;background:#fff;border:1px solid #bdbdbd;border-radius:8px;padding:11px 13px;display:grid;gap:3px;align-content:start;transition:border-color .15s,box-shadow .15s}
-.pick button strong{font-size:16px}.pick em{font-style:normal;color:var(--mark);font-weight:600;font-size:14px;margin-top:3px}
-.pick button:hover{border-color:var(--mark);box-shadow:0 2px 10px #0000001a}.pick button:hover em{text-decoration:underline}
-.pick button[aria-pressed=true]{border-color:var(--mark);box-shadow:inset 0 0 0 1px var(--mark);background:var(--panel)}.pick button[aria-pressed=true] em{color:var(--soft);text-decoration:none}
-.stage{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.pick button{font:15px/1.35 var(--text);color:inherit;text-align:left;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;transition:border-color .15s,background .15s}
+.pick img{display:block;width:100%;height:96px;object-fit:cover;background:var(--ivory)}.pick button>span{display:grid;gap:1px;padding:10px 12px 12px;align-content:center}
+.pick strong{font-size:16px;font-weight:650}.pick em{font-style:normal;font-size:14px;text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:4px;margin-top:3px}
+.pick u{text-decoration:none}@media(max-width:600px){.pick u{display:none}.pick img{height:72px;object-fit:contain;background:#fff}.pick button>span{padding:7px 11px 9px}.pick em{margin-top:0}.lead{font-size:17px;margin-top:12px}.frame{margin-top:20px}.step{padding-top:18px}.stage{margin-top:16px}.act button{padding:0 18px}}
+.pick button:hover{border-color:var(--navy)}.pick button:hover em{text-decoration-color:currentColor}
+.pick button[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);background:var(--ivory)}.pick button[aria-pressed=true] img{padding:2px;background:var(--navy)}.pick button[aria-pressed=true] em{text-decoration:none;color:var(--soft)}
+.stage{margin-top:22px;border-block:1px solid var(--line)}
 .view{position:relative;height:clamp(320px,50vh,560px);background:#fff}
 .view canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}.view #solid{pointer-events:none}.turns #view{cursor:grab}.turns #view:active{cursor:grabbing}
-.hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);white-space:nowrap;font:600 14px/1.3 var(--sub);color:#fff;background:#3a3a3ae8;padding:7px 14px;border-radius:99px;pointer-events:none;transition:opacity .3s}.hint.off{opacity:0}
-.tip{position:absolute;pointer-events:none;background:#3a3a3a;color:#fff;font:14px/1.35 var(--sub);padding:7px 10px;border-radius:6px;max-width:260px;visibility:hidden}
-.key{display:flex;flex-wrap:wrap;gap:4px 20px;font:14px/1.4 var(--sub);padding:9px 14px;border-top:1px solid var(--line);background:var(--panel)}.key span{display:flex;gap:7px;align-items:center}.key i{width:11px;height:11px;border-radius:50%}
-.act{display:flex;flex-wrap:wrap;gap:10px}.act button{font:600 16px/1.2 var(--sub);cursor:pointer;border-radius:8px;min-height:48px;padding:0 20px}
-.again{background:var(--mark);color:#fff;border:1px solid var(--mark)}.again:hover{background:#983700}.mode{background:#fff;color:var(--ink);border:1px solid #bdbdbd}.mode:hover{border-color:var(--mark)}.mode[aria-pressed=true]{background:var(--ink);color:#fff}
-.said{margin-top:12px;min-height:3em}.said b{color:var(--mark)}.note{font-size:16px;color:var(--soft)}
-@media(min-width:1000px){.hero .in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:44px;align-content:center;grid-template-rows:repeat(4,auto) 1fr}.stage{grid-column:2;grid-row:1/6;align-self:start}.view{height:min(72vh,620px)}}
+.hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;font-weight:600;font-size:14px;line-height:1.3;color:#fff;background:var(--navy);padding:8px 18px;border-radius:99px;pointer-events:none;transition:opacity .3s}.hint.off{opacity:0}
+.tip{position:absolute;pointer-events:none;background:var(--navy);color:#fff;font-size:14px;line-height:1.35;padding:8px 12px;max-width:260px;visibility:hidden}
+.key{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:14px;line-height:1.4;padding:11px clamp(16px,2vw,24px);background:var(--ivory)}.key span{display:flex;gap:8px;align-items:center}.key i{width:11px;height:11px;border-radius:50%}
+.act{display:flex;flex-wrap:wrap;gap:10px}.act button{font:600 16px/1.2 var(--text);cursor:pointer;border-radius:99px;min-height:48px;padding:0 24px;border:1px solid var(--navy);transition:background .15s}
+.again{background:var(--navy);color:#fff}.again:hover{background:#34517a}.mode{background:#fff;color:var(--navy)}.mode:hover{background:var(--ivory)}.mode[aria-pressed=true]{background:var(--ivory);box-shadow:inset 0 0 0 1px var(--navy)}
+.said{margin-top:12px;min-height:3.2em}.said b{font-weight:700}.note{font-size:15px;line-height:1.5;color:var(--soft)}
+@media(min-width:1000px){.frame{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto 1fr}.stage{grid-column:2;grid-row:1/4;margin:0;border:0;border-left:1px solid var(--line);display:grid;grid-template-rows:1fr auto}.view{height:auto;min-height:560px}.step{padding-top:26px}
+.pick button{grid-template-columns:74px minmax(0,1fr)}.pick img{height:100%;min-height:88px}}
 </style>
-<section class="hero band"><div class="in">
-<div><h1>Run it again and the answer changes</h1>
-<p style="margin-top:14px">Computer programs that sort data into groups often start from a random number, the seed. Change only the seed, and part of the data lands in another group. The program gives no warning. Try it here.</p></div>
-<div><p class="do"><b>1</b><span id="first">Click an example to see it</span></p><div class="pick" id="pick"></div></div>
+<section class="hero band ivory"><div class="in">
+<h1>Run it again and the answer changes</h1>
+<p class="lead">Computer programs that sort data into groups often start from a random number, the seed. Change only the seed, and part of the data lands in another group. The program gives no warning. Try it here.</p>
+<div class="frame">
+<div class="step"><p class="do"><b>1</b><span id="first">Click an example to see it</span></p><div class="pick" id="pick"></div></div>
 <div class="stage" id="stage"><div class="view"><canvas id="solid" aria-hidden="true"></canvas><canvas id="view" role="img" aria-label="The selected example"></canvas><div class="hint" id="hint"></div><div class="tip" id="tip"></div></div>
 <div class="key" id="key"></div></div>
-<div><p class="do"><b>2</b>Run the same program with a new seed</p><div class="act"><button class="again" id="again">Run again</button><button class="mode" id="all" aria-pressed="false">Show all runs</button></div><p class="said" id="said" aria-live="polite"></p></div>
-<div><p class="do"><b>3</b><span id="third"></span></p><p class="note">These are real saved runs. The number is different each time because the result itself is unstable.</p></div>
-</div></section>
+<div class="step"><p class="do"><b>2</b>Run the same program with a new seed</p><div class="act"><button class="again" id="again">Run again</button><button class="mode" id="all" aria-pressed="false">Show all runs</button></div><p class="said" id="said" aria-live="polite"></p></div>
+<div class="step"><p class="do"><b>3</b><span id="third"></span></p><p class="note">These are real saved runs. The number is different each time because the result itself is unstable.</p></div>
+</div></div></section>
 
 <style>
-.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:32px 44px;margin-top:32px}
-.three p{margin-top:8px;color:var(--soft)}.big{font:700 clamp(42px,5vw,60px)/1 var(--text);color:var(--mark);display:block;margin-bottom:12px;font-variant-numeric:tabular-nums}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:clamp(12px,1.6vw,20px);margin-top:clamp(28px,3.4vw,48px)}
+.three>div{background:var(--ivory);padding:clamp(28px,3.4vw,46px) clamp(22px,2.6vw,36px)}.three>div:last-child{background:var(--navy);color:#fff}
+.three p{margin-top:10px;font-size:17px}.big{font:400 clamp(50px,5.4vw,70px)/1 var(--show);display:block;margin-bottom:16px}
 </style>
 <section class="band"><div class="in">
 <h2>What that does to a finding</h2>
@@ -60,12 +68,12 @@ p{margin:0;max-width:68ch;text-wrap:pretty}a{color:var(--mark);text-underline-of
 </div></section>
 
 <style>
-.how{background:var(--panel)}.steps{display:grid;gap:0;margin-top:28px}
-.steps>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,4fr);gap:8px 36px;padding:22px 0;border-top:1px solid var(--line)}
-.steps p{color:var(--soft)}.steps ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px;align-content:start}.steps li{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:3px 10px;font:15px/1.5 var(--sub)}
+.steps{display:grid;gap:0;margin-top:40px}
+.steps>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,4fr);gap:8px 36px;padding:28px 0;border-top:1px solid var(--blue)}
+.steps ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px;align-content:start}.steps li{border:1px solid var(--blue);border-radius:99px;padding:4px 14px;font-size:15px;line-height:1.5}
 @media(max-width:800px){.steps>div{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band how"><div class="in">
+<section class="band how ivory"><div class="in">
 <h2>How to test code when nobody knows the right answer</h2>
 <p style="margin-top:14px">In research there is often no correct result to compare with, so ordinary tests do not work. But we do know what should not change the result. The tool runs any analysis many times, in any programming language, and makes four kinds of change.</p>
 <div class="steps">
@@ -77,13 +85,13 @@ p{margin:0;max-width:68ch;text-wrap:pretty}a{color:var(--mark);text-underline-of
 
 <style>
 .bars{display:grid;gap:14px 24px;margin-top:26px}.bars div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) 58px;gap:16px;align-items:center;line-height:1.35}
-.bars i{display:block;height:20px;background:#f0f0f0;border-radius:0 4px 4px 0}.bars i span{display:block;height:100%;background:var(--bar);border-radius:0 4px 4px 0}
-.bars b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}.bars .last i span{background:var(--mark)}.bars .last b{color:var(--mark)}
+.bars i{display:block;height:20px;background:var(--ivory)}.bars i span{display:block;height:100%;background:var(--blue)}
+.bars b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}.bars .last i span{background:var(--navy)}
 .small{grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:9px 48px}.small i{height:10px}.small div{font-size:17px}
 @media(max-width:600px){.bars div{grid-template-columns:minmax(0,1fr) 58px;gap:4px 12px}.bars i{grid-row:2}.bars b{grid-row:2}.bars span:first-child{grid-column:1/-1}.bars i span{grid-column:auto}}
 </style>
 <section class="band"><div class="in">
-<h2 id="score">Does it find real mistakes?</h2>
+<h2 id="score" style="max-width:24ch">Does it find real mistakes?</h2>
 <p style="margin-top:14px" id="scored"></p>
 <div class="bars" id="steps"></div>
 <p style="margin-top:22px" id="alarms"></p>
@@ -92,14 +100,14 @@ p{margin:0;max-width:68ch;text-wrap:pretty}a{color:var(--mark);text-underline-of
 </div></section>
 
 <style>
-.use{background:var(--panel)}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px 44px;margin-top:26px}
-pre{margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 20px;font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}.use h3{margin-bottom:8px}.use .cols div>p+h3{margin-top:26px}
+.use{background:var(--navy);color:#fff}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px 44px;margin-top:26px}
+pre{margin:0;background:#1a2d44;padding:18px 20px;font:14px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}.use h3{margin-bottom:8px}.use .cols div>p+h3{margin-top:26px}
 </style>
 <section class="band use"><div class="in">
 <h2>One small file and one command</h2>
 <div class="cols">
 <div style="display:grid;gap:14px;align-content:start"><pre tabindex="0" aria-label="Example check file">title   = "Grouping blood cells"
-command = "python group_cells.py {input} {output} --seed {seed}"
+command = "python group.py {input} {output} --seed {seed}"
 input   = "cells.h5ad"
 runs    = 50
 
@@ -115,7 +123,7 @@ group = "group"</pre><pre>result-stability run check.toml</pre></div>
 <style>
 .end ul{margin:14px 0 0;padding-left:20px}.end li{margin-bottom:8px;max-width:78ch}.end h3{margin-top:34px}.src{font-size:17px;color:var(--soft)}
 </style>
-<section class="band end"><div class="in">
+<section class="band end ivory"><div class="in">
 <h2>What it cannot tell you</h2>
 <ul><li>A result can be stable and still be wrong. The tool does not see a wrong column, a biased sample or a wrong unit that is used throughout.</li><li>An unstable group can still be real. It means that these data and this method do not settle where its border is.</li><li>The mistakes were put in on purpose and chosen by the author. They show what kinds of mistake the tool sees, not how many it would find in your code.</li></ul>
 <h3>Data and sources</h3>
@@ -131,10 +139,10 @@ group = "group"</pre><pre>result-stability run check.toml</pre></div>
 const $=id=>document.getElementById(id),cv=$('view'),g=cv.getContext('2d'),tip=$('tip'),still=matchMedia('(prefers-reduced-motion:reduce)'),touch=matchMedia('(hover:none)').matches;
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer,num=n=>n.toLocaleString('en-GB'),pct=x=>(x<1?Math.min(99,Math.round(100*x)):100)+'%';
 const SETS={
-  bottle:{name:'3D bottle',what:'splats',one:'splat',group:'part',stays:null,moves:'#e0007f',tilt:.2,zoom:1.75,lift:-.06},
-  cells:{name:'Blood cells',what:'cells',one:'cell',group:'group',stays:'#4fae74',moves:'#e86a00'},
-  network:{name:'Organisations',what:'organisations',one:'organisation',group:'group',stays:'#5a8fd8',moves:'#d1263f',line:'#5a8fd8'},
-  trunk:{name:'3D tree trunk',what:'splats',one:'splat',group:'part',stays:null,moves:'#e0007f',tilt:.2,zoom:1.05,lift:0}};
+  bottle:{name:'3D bottle',img:'bottle',what:'splats',one:'splat',group:'part',stays:null,moves:'#d9137a',tilt:.2,zoom:1.75,lift:-.06},
+  cells:{name:'Blood cells',img:'cells',what:'cells',one:'cell',group:'group',stays:'#6fa886',moves:'#e0651a'},
+  network:{name:'Organisations',img:'network',what:'organisations',one:'organisation',group:'group',stays:'#6d93bb',moves:'#c9304a',line:'#6d93bb'},
+  trunk:{name:'3D tree trunk',img:'trunk',what:'splats',one:'splat',group:'part',stays:null,moves:'#d9137a',tilt:.2,zoom:1.05,lift:0}};
 let id='bottle',run=1,all=false,turn=.5,grab=null,over=false,used=false,pop=1,W=0,H=0,dots=[],gone=false;
 
 async function load(){
@@ -155,8 +163,8 @@ async function fill(k){  // the splats of a scan are fetched when it is first sh
 
 function rows(){
   if(touch)$('first').textContent='Tap an example to see it';
-  $('pick').innerHTML=Object.entries(SETS).map(([k,s])=>`<button data-k="${k}"><strong>${s.name}</strong><span>${pct(s.held.seed)} stay in their ${s.group}</span><em></em></button>`).join('');
-  for(const b of $('pick').children)b.onclick=()=>{id=b.dataset.k;run=1;all=false;used=false;show();fill(id)};
+  $('pick').innerHTML=Object.entries(SETS).map(([k,s])=>`<button data-k="${k}"><img src="img/${s.img}.jpg" alt="" width="240" height="240"><span><strong>${s.name}</strong>${pct(s.held.seed)} stay<u> in their ${s.group}</u><em></em></span></button>`).join('');
+  for(const b of $('pick').children)b.onclick=()=>{id=b.dataset.k;run=1;all=false;used=false;show();fill(id);const v=$('stage').getBoundingClientRect();if(innerWidth<1000&&(v.bottom>innerHeight||v.top<0))$('stage').scrollIntoView({behavior:still.matches?'auto':'smooth',block:v.height<innerHeight?'end':'start'})};
 }
 
 function finds(t){
@@ -183,7 +191,7 @@ function say(){
   if(all){const n=s.stay.reduce((a,v)=>a+(v<90),0);$('said').innerHTML=`<b>${num(n)} of ${num(s.n)}</b> ${s.what} change their ${s.group} in more than 1 of 10 runs.`}
   else if(!run)$('said').innerHTML=`This is the first run: ${num(s.n)} ${s.what}. A paper would usually report only this one.`;
   else $('said').innerHTML=`Run ${run+1}: <b>${num(s.moved[run-1])} of ${num(s.n)}</b> ${s.what} are in another ${s.group} than in run 1.`;
-  for(const b of $('pick').children){const on=b.dataset.k===id;b.setAttribute('aria-pressed',on);b.lastChild.textContent=on?'Showing now':touch?'Tap to view':'Click to view'}
+  for(const b of $('pick').children){const on=b.dataset.k===id;b.setAttribute('aria-pressed',on);b.querySelector('em').textContent=on?'Showing now':touch?'Tap to view':'Click to view'}
   $('key').innerHTML=`<span>${s.stays?dot(s.stays):dot('linear-gradient(135deg,#f5c91f 50%,#8cc63f 50%)').replace('background','background-image')}${s.stays?'':'Own colour: '}${s.stays?'S':'s'}ame ${s.group} as in run 1</span><span>${dot(s.moves)}${all?'Changes its '+s.group+', stronger means more often':'In another '+s.group}</span>`;
   if(id==='trunk')$('key').querySelector('i').style.backgroundImage='linear-gradient(135deg,#a08a70 50%,#5d5246 50%)';
   $('third').textContent=s.splats?`Drag the scan to turn it, ${touch?'or tap':'or hover over'} it to check a splat`:`${touch?'Tap':'Hover over'} a dot to see what it is`;
@@ -202,11 +210,11 @@ function flat(s){
   if(s.links){g.strokeStyle=s.line;g.globalAlpha=.14;g.lineWidth=.7;g.beginPath();for(let e=0;e<s.links.length;e+=2){g.moveTo(X(s.links[e]),Y(s.links[e]));g.lineTo(X(s.links[e+1]),Y(s.links[e+1]))}g.stroke()}
   const r=Math.max(1.7,Math.min(W,H)/(s.links?180:215));
   for(const late of [0,1])for(let i=0;i<s.n;i++){const p=part(i);if(!!p!=!!late)continue;g.fillStyle=p?s.moves:s.stays;g.globalAlpha=p?.35+.65*p*Math.min(1,pop):.62;g.beginPath();g.arc(X(i),Y(i),p?r*(1.25+.5*(1-Math.min(1,pop))):r,0,7);g.fill();dots.push([X(i),Y(i),i])}
-  g.globalAlpha=1;g.font='600 13px "Helvetica Neue",Helvetica,Arimo,Arial,sans-serif';g.textAlign='center';g.lineJoin='round';
+  g.globalAlpha=1;g.font='600 14px "Hanken Grotesk","Helvetica Neue",Arial,sans-serif';g.textAlign='center';g.lineJoin='round';
   const set=[];
   for(const [t,x,y] of s.labels){const wide=g.measureText(t).width/2+4,px=Math.max(wide,Math.min(W-wide,x0+x*k));let py=y0+y*k;
     for(const step of [0,17,-17,34,-34])if(!set.some(b=>Math.abs(b[0]-px)<b[2]+wide&&Math.abs(b[1]-py-step)<16)){py+=step;break}
-    set.push([px,py,wide]);g.lineWidth=4;g.strokeStyle='#fff';g.strokeText(t,px,py);g.fillStyle='#3a3a3a';g.fillText(t,px,py)}
+    set.push([px,py,wide]);g.lineWidth=4;g.strokeStyle='#fff';g.strokeText(t,px,py);g.fillStyle='#233a56';g.fillText(t,px,py)}
 }
 
 // 3D Gaussian splats: every splat is an ellipsoid, projected to an ellipse and blended from back to front.
@@ -289,7 +297,7 @@ $('all').onclick=()=>{all=!all;if(!all&&!run)run=1;show()};
 cv.onpointerdown=e=>{if(SETS[id].splats){grab=[e.clientX,turn];cv.setPointerCapture(e.pointerId)}point(e)};
 cv.onpointerup=cv.onpointercancel=e=>{grab=null;if(e.pointerType!=='mouse')over=false;tick()};
 cv.onpointermove=e=>{if(e.pointerType==='mouse')over=true;if(grab&&Math.abs(e.clientX-grab[0])>2){turn=grab[1]+(e.clientX-grab[0])/160;tip.style.visibility='hidden';known();tick()}else if(!grab)point(e)};
-cv.onpointerleave=()=>{over=false;tip.style.visibility='hidden';if(SETS[id].n)tick()};
+cv.onpointerleave=e=>{if(e.pointerType!=='mouse')return;over=false;tip.style.visibility='hidden';if(SETS[id].n)tick()};
 const known=()=>{used=true;$('hint').classList.add('off')};
 function point(e){
   const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,s=SETS[id];let best=null,near=196;if(!s.n)return;
@@ -300,6 +308,7 @@ function point(e){
   tip.textContent=`${name}: ${often?`changes its ${s.group} in ${often}% of runs`:`stays in its ${s.group} in every run`}`;
   tip.style.visibility='visible';tip.style.left=Math.max(4,Math.min(W-tip.offsetWidth-4,best[0]+12))+'px';tip.style.top=Math.max(4,Math.min(H-tip.offsetHeight-4,best[1]+12))+'px';
 }
+document.fonts.ready.then(()=>draw());
 new ResizeObserver(()=>{size();draw()}).observe(cv);
 load().catch(()=>{$('said').textContent='The example data could not be loaded. Open this page through a web server.'});
 }
