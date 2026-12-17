@@ -187,7 +187,7 @@ function say(){
   $('key').innerHTML=`<span>${s.stays?dot(s.stays):dot('linear-gradient(135deg,#f5c91f 50%,#8cc63f 50%)').replace('background','background-image')}${s.stays?'':'Own colour: '}${s.stays?'S':'s'}ame ${s.group} as in run 1</span><span>${dot(s.moves)}${all?'Changes its '+s.group+', stronger means more often':'In another '+s.group}</span>`;
   if(id==='trunk')$('key').querySelector('i').style.backgroundImage='linear-gradient(135deg,#a08a70 50%,#5d5246 50%)';
   $('third').textContent=s.splats?`Drag the scan to turn it, ${touch?'or tap':'or hover over'} it to check a splat`:`${touch?'Tap':'Hover over'} a dot to see what it is`;
-  $('hint').textContent=s.splats&&!s.raw?'Loading the scan':s.splats?gl?'Drag to turn':'This browser cannot show the 3D scan':`${touch?'Tap':'Hover over'} any dot`;
+  $('hint').textContent=s.splats&&!s.raw?'Loading the scan':s.splats?'Drag to turn':`${touch?'Tap':'Hover over'} any dot`;
   $('hint').classList.toggle('off',used&&!(s.splats&&!s.raw));$('stage').classList.toggle('turns',!!s.splats);tip.style.visibility='hidden';
   $('all').textContent=all?'Show one run':`Show all ${s.runs} runs`;$('all').setAttribute('aria-pressed',all);
 }
@@ -210,9 +210,9 @@ function flat(s){
 }
 
 // 3D Gaussian splats: every splat is an ellipsoid, projected to an ellipse and blended from back to front.
-const gl=$('solid').getContext('webgl2',{antialias:false,premultipliedAlpha:true,preserveDrawingBuffer:true});
+let gl=$('solid').getContext('webgl2',{antialias:false,premultipliedAlpha:true,preserveDrawingBuffer:true});
 const FAR=3.2,WIDE=2048;let pen=null;
-if(gl){
+if(gl)try{
   const make=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o},pr=gl.createProgram();
   gl.attachShader(pr,make(gl.VERTEX_SHADER,`#version 300 es
 precision highp float;precision highp int;
@@ -239,41 +239,48 @@ void main(){float d=dot(at,at);if(d>4.)discard;float a=tint.a*exp(-d);o=vec4(tin
   const order=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,order);gl.enableVertexAttribArray(1);gl.vertexAttribIPointer(1,1,gl.UNSIGNED_INT,0,0);gl.vertexAttribDivisor(1,1);
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
   pen={u:n=>gl.getUniformLocation(pr,n)};['shape','paint','mark'].forEach((n,i)=>gl.uniform1i(pen.u(n),i));
-  $('solid').addEventListener('webglcontextlost',e=>{e.preventDefault();gone=true});
-}
+  $('solid').addEventListener('webglcontextlost',e=>{e.preventDefault();gone=true;draw()});
+}catch{gl=null}
 function texture(unit,w,h,inner,format,type,data,old){const t=old||gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,inner,w,h,0,format,type,data);for(const p of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,p,gl.NEAREST);return t}
 function ready(s){
-  const m=s.splats,h=Math.ceil(m/512),r=s.raw,f=new Float32Array(WIDE*h*4),c=new Uint8Array(512*h*4);c.set(r.colour);s.p=new Float32Array(3*m);
+  const m=s.splats,h=Math.ceil(m/512),r=s.raw,f=new Float32Array(WIDE*h*4),c=new Uint8Array(512*h*4);c.set(r.colour);s.p=new Float32Array(3*m);s.r=new Float32Array(m);
   for(let i=0;i<m;i++){const o=16*i,q=[0,1,2,3].map(j=>r.turn[4*i+j]/127),n=Math.hypot(...q)||1,[w,x,y,z]=q.map(v=>v/n),v=[0,1,2].map(j=>Math.exp(2*(r.size[3*i+j]/20-10)));
     for(let j=0;j<3;j++)f[o+j]=s.p[3*i+j]=r.xyz[3*i+j]/32000;
-    const R=[1-2*(y*y+z*z),2*(x*y-w*z),2*(x*z+w*y),2*(x*y+w*z),1-2*(x*x+z*z),2*(y*z-w*x),2*(x*z-w*y),2*(y*z+w*x),1-2*(x*x+y*y)],C=(a,b)=>R[3*a]*R[3*b]*v[0]+R[3*a+1]*R[3*b+1]*v[1]+R[3*a+2]*R[3*b+2]*v[2];
+    const R=[1-2*(y*y+z*z),2*(x*y-w*z),2*(x*z+w*y),2*(x*y+w*z),1-2*(x*x+z*z),2*(y*z-w*x),2*(x*z-w*y),2*(y*z+w*x),1-2*(x*x+y*y)],C=(a,b)=>R[3*a]*R[3*b]*v[0]+R[3*a+1]*R[3*b+1]*v[1]+R[3*a+2]*R[3*b+2]*v[2];s.r[i]=Math.sqrt([...v].sort((a,b)=>a-b)[1]);
     f[o+4]=C(0,0);f[o+5]=C(0,1);f[o+6]=C(0,2);f[o+8]=C(1,1);f[o+9]=C(1,2);f[o+10]=C(2,2)}
+  s.depth=new Uint16Array(m);s.order=new Uint32Array(m);if(!gl||gone)return;
   s.gpu={h,shape:texture(0,WIDE,h,gl.RGBA32F,gl.RGBA,gl.FLOAT,f),paint:texture(1,512,h,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,c),mark:null};
-  s.depth=new Uint16Array(m);s.order=new Uint32Array(m);
 }
 const count=new Uint32Array(65537);
 function solid(s){
-  if(!gl||gone||!s.raw)return;if(!s.gpu)ready(s);
+  if(!s.raw)return;if(!s.p)ready(s);
   const m=s.splats,u=s.gpu,w=cv.width,h=cv.height,key=id+run+all;
-  if(u.key!==key){const a=new Uint8Array(512*u.h);for(let i=0;i<s.n;i++)a[i]=255*part(i);u.mark=texture(2,512,u.h,gl.R8,gl.RED,gl.UNSIGNED_BYTE,a,u.mark);u.key=key}
-  ['shape','paint','mark'].forEach((n,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,u[n])});
   const c=Math.cos(turn),q=Math.sin(turn),C=Math.cos(s.tilt),S=Math.sin(s.tilt),V=[c,S*q,-C*q,0,C,S,q,-S*c,C*c],fo=Math.min(w*1.15,h)/2*FAR*s.zoom*.95;  // columns
   count.fill(0);for(let i=0;i<m;i++){const z=V[2]*s.p[3*i]+V[5]*s.p[3*i+1]+V[8]*s.p[3*i+2];s.depth[i]=Math.max(0,Math.min(65535,(z+1.8)*18000));count[s.depth[i]+1]++}
   for(let i=1;i<65537;i++)count[i]+=count[i-1];for(let i=0;i<m;i++)s.order[count[s.depth[i]]++]=i;
+  s.seen=[V,fo*W/w];
+  if(!gl||gone)return simple(s);
+  if(u.key!==key){const a=new Uint8Array(512*u.h);for(let i=0;i<s.n;i++)a[i]=255*part(i);u.mark=texture(2,512,u.h,gl.R8,gl.RED,gl.UNSIGNED_BYTE,a,u.mark);u.key=key}
+  ['shape','paint','mark'].forEach((n,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,u[n])});
   gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.bufferData(gl.ARRAY_BUFFER,s.order,gl.DYNAMIC_DRAW);
   gl.uniformMatrix3fv(pen.u('view'),false,V);gl.uniform2f(pen.u('screen'),w,h);gl.uniform1f(pen.u('focal'),fo);gl.uniform1f(pen.u('lift'),s.lift);gl.uniform1f(pen.u('strength'),Math.min(1,pop));
   gl.uniform3fv(pen.u('hit'),[1,3,5].map(i=>parseInt(s.moves.slice(i,i+2),16)/255));gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,m);
-  s.seen=[V,fo*W/w];
+}
+function simple(s){  // round dots, for browsers without 3D graphics
+  const [V,f]=s.seen,t=s.raw.colour,hit=[1,3,5].map(i=>parseInt(s.moves.slice(i,i+2),16));
+  for(const i of s.order){const A=t[4*i+3]/255;if(A<.1)continue;const a=s.p[3*i],b=s.p[3*i+1],c=s.p[3*i+2],k=f/(FAR-V[2]*a-V[5]*b-V[8]*c),p=i<s.n?.88*part(i):0,v=[0,1,2].map(j=>Math.round(t[4*i+j]*(1-p)+hit[j]*p));
+    g.globalAlpha=A*.9;g.fillStyle=`rgb(${v})`;g.beginPath();g.arc(W/2+(V[0]*a+V[3]*b+V[6]*c)*k,H/2-(V[1]*a+V[4]*b+V[7]*c+s.lift)*k,Math.min(30,Math.max(.8,s.r[i]*k*1.3)),0,7);g.fill()}
+  g.globalAlpha=1;
 }
 function nearest(s,x,y){  // the frontmost checked splat near the pointer
   if(!s.seen)return null;const [V,f]=s.seen;let best=null,front=-9;
   for(let i=0;i<s.n;i++){if(!s.raw.colour[4*i+3])continue;const [a,b,c]=s.p.subarray(3*i,3*i+3),z=V[2]*a+V[5]*b+V[8]*c,k=f/(FAR-z),X=W/2+(V[0]*a+V[3]*b+V[6]*c)*k,Y=H/2-(V[1]*a+V[4]*b+V[7]*c+s.lift)*k;if((X-x)**2+(Y-y)**2<40&&z>front){front=z;best=[X,Y,i]}}
   return best;
 }
-const draw=()=>{const s=SETS[id];g.clearRect(0,0,W,H);$('solid').style.visibility=s.splats&&s.raw?'visible':'hidden';if(s.n)(s.splats?solid:flat)(s)};
-function show(){say();cv.setAttribute('aria-label',`${SETS[id].name}. ${$('said').textContent}`);pop=still.matches?1:0;tick()}
+const draw=()=>{const s=SETS[id];g.clearRect(0,0,W,H);$('solid').style.visibility=s.splats&&s.raw&&gl&&!gone?'visible':'hidden';if(s.n)(s.splats?solid:flat)(s)};
+function show(){say();cv.setAttribute('aria-label',`${SETS[id].name}. ${$('said').textContent}`);pop=still.matches||SETS[id].splats&&(!gl||gone)?1:0;tick()}
 let busy=0,onscreen=true;
-const moves=()=>SETS[id].raw&&!grab&&!over&&!still.matches&&!document.hidden&&onscreen;
+const moves=()=>SETS[id].raw&&gl&&!gone&&!grab&&!over&&!still.matches&&!document.hidden&&onscreen;
 function tick(){cancelAnimationFrame(busy);busy=requestAnimationFrame(()=>{pop=Math.min(1,pop+.07);if(moves())turn+=.004;draw();if(pop<1||moves())tick()})}
 new IntersectionObserver(e=>{onscreen=e[0].isIntersecting;if(onscreen&&SETS[id].n)tick()}).observe(cv);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SETS[id].n)tick()});
