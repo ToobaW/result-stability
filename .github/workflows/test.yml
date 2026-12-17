@@ -35,3 +35,14 @@ jobs:
       - run: pip install -e . igraph
       - run: python examples/network/get_data.py
       - run: result-stability run examples/network/check.toml
+  cluster:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -e . igraph
+      - run: python examples/network/get_data.py
+      - run: bash tests/cluster/start_slurm.sh
+      - run: bash tests/cluster/test_cluster.sh

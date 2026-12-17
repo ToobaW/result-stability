@@ -93,8 +93,8 @@ class Check:
             if change == "again":
                 runs += [Run(change, i, self.seed) for i in range(1, 6)]
             elif change == "threads":
-                counts = sorted({1, 2, 4, max(1, os.cpu_count() or 1)})
-                runs += [Run(change, n, self.seed, threads=n) for n in counts]
+                # always the same numbers: the machines of a cluster must agree on the plan
+                runs += [Run(change, n, self.seed, threads=n) for n in (1, 2, 4)]
             elif change == "environment":
                 runs += [Run(change, i, self.seed, env={"TZ": zone, "LC_ALL": language, "PYTHONHASHSEED": str(i)})
                          for i, (zone, language) in enumerate(PLACES, 1)]

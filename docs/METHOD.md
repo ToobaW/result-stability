@@ -14,7 +14,7 @@ Metamorphic testing avoids the need for a right answer. It changes the input in 
 | Again | Nothing changes | 5 |
 | Row order, column order | Rows or columns of the input are put in a random order | up to 20 |
 | Names | Every name in the chosen columns gets a new random name, undone in the result | up to 20 |
-| Threads | 1, 2, 4 and all processor threads | up to 4 |
+| Threads | 1, 2 and 4 processor threads | 3 |
 | Environment | Another time zone, language setting and hash seed | 4 |
 | **Should matter little** | | |
 | Seed | Another random seed | `runs` |

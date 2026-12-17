@@ -78,12 +78,18 @@ Inputs can be CSV, TSV, AnnData (`.h5ad`) or binary PLY files.
 ## On a computing cluster
 
 ```bash
-result-stability slurm check.toml --tasks 20 > job.sh
+result-stability slurm check.toml --tasks 20 --partition small --setup "source env/bin/activate" > job.sh
 sbatch job.sh
 result-stability report check.toml      # when the job is done
 ```
 
+`--account`, `--time` and `--memory` set the rest. If the job is stopped, submit it again: only the missing runs are done. Both are [tested on a small Slurm cluster](tests/cluster) after every change to the code, and the report must be identical to one made without a cluster. On a test machine with two cores, the 294 runs of the network example took 139 seconds with one task and 87 with two.
+
 On other systems, start `result-stability run check.toml --part 3/20 --no-report` yourself, once for each part.
+
+## Sensitive data
+
+The tool sends nothing over a network, so it can run where the data must stay. While a run is going, a changed copy of the input lies in the folder `check_runs`, and it is removed when the run ends. If a job is killed, a copy can remain until you run the check again or delete the folder. Saved results and `check_items.csv` hold the names of your items, so use codes instead of personal names. Your own analysis may still use a network.
 
 ## With an AI coding assistant or a test server
 

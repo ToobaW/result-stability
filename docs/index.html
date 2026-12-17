@@ -120,7 +120,7 @@ kind  = "groups"
 item  = "cell"
 group = "group"</pre><pre>result-stability run check.toml</pre></div>
 <div><h3>You get a report</h3><p>It says in plain words what holds and what does not, lists the uncertain items, and gives a paragraph for the methods section of a paper.<!--repo--> <a href="example-report.html">See the report for the blood cells.</a><!--/repo--></p>
-<h3>It fits a computing cluster</h3><p>Every run is independent and saved. One command prints the job script that spreads them over the cluster, and an interrupted check continues where it stopped.</p>
+<h3>It fits a computing cluster</h3><p>Every run is independent and saved. One command prints the job script that spreads them over a Slurm cluster, and an interrupted check continues where it stopped. Both are tested automatically.</p>
 <h3>It gives AI assistants something to check against</h3><p>When AI agents wrote biomedical analysis code in a 2026 test, 476 of the 1,849 runs that finished without an error still gave a wrong result. This tool returns a pass or fail and a machine-readable report that an assistant can use before it says "done".</p></div>
 </div></div></section>
 

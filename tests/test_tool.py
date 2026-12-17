@@ -358,6 +358,22 @@ def test_the_cluster_script_covers_every_part(study, capsys):
     cli.main(["slurm", str(study(MEAN, VALUE).path), "--tasks", "8"])
     text = capsys.readouterr().out
     assert "--array=1-8" in text and '"$SLURM_ARRAY_TASK_ID/8"' in text
+    assert "--account" not in text and "--partition" not in text
+
+
+def test_the_cluster_script_takes_the_settings_of_the_cluster(study, capsys):
+    cli.main(["slurm", str(study(MEAN, VALUE).path), "--account", "project_1", "--partition", "small", "--memory", "16G", "--setup", "module load python"])
+    text = capsys.readouterr().out
+    assert all(line in text.splitlines() for line in ("#SBATCH --account=project_1", "#SBATCH --partition=small", "#SBATCH --mem=16G", "module load python"))
+    assert text.index("#SBATCH --partition") < text.index("module load") < text.index("result-stability run")
+
+
+def test_machines_with_more_or_fewer_processors_make_the_same_plan(study, monkeypatch):
+    check, plans = study(MEAN, VALUE), []
+    for count in (1, 2, 128):
+        monkeypatch.setattr("os.cpu_count", lambda: count)
+        plans.append([run.key for run in check.plan()])
+    assert plans[0] == plans[1] == plans[2]
 
 
 def test_the_starting_file_is_valid(tmp_path):

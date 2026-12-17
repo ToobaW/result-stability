@@ -30,11 +30,17 @@ outcome = "recovered"        # shuffled, to check that nothing is found in nothi
 JOB = '''#!/bin/bash
 #SBATCH --job-name=stability
 #SBATCH --array=1-{tasks}
-#SBATCH --time=04:00:00
+#SBATCH --time={time}
 #SBATCH --cpus-per-task=1
-
+#SBATCH --mem={memory}
+{more}
 result-stability run "{check}" --part "$SLURM_ARRAY_TASK_ID/{tasks}" --jobs 1 --no-report
 '''
+
+
+def _cores():
+    """Processor cores that this program may use. On a cluster that is fewer than the machine has."""
+    return len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count() or 2
 
 
 def _part(text):
@@ -78,7 +84,7 @@ def main(argv=None):
     new.add_argument("check", nargs="?", default="check.toml")
     go = commands.add_parser("run", help="do the runs and write the report")
     go.add_argument("check")
-    go.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) - 1), help="runs at the same time")
+    go.add_argument("--jobs", type=int, default=max(1, _cores() - 1), help="runs at the same time")
     go.add_argument("--part", type=_part, help="do one share of the runs, such as 3/20")
     go.add_argument("--retry", action="store_true", help="do failed runs again")
     go.add_argument("--no-report", action="store_true", help="only save the results")
@@ -86,7 +92,12 @@ def main(argv=None):
     write.add_argument("check")
     job = commands.add_parser("slurm", help="print a job script for a computing cluster")
     job.add_argument("check")
-    job.add_argument("--tasks", type=int, default=20)
+    job.add_argument("--tasks", type=int, default=20, help="number of shares, each with one processor core")
+    job.add_argument("--time", default="04:00:00", help="longest time for one share")
+    job.add_argument("--memory", default="4G", help="memory for one share")
+    job.add_argument("--account", help="the project that pays for the computing, if your cluster asks for one")
+    job.add_argument("--partition", help="the queue to use")
+    job.add_argument("--setup", help="a command to run first, such as 'source env/bin/activate'")
     args = parser.parse_args(argv)
 
     try:
@@ -97,7 +108,9 @@ def main(argv=None):
             return 0
         check = plan.load(args.check)
         if args.command == "slurm":
-            print(JOB.format(tasks=args.tasks, check=check.path), end="")
+            more = "".join(f"#SBATCH --{name}={value}\n" for name, value in (("account", args.account), ("partition", args.partition)) if value)
+            more += f"\n{args.setup}" if args.setup else ""
+            print(JOB.format(tasks=args.tasks, time=args.time, memory=args.memory, more=more, check=check.path), end="")
             return 0
         if args.command == "run":
             records = runner.run(check, args.part, args.jobs, args.retry, _progress)
