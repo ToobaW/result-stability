@@ -31,7 +31,7 @@ p{margin:0;max-width:62ch;text-wrap:pretty}a{color:inherit;text-decoration:under
 .pick button{font:15px/1.35 var(--text);color:inherit;text-align:left;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;transition:border-color .15s,background .15s}
 .pick img{display:block;width:100%;height:96px;object-fit:cover;background:var(--ivory)}.pick button>span{display:grid;gap:1px;padding:10px 12px 12px;align-content:center}
 .pick strong{font-size:16px;font-weight:650}.pick em{font-style:normal;font-size:14px;text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:4px;margin-top:3px}
-.pick u{text-decoration:none}@media(max-width:600px){.pick u{display:none}.pick img{height:72px;object-fit:contain;background:#fff}.pick button>span{padding:7px 11px 9px}.pick em{margin-top:0}.lead{font-size:17px;margin-top:12px}.frame{margin-top:20px}.step{padding-top:18px}.stage{margin-top:16px}.act button{padding:0 18px}}
+.pick u{text-decoration:none}@media(max-width:600px){.pick u{display:none}.pick img{height:72px;object-fit:contain;background:#fff}.pick button>span{padding:7px 11px 9px}.pick em{margin-top:0}.lead{font-size:17px;margin-top:12px}.frame{margin-top:20px}.step{padding-top:18px}.stage{margin-top:16px}}
 .pick button:hover{border-color:var(--navy)}.pick button:hover em{text-decoration-color:currentColor}
 .pick button[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);background:var(--ivory)}.pick button[aria-pressed=true] img{padding:2px;background:var(--navy)}.pick button[aria-pressed=true] em{text-decoration:none;color:var(--soft)}
 .stage{margin-top:22px;border-block:1px solid var(--line)}
@@ -42,6 +42,10 @@ p{margin:0;max-width:62ch;text-wrap:pretty}a{color:inherit;text-decoration:under
 .key{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:14px;line-height:1.4;padding:11px clamp(16px,2vw,24px);background:var(--ivory)}.key span{display:flex;gap:8px;align-items:center}.key i{width:11px;height:11px;border-radius:50%}
 .act{display:flex;flex-wrap:wrap;gap:10px}.act button{font:600 16px/1.2 var(--text);cursor:pointer;border-radius:99px;min-height:48px;padding:0 24px;border:1px solid var(--navy);transition:background .15s}
 .again{background:var(--navy);color:#fff}.again:hover{background:#34517a}.mode{background:#fff;color:var(--navy)}.mode:hover{background:var(--ivory)}.mode[aria-pressed=true]{background:var(--ivory);box-shadow:inset 0 0 0 1px var(--navy)}
+.info{width:48px;padding:0!important;display:grid;place-items:center;background:#fff;color:var(--navy);font:italic 400 23px/1 var(--show)!important}.info:hover,.info[aria-expanded=true]{background:var(--ivory)}
+.about{position:absolute;inset:auto;margin:0;width:min(430px,calc(100vw - 24px));padding:22px 24px 24px;border:1px solid var(--navy);background:#fff;color:var(--navy);box-shadow:0 14px 40px #233a5633;font-size:15px;line-height:1.5}
+.about .head{font:400 25px/1.2 var(--show);padding-right:34px}.about dl{margin:12px 0 0;display:grid;gap:10px}.about dt{font-weight:650}.about dd{margin:0}.about .shut{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;background:none;color:inherit;font:24px/1 var(--text);cursor:pointer}
+@media(max-width:600px){.act{gap:8px}.act button{padding:0 15px}}
 .said{margin-top:12px;min-height:3.2em}.said b{font-weight:700}.note{font-size:15px;line-height:1.5;color:var(--soft)}
 @media(min-width:1000px){.frame{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto 1fr}.stage{grid-column:2;grid-row:1/4;margin:0;border:0;border-left:1px solid var(--line);display:grid;grid-template-rows:1fr auto}.view{height:auto;min-height:560px}.step{padding-top:26px}
 .pick button{grid-template-columns:74px minmax(0,1fr)}.pick img{height:100%;min-height:88px}}
@@ -53,7 +57,7 @@ p{margin:0;max-width:62ch;text-wrap:pretty}a{color:inherit;text-decoration:under
 <div class="step"><p class="do"><b>1</b><span id="first">Click an example to see it</span></p><div class="pick" id="pick"></div></div>
 <div class="stage" id="stage"><div class="view"><canvas id="solid" aria-hidden="true"></canvas><canvas id="view" role="img" aria-label="The selected example"></canvas><div class="hint" id="hint"></div><div class="tip" id="tip"></div></div>
 <div class="key" id="key"></div></div>
-<div class="step"><p class="do"><b>2</b>Run the same program with a new seed</p><div class="act"><button class="again" id="again">Run again</button><button class="mode" id="all" aria-pressed="false">Show all runs</button></div><p class="said" id="said" aria-live="polite"></p></div>
+<div class="step"><p class="do"><b>2</b>Run the same program with a new seed</p><div class="act"><button class="again" id="again">Run again</button><button class="mode" id="all" aria-pressed="false">Show all runs</button><button class="info" id="info" aria-label="How these runs were made" aria-expanded="false" aria-controls="about">i</button></div><div class="about" id="about" popover="manual" role="dialog" aria-labelledby="abouthead"></div><p class="said" id="said" aria-live="polite"></p></div>
 <div class="step"><p class="do"><b>3</b><span id="third"></span></p><p class="note">These are real saved runs. The number is different each time because the result itself is unstable.</p></div>
 </div></div></section>
 
@@ -139,10 +143,10 @@ group = "group"</pre><pre>result-stability run check.toml</pre></div>
 const $=id=>document.getElementById(id),cv=$('view'),g=cv.getContext('2d'),tip=$('tip'),still=matchMedia('(prefers-reduced-motion:reduce)'),touch=matchMedia('(hover:none)').matches;
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer,num=n=>n.toLocaleString('en-GB'),pct=x=>(x<1?Math.min(99,Math.round(100*x)):100)+'%';
 const SETS={
-  bottle:{name:'3D bottle',img:'bottle',what:'splats',one:'splat',group:'part',stays:null,moves:'#d9137a',tilt:.2,zoom:1.75,lift:-.06},
-  cells:{name:'Blood cells',img:'cells',what:'cells',one:'cell',group:'group',stays:'#6fa886',moves:'#e0651a'},
-  network:{name:'Organisations',img:'network',what:'organisations',one:'organisation',group:'group',stays:'#6d93bb',moves:'#c9304a',line:'#6d93bb'},
-  trunk:{name:'3D tree trunk',img:'trunk',what:'splats',one:'splat',group:'part',stays:null,moves:'#d9137a',tilt:.2,zoom:1.05,lift:0}};
+  bottle:{name:'3D bottle',img:'bottle',what:'splats',one:'splat',group:'part',stays:null,moves:'#d9137a',how:'It joins each splat to its 12 nearest neighbours in place and colour. Then the Leiden method cuts this network into parts.',tools:'igraph 1.0 and SciPy 1.18',code:'splats',tilt:.2,zoom:1.75,lift:-.06},
+  cells:{name:'Blood cells',img:'cells',what:'cells',one:'cell',group:'group',how:'It joins each cell to the 10 cells with the most similar gene activity. Then the Leiden method cuts this network into groups.',tools:'Scanpy 1.13 and igraph 1.0',code:'cells',stays:'#6fa886',moves:'#e0651a'},
+  network:{name:'Organisations',img:'network',what:'organisations',one:'organisation',group:'group',how:'It reads which organisations link to each other. Then the Leiden method cuts this network into groups with many links inside.',tools:'igraph 1.0',code:'network',stays:'#6d93bb',moves:'#c9304a',line:'#6d93bb'},
+  trunk:{name:'3D tree trunk',img:'trunk',what:'splats',one:'splat',group:'part',stays:null,moves:'#d9137a',how:'It joins each splat to its 12 nearest neighbours in place and colour. Then the Leiden method cuts this network into parts.',tools:'igraph 1.0 and SciPy 1.18',code:'splats',tilt:.2,zoom:1.05,lift:0}};
 let id='bottle',run=1,all=false,turn=.5,grab=null,over=false,used=false,pop=1,W=0,H=0,dots=[],gone=false;
 
 async function load(){
@@ -197,7 +201,13 @@ function say(){
   $('third').textContent=s.splats?`Drag the scan to turn it, ${touch?'or tap':'or hover over'} it to check a splat`:`${touch?'Tap':'Hover over'} a dot to see what it is`;
   $('hint').textContent=s.splats&&!s.raw?'Loading the scan':s.splats?'Drag to turn':`${touch?'Tap':'Hover over'} any dot`;
   $('hint').classList.toggle('off',used&&!(s.splats&&!s.raw));$('stage').classList.toggle('turns',!!s.splats);tip.style.visibility='hidden';
-  $('all').textContent=all?'Show one run':`Show all ${s.runs} runs`;$('all').setAttribute('aria-pressed',all);
+  $('about').innerHTML=`<button class="shut" aria-label="Close">×</button><p class="head" id="abouthead">How these runs were made</p><dl>
+<div><dt>What the buttons do</dt><dd>They show saved results. Nothing is calculated while you click. “Run again” steps through the first ${s.moved.length+1} runs. “${innerWidth<600?'All':'Show all'} ${s.runs} runs” combines them all.</dd></div>
+<div><dt>What one run is</dt><dd>The same Python program reads the same data. Only the random seed is new: the number that sets its random choices. ${s.how}</dd></div>
+<div><dt>Where it ran</dt><dd>On a cloud computer with Linux, 2 Intel Xeon processor cores, 8 GB of memory and no graphics card, on 17 December 2026. One run took about ${s.seconds<1.5?s.seconds.toFixed(1):Math.round(s.seconds)} seconds.</dd></div>
+<div><dt>Software</dt><dd>Python 3.13, ${s.tools}. Result Stability started the runs and compared them.</dd></div>
+<div><dt>Try it yourself</dt><dd><a href="https://github.com/ToobaW/result-stability/tree/main/examples/${s.code}">See the code for this example</a></dd></div></dl>`;
+  $('all').textContent=all?'Show one run':`${innerWidth<600?'All':'Show all'} ${s.runs} runs`;$('all').setAttribute('aria-pressed',all);
 }
 
 function size(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;for(const c of [cv,$('solid')]){c.width=Math.round(W*d);c.height=Math.round(H*d)}g.setTransform(d,0,0,d,0,0)}
@@ -287,6 +297,21 @@ function nearest(s,x,y){  // the frontmost checked splat near the pointer
 }
 const draw=()=>{const s=SETS[id];g.clearRect(0,0,W,H);$('solid').style.visibility=s.splats&&s.raw&&gl&&!gone?'visible':'hidden';if(s.n)(s.splats?solid:flat)(s)};
 function show(){say();cv.setAttribute('aria-label',`${SETS[id].name}. ${$('said').textContent}`);pop=still.matches||SETS[id].splats&&(!gl||gone)?1:0;tick()}
+// The note opens on hover, on tap and from the keyboard, and stays open while the pointer is on it.
+const note=$('about'),info=$('info');let pinned=false,wait=0;
+function open(yes){
+  clearTimeout(wait);if(yes===note.matches(':popover-open'))return;
+  note.togglePopover(yes);info.setAttribute('aria-expanded',yes);if(!yes){pinned=false;return}
+  const r=info.getBoundingClientRect(),w=note.offsetWidth,h=note.offsetHeight,below=r.bottom+10,above=r.top-10-h;
+  note.style.left=Math.max(12,Math.min(document.documentElement.clientWidth-w-12,r.left-24))+'px';
+  note.style.top=scrollY+(below+h<=innerHeight?below:above>=8?above:Math.max(8,Math.min(below,innerHeight-h-8)))+'px';
+}
+const later=yes=>{clearTimeout(wait);wait=setTimeout(()=>{if(yes||!pinned)open(yes)},yes?120:300)};
+for(const o of [info,note]){o.onpointerenter=e=>{if(e.pointerType==='mouse')later(true)};o.onpointerleave=e=>{if(e.pointerType==='mouse')later(false)}}
+info.onclick=()=>{const was=pinned;open(!was);pinned=!was};
+note.onclick=e=>{if(e.target.closest('.shut')){open(false);info.focus()}};
+document.addEventListener('pointerdown',e=>{if(!note.contains(e.target)&&!info.contains(e.target))open(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&note.matches(':popover-open')){open(false);info.focus()}});
 let busy=0,onscreen=true;
 const moves=()=>SETS[id].raw&&gl&&!gone&&!grab&&!over&&!still.matches&&!document.hidden&&onscreen;
 function tick(){cancelAnimationFrame(busy);busy=requestAnimationFrame(()=>{pop=Math.min(1,pop+.07);if(moves())turn+=.004;draw();if(pop<1||moves())tick()})}

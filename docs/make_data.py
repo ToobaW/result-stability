@@ -44,7 +44,8 @@ def load(check_file):
         moved.append(len(away))
     by = {f.change: f for f in judgement.findings}
     sizes = [len(set(map(str, f.values()))) for f in seeds]
-    data = {"n": len(items), "runs": len(seeds), "moved": moved, "groups": [min(sizes), max(sizes)],
+    seconds = float(np.median([r["seconds"] for r in records if r["change"] == "seed"]))
+    data = {"n": len(items), "runs": len(seeds), "seconds": round(seconds, 1), "moved": moved, "groups": [min(sizes), max(sizes)],
             "held": {c: round(by[c].held, 4) for c in by if by[c].held is not None},
             "mask": pack(mask, "<u2"), "stay": pack(np.round([100 * judgement.items[i] for i in items]), "u1")}
     return data, items, judgement, seeds
@@ -149,4 +150,4 @@ if __name__ == "__main__":
     for name in sys.argv[1:] or made:
         data = made[name]()
         (here / "data" / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
-        print(name, data if name == "study" else {k: v for k, v in data.items() if k in {"n", "runs", "moved", "groups", "held", "by_kind", "portugal_with_italy"}})
+        print(name, data if name == "study" else {k: v for k, v in data.items() if k in {"n", "runs", "seconds", "moved", "groups", "held", "by_kind", "portugal_with_italy"}})
