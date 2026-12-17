@@ -45,7 +45,10 @@ def own(file):
     pick = lambda *names: np.column_stack([splats[name] for name in names]).astype(float)
     colour = pick("f_dc_0", "f_dc_1", "f_dc_2") * BASE + 0.5 if "f_dc_0" in kinds.names else pick("red", "green", "blue") / 255
     alpha = 1 / (1 + np.exp(-splats["opacity"].astype(float))) if "opacity" in kinds.names else np.ones(count)
-    return pick("x", "y", "z"), colour, alpha
+    place = pick("x", "y", "z")
+    # Phone apps wrap a scan in a huge ball of sky. It is far from everything else, so leave it out.
+    far = np.linalg.norm(place - np.median(place[alpha > 0.5], axis=0), axis=1)
+    return place, colour, alpha * (far < 10 * np.median(far[alpha > 0.5]))
 
 
 place, colour, alpha = own(sys.argv[1]) if len(sys.argv) > 1 else download()
