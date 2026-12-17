@@ -5,50 +5,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Result Stability</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#070f26);--ink:light-dark(#10182c,#eef1fa);--soft:light-dark(#4c5874,#a9b4d0);--line:light-dark(#d9deea,#26345c);--deep:#0b1f4b;--pale:#b4c2e6;--hit:#ff5a9f;--mark:light-dark(#c8104f,#ff5a9f);--panel:light-dark(#f1f4fb,#0e1a3a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fff;--ink:#3a3a3a;--soft:#5c5c5c;--line:#e2e2e2;--panel:#fafafa;--mark:#b84300;--bar:#8a8a8a;
+--text:"Times New Roman",Tinos,Times,serif;--sub:"Helvetica Neue",Helvetica,Arimo,Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.5 var(--text);overflow-x:clip}
 .band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}.in{max-width:1180px;margin-inline:auto}
-h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
-h1{font-size:clamp(32px,5.2vw,52px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:20px;line-height:1.25}
-p{margin:0;max-width:68ch;text-wrap:pretty}a{color:inherit;text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--hit);outline-offset:3px}
+h1,h2,h3{font-weight:700;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-family:var(--text);font-size:clamp(36px,5.4vw,56px)}h2,h3{font-family:var(--sub)}h2{font-size:clamp(23px,2.7vw,31px);line-height:1.2}h3{font-size:18px;line-height:1.3}
+p{margin:0;max-width:68ch;text-wrap:pretty}a{color:var(--mark);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
 <style>
-.hero{background:var(--deep);color:#fff;padding-block:clamp(24px,3.4vw,48px)}
-.hero .in{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
-.hero .lead{color:#d5def5}
-.view{position:relative;margin-inline:calc(-1*max(5vw,16px));height:clamp(290px,46vh,560px)}
-.view canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
-.tip{position:absolute;pointer-events:none;background:#fff;color:#10182c;font-size:14px;line-height:1.35;padding:7px 10px;border-radius:6px;max-width:260px;visibility:hidden}
-.act{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
-.act button,.pick button{font:inherit;cursor:pointer;color:inherit}
-.again{background:var(--hit);color:#1a0410!important;font-weight:600!important;border:0;border-radius:8px;min-height:48px;padding:0 22px}
-.mode{background:none;border:1px solid #7d90c4;border-radius:8px;min-height:48px;padding:0 16px}.mode[aria-pressed=true]{background:#fff;color:#10182c!important}
-.said{flex:1 1 260px;font-size:18px;min-height:3.1em;display:flex;align-items:center}.said b{color:var(--hit);font-weight:600}
-.pick{display:grid;gap:6px}.pick button{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) 52px;gap:14px;align-items:center;text-align:left;background:none;border:1px solid transparent;border-radius:8px;padding:8px 12px;min-height:46px;margin-inline:-12px}
-.pick button[aria-pressed=true]{border-color:#7d90c4;background:#16306b}.pick i{display:block;height:12px;background:#26407f;border-radius:0 4px 4px 0}.pick i span{display:block;height:100%;background:var(--pale);border-radius:0 4px 4px 0}
-.pick b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}.note{font-size:14px;color:#c2cdec}
-@media(min-width:1000px){.hero .in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:40px;align-content:center}.view{grid-column:2;grid-row:1/6;margin:0;margin-right:calc(-1*max(5vw,16px));height:min(74vh,640px)}}
+.hero{padding-block:clamp(24px,3.4vw,48px)}.hero .in{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.do{font:700 16px/1.3 var(--sub);display:flex;gap:10px;align-items:center;margin-bottom:10px}.do b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--mark);color:#fff;display:grid;place-items:center;font-size:14px}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pick button{font:15px/1.3 var(--sub);color:var(--ink);text-align:left;cursor:pointer;background:#fff;border:1px solid #bdbdbd;border-radius:8px;padding:11px 13px;display:grid;gap:3px;align-content:start;transition:border-color .15s,box-shadow .15s}
+.pick button strong{font-size:16px}.pick em{font-style:normal;color:var(--mark);font-weight:600;font-size:14px;margin-top:3px}
+.pick button:hover{border-color:var(--mark);box-shadow:0 2px 10px #0000001a}.pick button:hover em{text-decoration:underline}
+.pick button[aria-pressed=true]{border-color:var(--mark);box-shadow:inset 0 0 0 1px var(--mark);background:var(--panel)}.pick button[aria-pressed=true] em{color:var(--soft);text-decoration:none}
+.stage{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.view{position:relative;height:clamp(320px,50vh,560px);background:#fff}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}.view #solid{pointer-events:none}.turns #view{cursor:grab}.turns #view:active{cursor:grabbing}
+.hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);white-space:nowrap;font:600 14px/1.3 var(--sub);color:#fff;background:#3a3a3ae8;padding:7px 14px;border-radius:99px;pointer-events:none;transition:opacity .3s}.hint.off{opacity:0}
+.tip{position:absolute;pointer-events:none;background:#3a3a3a;color:#fff;font:14px/1.35 var(--sub);padding:7px 10px;border-radius:6px;max-width:260px;visibility:hidden}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font:14px/1.4 var(--sub);padding:9px 14px;border-top:1px solid var(--line);background:var(--panel)}.key span{display:flex;gap:7px;align-items:center}.key i{width:11px;height:11px;border-radius:50%}
+.act{display:flex;flex-wrap:wrap;gap:10px}.act button{font:600 16px/1.2 var(--sub);cursor:pointer;border-radius:8px;min-height:48px;padding:0 20px}
+.again{background:var(--mark);color:#fff;border:1px solid var(--mark)}.again:hover{background:#983700}.mode{background:#fff;color:var(--ink);border:1px solid #bdbdbd}.mode:hover{border-color:var(--mark)}.mode[aria-pressed=true]{background:var(--ink);color:#fff}
+.said{margin-top:12px;min-height:3em}.said b{color:var(--mark)}.note{font-size:16px;color:var(--soft)}
+@media(min-width:1000px){.hero .in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:44px;align-content:center;grid-template-rows:repeat(4,auto) 1fr}.stage{grid-column:2;grid-row:1/6;align-self:start}.view{height:min(72vh,620px)}}
 </style>
 <section class="hero band"><div class="in">
-<h1>Run it again and the answer changes</h1>
-<p class="lead">Same data, same code. Only the random seed is different. Everything pink lands in another group than it did the first time, and the software gives no warning.</p>
-<div class="view"><canvas id="view" role="img" aria-label="The selected example. Pink items are in another group than in the first run."></canvas><div class="tip" id="tip"></div></div>
-<div class="act"><button class="again" id="again">Run again</button><button class="mode" id="all" aria-pressed="false">Show all runs</button><p class="said" id="said" aria-live="polite"></p></div>
-<div><div class="pick" id="pick"></div><p class="note" id="note" style="margin-top:10px">Bars show how many stay in their group in at least 9 of 10 runs.</p></div>
+<div><h1>Run it again and the answer changes</h1>
+<p style="margin-top:14px">Computer programs that sort data into groups often start from a random number, the seed. Change only the seed, and part of the data lands in another group. The program gives no warning. Try it here.</p></div>
+<div><p class="do"><b>1</b><span id="first">Click an example to see it</span></p><div class="pick" id="pick"></div></div>
+<div class="stage" id="stage"><div class="view"><canvas id="solid" aria-hidden="true"></canvas><canvas id="view" role="img" aria-label="The selected example"></canvas><div class="hint" id="hint"></div><div class="tip" id="tip"></div></div>
+<div class="key" id="key"></div></div>
+<div><p class="do"><b>2</b>Run the same program with a new seed</p><div class="act"><button class="again" id="again">Run again</button><button class="mode" id="all" aria-pressed="false">Show all runs</button></div><p class="said" id="said" aria-live="polite"></p></div>
+<div><p class="do"><b>3</b><span id="third"></span></p><p class="note">These are real saved runs. The number is different each time because the result itself is unstable.</p></div>
 </div></section>
 
 <style>
 .three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:32px 44px;margin-top:32px}
-.three p{margin-top:8px;color:var(--soft)}.big{font:700 clamp(40px,5vw,60px)/1 "Red Hat Display",system-ui,sans-serif;color:var(--mark);display:block;margin-bottom:12px;font-variant-numeric:tabular-nums}
+.three p{margin-top:8px;color:var(--soft)}.big{font:700 clamp(42px,5vw,60px)/1 var(--text);color:var(--mark);display:block;margin-bottom:12px;font-variant-numeric:tabular-nums}
 </style>
 <section class="band"><div class="in">
 <h2>What that does to a finding</h2>
@@ -58,7 +62,7 @@ p{margin:0;max-width:68ch;text-wrap:pretty}a{color:inherit;text-underline-offset
 <style>
 .how{background:var(--panel)}.steps{display:grid;gap:0;margin-top:28px}
 .steps>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,4fr);gap:8px 36px;padding:22px 0;border-top:1px solid var(--line)}
-.steps p{color:var(--soft)}.steps ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px;align-content:start}.steps li{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:3px 10px;font-size:15px}
+.steps p{color:var(--soft)}.steps ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px;align-content:start}.steps li{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:3px 10px;font:15px/1.5 var(--sub)}
 @media(max-width:800px){.steps>div{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band how"><div class="in">
@@ -73,9 +77,9 @@ p{margin:0;max-width:68ch;text-wrap:pretty}a{color:inherit;text-underline-offset
 
 <style>
 .bars{display:grid;gap:14px 24px;margin-top:26px}.bars div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) 58px;gap:16px;align-items:center;line-height:1.35}
-.bars i{display:block;height:20px;background:var(--panel);border-radius:0 4px 4px 0}.bars i span{display:block;height:100%;background:light-dark(#0b1f4b,#b4c2e6);border-radius:0 4px 4px 0}
+.bars i{display:block;height:20px;background:#f0f0f0;border-radius:0 4px 4px 0}.bars i span{display:block;height:100%;background:var(--bar);border-radius:0 4px 4px 0}
 .bars b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}.bars .last i span{background:var(--mark)}.bars .last b{color:var(--mark)}
-.small{grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:9px 48px}.small i{height:10px}.small div{font-size:16px}
+.small{grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:9px 48px}.small i{height:10px}.small div{font-size:17px}
 @media(max-width:600px){.bars div{grid-template-columns:minmax(0,1fr) 58px;gap:4px 12px}.bars i{grid-row:2}.bars b{grid-row:2}.bars span:first-child{grid-column:1/-1}.bars i span{grid-column:auto}}
 </style>
 <section class="band"><div class="in">
@@ -88,13 +92,13 @@ p{margin:0;max-width:68ch;text-wrap:pretty}a{color:inherit;text-underline-offset
 </div></section>
 
 <style>
-.use{background:var(--deep);color:#fff}.use p{color:#d5def5}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px 44px;margin-top:26px}
-pre{margin:0;background:#071536;border-radius:8px;padding:18px 20px;font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}.use h3{margin-bottom:8px}.use .cols div>p+h3{margin-top:26px}
+.use{background:var(--panel)}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px 44px;margin-top:26px}
+pre{margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 20px;font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}.use h3{margin-bottom:8px}.use .cols div>p+h3{margin-top:26px}
 </style>
 <section class="band use"><div class="in">
 <h2>One small file and one command</h2>
 <div class="cols">
-<div style="display:grid;gap:14px"><pre tabindex="0" aria-label="Example check file">title   = "Grouping blood cells"
+<div style="display:grid;gap:14px;align-content:start"><pre tabindex="0" aria-label="Example check file">title   = "Grouping blood cells"
 command = "python group_cells.py {input} {output} --seed {seed}"
 input   = "cells.h5ad"
 runs    = 50
@@ -109,13 +113,13 @@ group = "group"</pre><pre>result-stability run check.toml</pre></div>
 </div></div></section>
 
 <style>
-.end ul{margin:14px 0 0;padding-left:20px}.end li{margin-bottom:8px;max-width:78ch}.end h3{margin-top:34px}.src{font-size:15px;color:var(--soft)}
+.end ul{margin:14px 0 0;padding-left:20px}.end li{margin-bottom:8px;max-width:78ch}.end h3{margin-top:34px}.src{font-size:17px;color:var(--soft)}
 </style>
 <section class="band end"><div class="in">
 <h2>What it cannot tell you</h2>
 <ul><li>A result can be stable and still be wrong. The tool does not see a wrong column, a biased sample or a wrong unit that is used throughout.</li><li>An unstable group can still be real. It means that these data and this method do not settle where its border is.</li><li>The mistakes were put in on purpose and chosen by the author. They show what kinds of mistake the tool sees, not how many it would find in your code.</li></ul>
 <h3>Data and sources</h3>
-<ul class="src"><li>Cells: 2,638 blood cells from 10x Genomics, with the steps of the Scanpy tutorial. Network: EuroSiS, links between the websites of 1,285 European organisations in science and society, from the Gephi project. Scan: 20,000 splats from the "racoonfamily" sample in Niantic's spz project. All three are grouped with the Leiden method at its usual settings. Mistake test: tables from the Rdatasets collection.</li>
+<ul class="src"><li>Cells: 2,638 blood cells from 10x Genomics, with the steps of the Scanpy tutorial. Network: EuroSiS, links between the websites of 1,285 European organisations in science and society, from the Gephi project. Bottle: a 3D scan by the author, 20,000 of its splats. Tree trunk: 20,000 splats from the "racoonfamily" sample in Niantic's spz project, drawn larger here than in the original. All four are grouped with the Leiden method at its usual settings. Mistake test: tables from the Rdatasets collection.</li>
 <li>Seeds and cell groups across 28 data sets: <a href="https://doi.org/10.64898/2026.06.16.732539">SABER preprint, 2026</a>. Communities in business networks: <a href="https://doi.org/10.1007/s42001-021-00145-5">van Kuppevelt et al., 2021</a>. Seeds in 3D Gaussian splatting: <a href="https://arxiv.org/abs/2609.38525">study of 3D quality in VR, 2026</a>.</li>
 <li>AI agents and silent errors: <a href="https://arxiv.org/abs/2612.02482">RBioBench, 2026</a>. Leakage in 294 papers: <a href="https://doi.org/10.1016/j.patter.2023.100804">Kapoor and Narayanan, 2023</a>. Testing without a known answer: <a href="https://par.nsf.gov/biblio/10136661">Kanewala and Chen, 2019</a>.</li></ul>
 <!--repo--><p style="margin-top:34px">By Tooba Waqar, doctoral researcher at Tampere University. Code, method and examples: <a href="https://github.com/ToobaW/result-stability">github.com/ToobaW/result-stability</a></p><!--/repo-->
@@ -124,31 +128,43 @@ group = "group"</pre><pre>result-stability run check.toml</pre></div>
 
 <script>
 {
-const $=id=>document.getElementById(id),cv=$('view'),g=cv.getContext('2d'),tip=$('tip'),still=matchMedia('(prefers-reduced-motion:reduce)');
+const $=id=>document.getElementById(id),cv=$('view'),g=cv.getContext('2d'),tip=$('tip'),still=matchMedia('(prefers-reduced-motion:reduce)'),touch=matchMedia('(hover:none)').matches;
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer,num=n=>n.toLocaleString('en-GB'),pct=x=>(x<1?Math.min(99,Math.round(100*x)):100)+'%';
-const SETS={cells:{name:'Blood cells',what:'cells'},network:{name:'European organisations',what:'organisations'},scene:{name:'Parts of a 3D scan',what:'splats'}};
-let id='cells',run=1,all=false,turn=.5,grab=null,pop=1,W=0,H=0,dots=[],spin=0;
+const SETS={
+  bottle:{name:'3D bottle',what:'splats',one:'splat',group:'part',stays:null,moves:'#e0007f',tilt:.2,zoom:1.75,lift:-.06},
+  cells:{name:'Blood cells',what:'cells',one:'cell',group:'group',stays:'#4fae74',moves:'#e86a00'},
+  network:{name:'Organisations',what:'organisations',one:'organisation',group:'group',stays:'#5a8fd8',moves:'#d1263f',line:'#5a8fd8'},
+  trunk:{name:'3D tree trunk',what:'splats',one:'splat',group:'part',stays:null,moves:'#e0007f',tilt:.2,zoom:1.05,lift:0}};
+let id='bottle',run=1,all=false,turn=.5,grab=null,over=false,used=false,pop=1,W=0,H=0,dots=[],gone=false;
 
 async function load(){
-  await Promise.all(Object.keys(SETS).map(async k=>{const r=await fetch(`data/${k}.json`);if(!r.ok)throw Error(k);const d=await r.json();
+  const get=async f=>{const r=await fetch('data/'+f);if(!r.ok)throw Error(f);return r};
+  await Promise.all(Object.keys(SETS).map(async k=>{const d=await (await get(k+'.json')).json();
     d.mask=new Uint16Array(bytes(d.mask));d.stay=new Uint8Array(bytes(d.stay));
-    for(const [f,T] of [['xy',Uint16Array],['links',Uint16Array],['xyz',Int16Array],['colour',Uint8Array],['keep',Uint8Array],['kind',Uint8Array]])if(d[f])d[f]=new T(bytes(d[f]));
+    for(const [f,T] of [['xy',Uint16Array],['links',Uint16Array],['kind',Uint8Array]])if(d[f])d[f]=new T(bytes(d[f]));
     Object.assign(SETS[k],d)}));
-  const m=await (await fetch('data/study.json')).json(),t=await (await fetch('data/cells_tutorial.json')).json();
-  finds(t);tally(m);rows();size();show();
+  const m=await (await get('study.json')).json(),t=await (await get('cells_tutorial.json')).json();
+  finds(t);tally(m);rows();size();show();fill(id);
+}
+async function fill(k){  // the splats of a scan are fetched when it is first shown
+  const s=SETS[k];if(!s.splats||s.raw||s.busy)return;s.busy=true;
+  try{const r=await fetch(`data/${k}.bin`);if(!r.ok)throw 0;const b=await r.arrayBuffer(),m=s.splats;
+    s.raw={xyz:new Int16Array(b,0,3*m),colour:new Uint8Array(b,6*m,4*m),size:new Uint8Array(b,10*m,3*m),turn:new Int8Array(b,13*m,4*m)};if(id===k)show()}
+  catch{s.busy=false;if(id===k)$('hint').textContent='The scan could not be loaded'}
 }
 
 function rows(){
-  $('pick').innerHTML=Object.entries(SETS).map(([k,s])=>`<button data-k="${k}" aria-pressed="${k===id}"><span>${s.name}</span><i><span style="width:${100*s.held.seed}%"></span></i><b>${pct(s.held.seed)}</b></button>`).join('');
-  for(const b of $('pick').children)b.onclick=()=>{id=b.dataset.k;run=1;all=false;tip.style.visibility='hidden';for(const o of $('pick').children)o.setAttribute('aria-pressed',o===b);show()};
+  if(touch)$('first').textContent='Tap an example to see it';
+  $('pick').innerHTML=Object.entries(SETS).map(([k,s])=>`<button data-k="${k}"><strong>${s.name}</strong><span>${pct(s.held.seed)} stay in their ${s.group}</span><em></em></button>`).join('');
+  for(const b of $('pick').children)b.onclick=()=>{id=b.dataset.k;run=1;all=false;used=false;show();fill(id)};
 }
 
 function finds(t){
-  const c=SETS.cells,n=SETS.network,s=SETS.scene,[,kept,of]=n.portugal_with_italy;
+  const c=SETS.cells,n=SETS.network,s=SETS.bottle,[,kept,of]=n.portugal_with_italy;
   $('finds').innerHTML=[
     [pct(c.by_kind['CD4 T cells'][1]),'of the CD4 T cells keep their group',`All B cells do, but the CD4 T cells are the largest type here. This is the program's default setting, 1.0. With the tutorial's setting, 0.7, ${pct(t.held.seed)} of all cells stay, and the program gives no sign of which case you are in.`],
     [`${kept} of ${of}`,'runs put Portugal and Italy together','In the first run, most Portuguese and Italian organisations form one community. A paper based on that run would report it as a finding. In the other runs they form two.'],
-    [pct(s.held.seed),'of the scan keeps its part',`Each run splits the scene into ${s.groups[0]} to ${s.groups[1]} parts. A study that compares ways of splitting a scene first has to know how much of the difference is luck.`]
+    [pct(s.held.seed),'of the bottle scan keeps its part',`Each run splits the bottle and the table into ${s.groups[0]} to ${s.groups[1]} parts. A study that compares ways of splitting a scene first has to know how much of the difference is luck.`]
   ].map(([b,h,p])=>`<div><span class="big">${b}</span><h3>${h}</h3><p>${p}</p></div>`).join('');
 }
 
@@ -163,64 +179,121 @@ function tally(d){
 }
 
 function say(){
-  const s=SETS[id];
-  if(all){const n=s.stay.reduce((a,v)=>a+(v<90),0);$('said').innerHTML=`<span><b>${num(n)} of ${num(s.n)}</b> ${s.what} change group in more than 1 of 10 runs. Stronger pink means more often.</span>`}
-  else if(!run)$('said').innerHTML=`<span>This is the first run: ${num(s.n)} ${s.what}. A paper would usually report only this one.</span>`;
-  else $('said').innerHTML=`<span>Run ${run+1}: <b>${num(s.moved[run-1])} of ${num(s.n)}</b> ${s.what} are in another group than in run 1.</span>`;
-  $('note').textContent='Bars show how many stay in their group in at least 9 of 10 runs.'+(id==='scene'?' Drag the scan to turn it.':' Point at a dot to see what it is.');
+  const s=SETS[id],dot=c=>`<i style="background:${c}"></i>`;
+  if(all){const n=s.stay.reduce((a,v)=>a+(v<90),0);$('said').innerHTML=`<b>${num(n)} of ${num(s.n)}</b> ${s.what} change their ${s.group} in more than 1 of 10 runs.`}
+  else if(!run)$('said').innerHTML=`This is the first run: ${num(s.n)} ${s.what}. A paper would usually report only this one.`;
+  else $('said').innerHTML=`Run ${run+1}: <b>${num(s.moved[run-1])} of ${num(s.n)}</b> ${s.what} are in another ${s.group} than in run 1.`;
+  for(const b of $('pick').children){const on=b.dataset.k===id;b.setAttribute('aria-pressed',on);b.lastChild.textContent=on?'Showing now':touch?'Tap to view':'Click to view'}
+  $('key').innerHTML=`<span>${s.stays?dot(s.stays):dot('linear-gradient(135deg,#f5c91f 50%,#8cc63f 50%)').replace('background','background-image')}${s.stays?'':'Own colour: '}${s.stays?'S':'s'}ame ${s.group} as in run 1</span><span>${dot(s.moves)}${all?'Changes its '+s.group+', stronger means more often':'In another '+s.group}</span>`;
+  if(id==='trunk')$('key').querySelector('i').style.backgroundImage='linear-gradient(135deg,#a08a70 50%,#5d5246 50%)';
+  $('third').textContent=s.splats?`Drag the scan to turn it, ${touch?'or tap':'or hover over'} it to check a splat`:`${touch?'Tap':'Hover over'} a dot to see what it is`;
+  $('hint').textContent=s.splats&&!s.raw?'Loading the scan':s.splats?gl?'Drag to turn':'This browser cannot show the 3D scan':`${touch?'Tap':'Hover over'} any dot`;
+  $('hint').classList.toggle('off',used&&!(s.splats&&!s.raw));$('stage').classList.toggle('turns',!!s.splats);tip.style.visibility='hidden';
   $('all').textContent=all?'Show one run':`Show all ${s.runs} runs`;$('all').setAttribute('aria-pressed',all);
 }
 
-function size(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)}
+function size(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;for(const c of [cv,$('solid')]){c.width=Math.round(W*d);c.height=Math.round(H*d)}g.setTransform(d,0,0,d,0,0)}
 const part=i=>{const s=SETS[id];return all?(s.stay[i]<90?.4+.6*(100-s.stay[i])/100:0):run&&s.mask[i]>>(run-1)&1?1:0};
 
 function flat(s){
   let mx=0,my=0;for(let i=0;i<s.n;i++){mx=Math.max(mx,s.xy[2*i]);my=Math.max(my,s.xy[2*i+1])}
-  const k=Math.min((W-40)/mx,(H-44)/my),x0=(W-mx*k)/2,y0=(H-my*k)/2,X=i=>x0+s.xy[2*i]*k,Y=i=>y0+s.xy[2*i+1]*k;
-  g.clearRect(0,0,W,H);dots=[];
-  if(s.links){g.strokeStyle='#8fa6de';g.globalAlpha=.13;g.lineWidth=.7;g.beginPath();for(let e=0;e<s.links.length;e+=2){g.moveTo(X(s.links[e]),Y(s.links[e]));g.lineTo(X(s.links[e+1]),Y(s.links[e+1]))}g.stroke()}
-  const r=Math.max(1.5,Math.min(W,H)/(s.links?190:230));
-  for(const late of [0,1])for(let i=0;i<s.n;i++){const p=part(i);if(!!p!=!!late)continue;g.fillStyle=p?'#ff5a9f':'#b4c2e6';g.globalAlpha=p?.35+.65*p*Math.min(1,pop):.6;g.beginPath();g.arc(X(i),Y(i),p?r*(1.25+.5*(1-Math.min(1,pop))):r,0,7);g.fill();dots.push([X(i),Y(i),i])}
-  g.globalAlpha=1;g.font='600 13px "Red Hat Text",system-ui,sans-serif';g.textAlign='center';g.lineJoin='round';
+  const k=Math.min((W-40)/mx,(H-76)/my),x0=(W-mx*k)/2,y0=(H-34-my*k)/2,X=i=>x0+s.xy[2*i]*k,Y=i=>y0+s.xy[2*i+1]*k;
+  dots=[];
+  if(s.links){g.strokeStyle=s.line;g.globalAlpha=.14;g.lineWidth=.7;g.beginPath();for(let e=0;e<s.links.length;e+=2){g.moveTo(X(s.links[e]),Y(s.links[e]));g.lineTo(X(s.links[e+1]),Y(s.links[e+1]))}g.stroke()}
+  const r=Math.max(1.7,Math.min(W,H)/(s.links?180:215));
+  for(const late of [0,1])for(let i=0;i<s.n;i++){const p=part(i);if(!!p!=!!late)continue;g.fillStyle=p?s.moves:s.stays;g.globalAlpha=p?.35+.65*p*Math.min(1,pop):.62;g.beginPath();g.arc(X(i),Y(i),p?r*(1.25+.5*(1-Math.min(1,pop))):r,0,7);g.fill();dots.push([X(i),Y(i),i])}
+  g.globalAlpha=1;g.font='600 13px "Helvetica Neue",Helvetica,Arimo,Arial,sans-serif';g.textAlign='center';g.lineJoin='round';
   const set=[];
   for(const [t,x,y] of s.labels){const wide=g.measureText(t).width/2+4,px=Math.max(wide,Math.min(W-wide,x0+x*k));let py=y0+y*k;
     for(const step of [0,17,-17,34,-34])if(!set.some(b=>Math.abs(b[0]-px)<b[2]+wide&&Math.abs(b[1]-py-step)<16)){py+=step;break}
-    set.push([px,py,wide]);g.lineWidth=4;g.strokeStyle='#0b1f4b';g.strokeText(t,px,py);g.fillStyle='#fff';g.fillText(t,px,py)}
+    set.push([px,py,wide]);g.lineWidth=4;g.strokeStyle='#fff';g.strokeText(t,px,py);g.fillStyle='#3a3a3a';g.fillText(t,px,py)}
 }
 
-let img=null,deep=null;
-function solid(s){
-  const w=cv.width,h=cv.height,d=w/W;if(!img||img.width!==w||img.height!==h){img=g.createImageData(w,h);deep=new Float32Array(w*h)}
-  const px=new Uint32Array(img.data.buffer);px.fill(0);deep.fill(1e9);dots=[];
-  const c=Math.cos(turn),q=Math.sin(turn),tc=Math.cos(.32),ts=Math.sin(.32),k=Math.min(w*.62,h*.82)/64000*2,b=Math.max(1,Math.round(d*Math.min(W,H)/330));
-  for(let i=0;i<s.n;i++){if(!s.keep[i])continue;const x=s.xyz[3*i],y=s.xyz[3*i+1],z=s.xyz[3*i+2],u=x*c+z*q,v=-x*q+z*c,yy=y*tc-v*ts,zz=y*ts+v*tc,f=1/(1+zz/150000),sx=Math.round(w/2+u*k*f),sy=Math.round(h*.5-yy*k*f),p=part(i);
-    let R=s.colour[3*i],G=s.colour[3*i+1],B=s.colour[3*i+2];R=R*.8+50;G=G*.8+50;B=B*.8+50;
-    if(p){const a=.25+.75*p*Math.min(1,pop);R+=(255-R)*a;G+=(90-G)*a;B+=(159-B)*a}
-    const col=255<<24|B<<16|G<<8|R;
-    for(let dy=-b;dy<=b;dy++)for(let dx=-b;dx<=b;dx++){const X=sx+dx,Y=sy+dy;if(X<0||Y<0||X>=w||Y>=h)continue;const o=Y*w+X;if(zz<deep[o]){deep[o]=zz;px[o]=col}}}
-  g.putImageData(img,0,0);
+// 3D Gaussian splats: every splat is an ellipsoid, projected to an ellipse and blended from back to front.
+const gl=$('solid').getContext('webgl2',{antialias:false,premultipliedAlpha:true,preserveDrawingBuffer:true});
+const FAR=3.2,WIDE=2048;let pen=null;
+if(gl){
+  const make=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o},pr=gl.createProgram();
+  gl.attachShader(pr,make(gl.VERTEX_SHADER,`#version 300 es
+precision highp float;precision highp int;
+layout(location=0) in vec2 corner;layout(location=1) in uint which;
+uniform highp sampler2D shape,paint,mark;uniform mat3 view;uniform vec2 screen;uniform float focal,lift,strength;uniform vec3 hit;
+out vec2 at;out vec4 tint;
+void main(){
+  int i=int(which),x=(i&511)*4,y=i>>9;vec4 a=texelFetch(shape,ivec2(x,y),0),b=texelFetch(shape,ivec2(x+1,y),0),c=texelFetch(shape,ivec2(x+2,y),0);
+  vec3 p=view*a.xyz;p.y+=lift;float z=${FAR.toFixed(1)}-p.z;
+  mat3 m=mat3(b.x,b.y,b.z,b.y,c.x,c.y,b.z,c.y,c.z),r=view*m*transpose(view);
+  vec3 jx=vec3(focal/z,0.,focal*p.x/(z*z)),jy=vec3(0.,focal/z,focal*p.y/(z*z));
+  float e=dot(jx,r*jx)+.35,f=dot(jx,r*jy),h=dot(jy,r*jy)+.35,mid=(e+h)/2.,rad=length(vec2((e-h)/2.,f)),l1=mid+rad,l2=max(mid-rad,.1);
+  vec2 d=abs(f)<1e-5?(e>=h?vec2(1,0):vec2(0,1)):normalize(vec2(f,l1-e));
+  vec2 o=min(sqrt(2.*l1),900.)*d*corner.x+min(sqrt(2.*l2),900.)*vec2(d.y,-d.x)*corner.y;
+  gl_Position=vec4((p.xy*focal/z+o)/screen*2.,0.,1.);at=corner;
+  tint=texelFetch(paint,ivec2(i&511,y),0);float k=texelFetch(mark,ivec2(i&511,y),0).r*strength;
+  tint.rgb=mix(tint.rgb,hit*(.72+.4*dot(tint.rgb,vec3(.3,.6,.1))),k*.88);
+}`));
+  gl.attachShader(pr,make(gl.FRAGMENT_SHADER,`#version 300 es
+precision highp float;in vec2 at;in vec4 tint;out vec4 o;
+void main(){float d=dot(at,at);if(d>4.)discard;float a=tint.a*exp(-d);o=vec4(tint.rgb*a,a);}`));
+  gl.linkProgram(pr);gl.useProgram(pr);
+  const box=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,box);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-2,-2,2,-2,-2,2,2,2]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  const order=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,order);gl.enableVertexAttribArray(1);gl.vertexAttribIPointer(1,1,gl.UNSIGNED_INT,0,0);gl.vertexAttribDivisor(1,1);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+  pen={u:n=>gl.getUniformLocation(pr,n)};['shape','paint','mark'].forEach((n,i)=>gl.uniform1i(pen.u(n),i));
+  $('solid').addEventListener('webglcontextlost',e=>{e.preventDefault();gone=true});
 }
-const draw=()=>{const s=SETS[id];if(s.n)(s.xyz?solid:flat)(s)};
+function texture(unit,w,h,inner,format,type,data,old){const t=old||gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,inner,w,h,0,format,type,data);for(const p of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,p,gl.NEAREST);return t}
+function ready(s){
+  const m=s.splats,h=Math.ceil(m/512),r=s.raw,f=new Float32Array(WIDE*h*4),c=new Uint8Array(512*h*4);c.set(r.colour);s.p=new Float32Array(3*m);
+  for(let i=0;i<m;i++){const o=16*i,q=[0,1,2,3].map(j=>r.turn[4*i+j]/127),n=Math.hypot(...q)||1,[w,x,y,z]=q.map(v=>v/n),v=[0,1,2].map(j=>Math.exp(2*(r.size[3*i+j]/20-10)));
+    for(let j=0;j<3;j++)f[o+j]=s.p[3*i+j]=r.xyz[3*i+j]/32000;
+    const R=[1-2*(y*y+z*z),2*(x*y-w*z),2*(x*z+w*y),2*(x*y+w*z),1-2*(x*x+z*z),2*(y*z-w*x),2*(x*z-w*y),2*(y*z+w*x),1-2*(x*x+y*y)],C=(a,b)=>R[3*a]*R[3*b]*v[0]+R[3*a+1]*R[3*b+1]*v[1]+R[3*a+2]*R[3*b+2]*v[2];
+    f[o+4]=C(0,0);f[o+5]=C(0,1);f[o+6]=C(0,2);f[o+8]=C(1,1);f[o+9]=C(1,2);f[o+10]=C(2,2)}
+  s.gpu={h,shape:texture(0,WIDE,h,gl.RGBA32F,gl.RGBA,gl.FLOAT,f),paint:texture(1,512,h,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,c),mark:null};
+  s.depth=new Uint16Array(m);s.order=new Uint32Array(m);
+}
+const count=new Uint32Array(65537);
+function solid(s){
+  if(!gl||gone||!s.raw)return;if(!s.gpu)ready(s);
+  const m=s.splats,u=s.gpu,w=cv.width,h=cv.height,key=id+run+all;
+  if(u.key!==key){const a=new Uint8Array(512*u.h);for(let i=0;i<s.n;i++)a[i]=255*part(i);u.mark=texture(2,512,u.h,gl.R8,gl.RED,gl.UNSIGNED_BYTE,a,u.mark);u.key=key}
+  ['shape','paint','mark'].forEach((n,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,u[n])});
+  const c=Math.cos(turn),q=Math.sin(turn),C=Math.cos(s.tilt),S=Math.sin(s.tilt),V=[c,S*q,-C*q,0,C,S,q,-S*c,C*c],fo=Math.min(w*1.15,h)/2*FAR*s.zoom*.95;  // columns
+  count.fill(0);for(let i=0;i<m;i++){const z=V[2]*s.p[3*i]+V[5]*s.p[3*i+1]+V[8]*s.p[3*i+2];s.depth[i]=Math.max(0,Math.min(65535,(z+1.8)*18000));count[s.depth[i]+1]++}
+  for(let i=1;i<65537;i++)count[i]+=count[i-1];for(let i=0;i<m;i++)s.order[count[s.depth[i]]++]=i;
+  gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.bufferData(gl.ARRAY_BUFFER,s.order,gl.DYNAMIC_DRAW);
+  gl.uniformMatrix3fv(pen.u('view'),false,V);gl.uniform2f(pen.u('screen'),w,h);gl.uniform1f(pen.u('focal'),fo);gl.uniform1f(pen.u('lift'),s.lift);gl.uniform1f(pen.u('strength'),Math.min(1,pop));
+  gl.uniform3fv(pen.u('hit'),[1,3,5].map(i=>parseInt(s.moves.slice(i,i+2),16)/255));gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,m);
+  s.seen=[V,fo*W/w];
+}
+function nearest(s,x,y){  // the frontmost checked splat near the pointer
+  if(!s.seen)return null;const [V,f]=s.seen;let best=null,front=-9;
+  for(let i=0;i<s.n;i++){if(!s.raw.colour[4*i+3])continue;const [a,b,c]=s.p.subarray(3*i,3*i+3),z=V[2]*a+V[5]*b+V[8]*c,k=f/(FAR-z),X=W/2+(V[0]*a+V[3]*b+V[6]*c)*k,Y=H/2-(V[1]*a+V[4]*b+V[7]*c+s.lift)*k;if((X-x)**2+(Y-y)**2<40&&z>front){front=z;best=[X,Y,i]}}
+  return best;
+}
+const draw=()=>{const s=SETS[id];g.clearRect(0,0,W,H);$('solid').style.visibility=s.splats&&s.raw?'visible':'hidden';if(s.n)(s.splats?solid:flat)(s)};
 function show(){say();cv.setAttribute('aria-label',`${SETS[id].name}. ${$('said').textContent}`);pop=still.matches?1:0;tick()}
-let busy=0;
-function tick(){cancelAnimationFrame(busy);busy=requestAnimationFrame(()=>{pop=Math.min(1,pop+.07);if(id==='scene'&&!grab&&!still.matches)turn+=.0035;draw();if(pop<1||id==='scene'&&!still.matches&&!document.hidden&&onscreen)tick()})}
-let onscreen=true;new IntersectionObserver(e=>{onscreen=e[0].isIntersecting;if(onscreen&&SETS[id].n)tick()}).observe(cv);
+let busy=0,onscreen=true;
+const moves=()=>SETS[id].raw&&!grab&&!over&&!still.matches&&!document.hidden&&onscreen;
+function tick(){cancelAnimationFrame(busy);busy=requestAnimationFrame(()=>{pop=Math.min(1,pop+.07);if(moves())turn+=.004;draw();if(pop<1||moves())tick()})}
+new IntersectionObserver(e=>{onscreen=e[0].isIntersecting;if(onscreen&&SETS[id].n)tick()}).observe(cv);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SETS[id].n)tick()});
 $('again').onclick=()=>{all=false;run=(run+1)%(SETS[id].moved.length+1);show()};
 $('all').onclick=()=>{all=!all;if(!all&&!run)run=1;show()};
-cv.onpointerdown=e=>{if(id==='scene'){grab=[e.clientX,turn];cv.setPointerCapture(e.pointerId)}else point(e)};
-cv.onpointerup=cv.onpointercancel=()=>{grab=null};
-cv.onpointermove=e=>{if(grab){turn=grab[1]-(e.clientX-grab[0])/160;tick()}else if(id!=='scene')point(e)};
-cv.onpointerleave=()=>{tip.style.visibility='hidden'};
+cv.onpointerdown=e=>{if(SETS[id].splats){grab=[e.clientX,turn];cv.setPointerCapture(e.pointerId)}point(e)};
+cv.onpointerup=cv.onpointercancel=e=>{grab=null;if(e.pointerType!=='mouse')over=false;tick()};
+cv.onpointermove=e=>{if(e.pointerType==='mouse')over=true;if(grab&&Math.abs(e.clientX-grab[0])>2){turn=grab[1]+(e.clientX-grab[0])/160;tip.style.visibility='hidden';known();tick()}else if(!grab)point(e)};
+cv.onpointerleave=()=>{over=false;tip.style.visibility='hidden';if(SETS[id].n)tick()};
+const known=()=>{used=true;$('hint').classList.add('off')};
 function point(e){
-  const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,s=SETS[id];let best=null,near=196;
-  for(const [a,b,i] of dots){const q=(a-x)**2+(b-y)**2;if(q<=near){near=q;best=[a,b,i]}}
+  const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,s=SETS[id];let best=null,near=196;if(!s.n)return;
+  if(s.splats)best=nearest(s,x,y);else for(const [a,b,i] of dots){const q=(a-x)**2+(b-y)**2;if(q<=near){near=q;best=[a,b,i]}}
   if(!best){tip.style.visibility='hidden';return}
-  const i=best[2],often=100-s.stay[i];
-  tip.textContent=`${s.names?`${s.names[i]}, ${s.country[i]}`:s.kinds[s.kind[i]].replace(/s$/,'')}: ${often?`changes group in ${often}% of runs`:'stays in its group in every run'}`;
+  if(!s.splats)known();
+  const i=best[2],often=100-s.stay[i],name=s.names?`${s.names[i]}, ${s.country[i]}`:s.kinds?s.kinds[s.kind[i]].replace(/s$/,''):'This splat';
+  tip.textContent=`${name}: ${often?`changes its ${s.group} in ${often}% of runs`:`stays in its ${s.group} in every run`}`;
   tip.style.visibility='visible';tip.style.left=Math.max(4,Math.min(W-tip.offsetWidth-4,best[0]+12))+'px';tip.style.top=Math.max(4,Math.min(H-tip.offsetHeight-4,best[1]+12))+'px';
 }
-const ro=new ResizeObserver(()=>{size();draw()});ro.observe(cv);
+new ResizeObserver(()=>{size();draw()}).observe(cv);
 load().catch(()=>{$('said').textContent='The example data could not be loaded. Open this page through a web server.'});
 }
 </script>

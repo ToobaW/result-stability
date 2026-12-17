@@ -12,6 +12,9 @@ from result_stability import plan, results, runner, verdict
 
 here = Path(__file__).parent
 examples = here.parent / "examples"
+sys.path.insert(0, str(examples / "splats"))
+import get_data  # noqa: E402
+
 SHOWN = 12  # runs that the page can step through
 
 
@@ -87,15 +90,36 @@ def network():
                    "labels": labels(country, xy, 30), "portugal_with_italy": [int(main(judgement.reference, "Portugal") == main(judgement.reference, "Italy")), together, len(seeds)]}
 
 
-def scene():
-    data, items, _, _ = load("splats/check.toml")
-    raw = (examples / "splats/scene.ply").read_bytes()
-    points = np.frombuffer(raw, "<f4", offset=raw.index(b"end_header\n") + 11).reshape(-1, 6)[[int(i) for i in items]]
-    keep = points[:, 1] > np.percentile(points[:, 1], 1)  # a few splats float far above the scene
-    xyz = points[:, :3]
-    middle = (np.percentile(xyz[keep], 1, axis=0) + np.percentile(xyz[keep], 99, axis=0)) / 2
-    xyz = np.clip((xyz - middle) / 1.6, -1, 1) * 32000
-    return data | {"xyz": pack(xyz, "<i2"), "colour": pack(np.round(points[:, 3:] * 255), "u1"), "keep": pack(keep, "u1")}
+def cloud(name, check_file, splats, up, middle, size, hide=None, grow=None):
+    """The checked splats come first, in the order of the check. The faint ones that only complete the picture follow.
+
+    With `grow`, only the checked splats are drawn, that many times larger, so that a huge scan stays a small file."""
+    data, items, _, _ = load(check_file)
+    place, colour, alpha, log_size, turn = splats
+    first = get_data.choose(alpha)[[int(i) for i in items]]
+    rest = np.setdiff1d(np.flatnonzero(alpha > 0.04), first)
+    use = first if grow else np.concatenate([first, rest])
+    alpha = np.where(hide, 0, alpha) if hide is not None else alpha
+    w, x, y, z = (turn / np.linalg.norm(turn, axis=1, keepdims=True))[use].T
+    if up < 0:  # half a turn around x puts a scan with y pointing down on its feet
+        place, (w, x, y, z) = place * [1, -1, -1], (-x, w, -z, y)
+    xyz = np.clip((place[use] - middle) / size, -1, 1) * 32000
+    parts = [(xyz, "<i2"), (np.column_stack([np.clip(colour[use], 0, 1), alpha[use]]) * 255, "u1"),
+             (np.clip((log_size[use] + np.log((grow or 1) / size) + 10) * 20, 0, 255), "u1"), (np.column_stack([w, x, y, z]) * 127, "i1")]
+    (here / "data" / f"{name}.bin").write_bytes(b"".join(np.round(v).astype(kind).tobytes() for v, kind in parts))
+    return data | {"splats": len(use)}
+
+
+def trunk():
+    splats = get_data.download()
+    place, seen = splats[0], splats[2] > 0.5
+    stray = place[:, 1] < np.percentile(place[seen, 1], 1)  # a few splats float far from the trunk
+    ends = np.percentile(place[seen & ~stray], [1, 99], axis=0)
+    return cloud("trunk", "splats/check.toml", splats, 1, ends.mean(axis=0), 1.6, stray, grow=4)
+
+
+def bottle():
+    return cloud("bottle", "bottle/check.toml", get_data.own(examples / "bottle/bottle.ply"), -1, np.array([0, 0.1, 0]), 0.3)
 
 
 STEPS = [("Run the code again", {"again"}), ("Also change the order of rows and columns", {"again", "row order", "column order"}),
@@ -121,7 +145,7 @@ def study(part="test"):
 
 if __name__ == "__main__":
     (here / "data").mkdir(exist_ok=True)
-    made = {"cells": lambda: cells("cells/check_default.toml"), "cells_tutorial": lambda: cells("cells/check_tutorial.toml"), "network": network, "scene": scene, "study": study}
+    made = {"cells": lambda: cells("cells/check_default.toml"), "cells_tutorial": lambda: cells("cells/check_tutorial.toml"), "network": network, "bottle": bottle, "trunk": trunk, "study": study}
     for name in sys.argv[1:] or made:
         data = made[name]()
         (here / "data" / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")

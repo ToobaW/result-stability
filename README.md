@@ -4,9 +4,9 @@ Find out which research results survive changes that should not matter, such as 
 
 [**Try the demonstration**](https://toobaw.github.io/result-stability/) · [Method](docs/METHOD.md) · [Study on real data](docs/STUDY.md)
 
-![Blood cells, a network of organisations and a 3D scan. Pink marks what lands in another group when only the random seed changes.](docs/three-fields.png)
+![A 3D scan of a bottle, blood cells and a network of organisations. A second colour marks what lands in another group when only the random seed changes.](docs/three-fields.png)
 
-*The same method and data, run again with another random seed. Pink marks everything that lands in another group than in the first run.*
+*The same method and data, run again with another random seed. Magenta, orange and red mark everything that lands in another group than in the first run.*
 
 ## Why
 
@@ -28,7 +28,8 @@ The same grouping method (Leiden, usual settings) in three fields. "Stable" mean
 | Health | 2,638 blood cells | the tutorial's, 0.7 | 93% | 88% |
 | Health | the same cells | the program's default, 1.0 | 71% | 52% |
 | Society | 1,285 European organisations | 1.0 | 92% | 90% |
-| Engineering | 20,000 points of a 3D scan | 1.0 | 56% | 49% |
+| Engineering | a 3D scan of a bottle, 20,000 points | 1.0 | 72% | 65% |
+| Engineering | a 3D scan of a tree trunk, 20,000 points | 1.0 | 56% | 49% |
 
 One small setting decides whether the cell groups hold, and the program gives no sign of it. In the network, the first run puts most Portuguese and Italian organisations in one community. That holds in 64 of 100 runs.
 
@@ -105,13 +106,14 @@ A result can be stable and still be wrong. The tool does not see a wrong column,
 
 ## Examples
 
-Each folder has a script that downloads open data, an analysis and a check file.
+Each folder has a check file, an analysis and a script that prepares open data. The bottle uses the scripts in `examples/splats`.
 
 | Folder | Field | Data | Needs |
 |---|---|---|---|
 | [examples/cells](examples/cells) | Health | 2,638 blood cells from 10x Genomics | `scanpy igraph leidenalg` |
 | [examples/network](examples/network) | Society | 1,285 European organisations (EuroSiS, Gephi project) | `igraph` |
-| [examples/splats](examples/splats) | Engineering | 20,000 splats of a 3D scan (Niantic spz project) | `igraph` |
+| [examples/bottle](examples/bottle) | Engineering | 20,000 splats of a bottle, scanned by the author | `igraph` |
+| [examples/splats](examples/splats) | Engineering | 20,000 splats of a tree trunk (Niantic spz project) | `igraph` |
 
 ```bash
 pip install igraph
@@ -119,7 +121,12 @@ python examples/network/get_data.py
 result-stability run examples/network/check.toml
 ```
 
-The 3D example also takes your own 3D Gaussian splatting scene: `python examples/splats/get_data.py my_scene.ply`.
+The 3D example also takes your own 3D Gaussian splatting scene. The bottle shows how:
+
+```bash
+python examples/splats/get_data.py examples/bottle/bottle.ply examples/bottle/scene.ply
+result-stability run examples/bottle/check.toml
+```
 
 ## Cite
 

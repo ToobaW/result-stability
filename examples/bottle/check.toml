@@ -1,0 +1,8 @@
+title   = "Parts of a bottle on a table"
+command = "python ../splats/split_scene.py {input} {output} --seed {seed}"
+input   = "scene.ply"
+runs    = 100
+
+[result]
+kind = "groups"
+file = "parts.npy"      # one number per splat, in the order of the input

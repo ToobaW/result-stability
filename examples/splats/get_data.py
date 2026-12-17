@@ -2,6 +2,8 @@
 
     python get_data.py                 the carved tree trunk from Niantic's spz project
     python get_data.py my_scene.ply    your own 3D Gaussian splatting scene
+
+A second name changes where the result goes: python get_data.py my_scene.ply my_folder/scene.ply
 """
 
 import gzip
@@ -32,7 +34,10 @@ def download():
     colour = np.frombuffer(data, np.uint8, 3 * count, 16 + 10 * count).reshape(count, 3) / 255
     middle = np.median(place[alpha > 0.5], axis=0)
     trunk = (np.linalg.norm((place - middle)[:, [0, 2]], axis=1) < 1.3) & (np.abs(place[:, 1] - middle[1]) < 2.5)
-    return place, (colour - 0.5) / 0.15 * BASE + 0.5, alpha * trunk
+    size = np.frombuffer(data, np.uint8, 3 * count, 16 + 13 * count).reshape(count, 3) / 16 - 10
+    turn = np.frombuffer(data, np.uint8, 3 * count, 16 + 16 * count).reshape(count, 3) / 127.5 - 1
+    turn = np.column_stack([np.sqrt(np.maximum(0, 1 - (turn**2).sum(axis=1))), turn])
+    return place, (colour - 0.5) / 0.15 * BASE + 0.5, alpha * trunk, size, turn
 
 
 def own(file):
@@ -48,14 +53,23 @@ def own(file):
     place = pick("x", "y", "z")
     # Phone apps wrap a scan in a huge ball of sky. It is far from everything else, so leave it out.
     far = np.linalg.norm(place - np.median(place[alpha > 0.5], axis=0), axis=1)
-    return place, colour, alpha * (far < 10 * np.median(far[alpha > 0.5]))
+    size = pick("scale_0", "scale_1", "scale_2") if "scale_0" in kinds.names else None
+    turn = pick("rot_0", "rot_1", "rot_2", "rot_3") if "rot_0" in kinds.names else None
+    return place, colour, alpha * (far < 10 * np.median(far[alpha > 0.5])), size, turn
 
 
-place, colour, alpha = own(sys.argv[1]) if len(sys.argv) > 1 else download()
-clear = np.flatnonzero(alpha > 0.5)
-pick = np.sort(np.random.default_rng(0).choice(clear, min(20000, len(clear)), replace=False))
-names = ("x", "y", "z", "red", "green", "blue")
-points = np.hstack([place[pick], np.clip(colour[pick], 0, 1)]).astype("<f4")
-header = ["ply", "format binary_little_endian 1.0", f"element vertex {len(points)}", *(f"property float {n}" for n in names), "end_header"]
-(here / "scene.ply").write_bytes(("\n".join(header) + "\n").encode() + points.tobytes())
-print(f"{len(points)} of {len(place)} splats")
+def choose(alpha):
+    """The splats that are checked: up to 20,000 of those that are clearly visible."""
+    clear = np.flatnonzero(alpha > 0.5)
+    return np.sort(np.random.default_rng(0).choice(clear, min(20000, len(clear)), replace=False))
+
+
+if __name__ == "__main__":
+    place, colour, alpha, _, _ = own(sys.argv[1]) if len(sys.argv) > 1 else download()
+    pick = choose(alpha)
+    names = ("x", "y", "z", "red", "green", "blue")
+    points = np.hstack([place[pick], np.clip(colour[pick], 0, 1)]).astype("<f4")
+    header = ["ply", "format binary_little_endian 1.0", f"element vertex {len(points)}", *(f"property float {n}" for n in names), "end_header"]
+    target = Path(sys.argv[2]) if len(sys.argv) > 2 else here / "scene.ply"
+    target.write_bytes(("\n".join(header) + "\n").encode() + points.tobytes())
+    print(f"{len(points)} of {len(place)} splats")
